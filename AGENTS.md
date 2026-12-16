@@ -1,103 +1,45 @@
 # AGENTS.md
 
-> **Claude Code:** [CLAUDE.md](./CLAUDE.md) is a symlink to this file. `bunx convex ai-files install` updates the marked Convex section below in both paths — do not quote those marker strings elsewhere in this file.
+Instructions for coding agents, whatever the harness. `CLAUDE.md` is a symlink to this file. `bunx convex ai-files install` rewrites the marked Convex section at the end; do not quote its marker strings elsewhere.
 
-## Agent behavior
+Svelter is a Bun monorepo template: a SvelteKit SPA product app (`apps/web`), a prerendered SvelteKit marketing site (`apps/marketing`), and a Convex + Clerk backend. Start from [docs/architecture.md](docs/architecture.md) and [docs/monorepo-structure.md](docs/monorepo-structure.md); acceptance criteria live in [docs/spec/](docs/spec/). Area-specific rules (app modes and SvelteKit 3, Tailwind v4, i18n, E2E, dependency source, shell use) are in [docs/agent-development.md](docs/agent-development.md) — read the relevant section before working in that area.
 
-- Execute with tools; stay concise (1–3 sentences unless the user wants detail)
-- Gather context from the codebase before asking questions; product criteria: [docs/spec/](docs/spec/)
-- Prefer editing existing files; JSDoc (`@param`, `@returns`, `@example`) on exported functions and components
-- No secrets in code or logs; no `git add` / `commit` / `push` / `reset` unless the user asks
-- Reference code as `path:line`; run the [verify gate](#verify-gate) before finishing
+## Git
+
+- Work on a short kebab-case feature branch (no `claude/`, `codex/` or other agent prefixes); never commit or push on `main`. Work lands through a squash-merged PR.
+- Fetch `origin` first and compare against `origin/main`, not local `main`. Don't build on a branch whose PR is already merged; start again from refreshed `main`.
+- Commit, push or open PRs only when asked. Never reset, stash, rebase or force-push the user's work without explicit authorization; preserve unrelated edits.
+
+## Change policy
+
+- **Template:** adopters fork once and don't pull later changes, so change schemas, APIs and persisted shapes in place — no backward-compat shims, deprecated aliases or dual code paths unless asked. Keep features generic: anything product-specific belongs in a fork.
+- Reference docs describe implemented behavior. Update docs in the same change as the behavior.
+- Keep app-specific code local until a second consumer needs it; extend existing shared components instead of redrawing them.
+- JSDoc (`@param`, `@returns`, `@example`) on exported functions and components. No secrets in code or logs.
 
 ## Project conventions
 
-- Merge Tailwind with `cn()` from `@repo/utils` — not raw `clsx` / `twMerge`
-- **Tailwind v4** — see [Tailwind v4](#tailwind-v4) (semantic tokens, canonical class names; no v3 utilities)
-- **Env (three layers):** `loadWebEnv` in `apps/web/src/lib/web-env.ts`; `requireEnv` in `convex/lib/env.ts` for Convex dashboard vars — never `process.env` in app code; do not import `@repo/utils` from Convex. See [docs/monorepo-structure.md](docs/monorepo-structure.md).
-- Prefer `@repo/utils/*` subpaths (`/env`, `/theme`, `/i18n`, …) over the root barrel
-- Server state: `convex-svelte` `useQuery` / `useConvexClient().mutation` — not `useEffect` + `fetch`
-- Shared external versions live in the root `package.json` `catalog` (`catalog:` in workspaces); keep [docs/dependency-overrides.md](docs/dependency-overrides.md) in sync with root `overrides` and audit ignores
+- **Bun only** (no npm/pnpm/Yarn lockfiles). Shared external versions use the root `catalog`; keep [docs/dependency-overrides.md](docs/dependency-overrides.md) in sync with root `overrides` and audit ignores.
+- **Env (three layers):** `loadWebEnv` (`apps/web/src/lib/web-env.ts`) in the web app, `requireEnv` (`convex/lib/env.ts`) for Convex dashboard vars — never raw `process.env` in app code. Convex must not import `@repo/utils`. Prefer `@repo/utils/*` subpaths over the root barrel. See [docs/monorepo-structure.md](docs/monorepo-structure.md).
+- **UI:** Tailwind v4 with semantic tokens; merge classes with `cn()` from `@repo/utils` (not raw `clsx` / `twMerge`). Server state via `convex-svelte` (`useQuery`, `useConvexClient().mutation`), not `$effect` + `fetch`.
 - **Convex usage:** a Convex plan's included quota (database I/O, storage, function calls) is shared by every project on the same team, and counts what scripts read and write as well as what the app does. A `convex import`, a seed, a backfill, a migration or clearing a table can use hundreds of MB of database I/O. Before running one against a deployment, estimate its I/O, say it, and run it once; never repeat it to measure its cost. Scripts that reload data send only what changed, and functions a script calls in a loop never scan a whole table. Keep large static data on the CDN, not in Convex, unless the server needs it. Usage: Convex dashboard → Team settings → Usage (it lags by hours).
-
-## Tailwind v4
-
-This repo uses **Tailwind CSS v4** (`@import "tailwindcss"` + `@theme` in each app's `app.css`). Do not use v3 class names.
-
-- **Semantic tokens** from `@theme`: `bg-background`, `text-foreground`, `border-border`, `bg-muted`, `text-muted-foreground`, `bg-card`, `bg-primary`, `ring-ring`, etc. — not raw colors or arbitrary hex.
-- **Gradients:** `bg-linear-to-*` (e.g. `bg-linear-to-br`), not `bg-gradient-to-*`.
-- **Aspect ratio:** `aspect-16/10`, not `aspect-[16/10]`; prefer `@theme` tokens like `aspect-video` when they fit.
-- **Shrink/grow:** `shrink-0` / `grow`, not `flex-shrink-0` / `flex-grow`.
-- **Before adding classes:** grep existing components (`packages/utils/src/chrome.ts`, `packages/ui-svelte/`) and match their patterns.
-- **After editing `.svelte` / `.css`:** if IntelliSense warns "can be written as …", use the suggested canonical form before finishing.
-
-## Dependency source (opensrc)
-
-When SvelteKit, Svelte 5 runes, or library internals are unclear from types or docs, search the package source via the root devDependency:
-
-```bash
-rg "pattern" $(bunx opensrc path svelte)
-rg "pattern" $(bunx opensrc path @sveltejs/kit)
-```
-
-Common targets: `svelte`, `@sveltejs/kit`, `@sveltejs/adapter-static`, `convex-svelte`. First use fetches and caches under `~/.opensrc/`; version resolves from `node_modules`.
-
-## Two SvelteKit apps — do not conflate modes
-
-| App       | Path             | `ssr`            | `prerender` | Runtime server                            |
-| --------- | ---------------- | ---------------- | ----------- | ----------------------------------------- |
-| Product   | `apps/web`       | `false`          | —           | SPA shell on CDN                          |
-| Marketing | `apps/marketing` | `true` (default) | `true`      | **None** (`adapter-static`, `csr: false`) |
-
-Marketing builds full HTML at CI time. Product runs Convex + Clerk in the browser only.
-
-Both apps use **SvelteKit 3**: there is no `svelte.config.js`; each app's options live in `kit.config.ts`, passed to `sveltekit(kitConfig)` in `vite.config.ts` (and `vitest.config.ts`). App code imports from `#lib/…` with the file extension (`#lib/foo.ts`, `#lib/bar.svelte`), declared in the app's `package.json` `imports`; `$lib` no longer exists. Param matchers live in `src/params.ts` (`defineParams`), hook types come from `@sveltejs/kit/hooks`, and `page.url` is read-only.
-
-## Generated artifacts (gitignored)
-
-| Path                                                                                                                              | Restore                                    |
-| --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| `convex/_generated/`                                                                                                              | `bun run codegen` (requires linked Convex) |
-| `.agents/skills/convex*/`, `.agents/skills/clerk-*`, `.agents/skills/cloudflare/`, `.agents/skills/wrangler/`, `skills-lock.json` | `bun run setup`                            |
-
-Committed symlinks: `.claude` → `.agents`, `CLAUDE.md` → `AGENTS.md`. Setup installs Convex skills via `convex ai-files`, Clerk skills (`clerk-react-patterns`, `clerk-testing`, `clerk-backend-api`), and Cloudflare skills (`cloudflare`, `wrangler`) via `bunx skills add` — all under `.agents/skills/`.
 
 ## Verify gate
 
-Before ending a turn, run what applies to your edits.
+Before finishing, run what applies:
 
-On touched `.ts` / `.js` / `.svelte` paths: `bunx organize-imports-cli <paths>`. Don't format by hand. `bun run check` formats the tree with `bun fmt` before it lints, the pre-commit hook in `.githooks/` formats and lints staged files, and CI fails on anything unformatted. `bunx oxlint --fix <paths>` applies the safe lint fixes. Formatting lives in `bunfig.toml` `[fmt]`, lint rules in `.oxlintrc.json`; there is no ESLint or Prettier package.
+| Change                                   | Command                                                            |
+| ---------------------------------------- | ------------------------------------------------------------------ |
+| Docs / Markdown only                     | `bun scripts/assert-docs-links.ts`                                 |
+| Any `.ts` / `.js` / `.svelte`            | `bunx organize-imports-cli <paths>`, then `bun run check`          |
+| `apps/marketing/src/content/**`          | also `bun run --filter @repo/marketing build`                      |
+| Feature complete or broad config changes | `bun run verify` (codegen, lint, types, tests, builds, JS budgets) |
 
-| Change                           | Command                                              |
-| -------------------------------- | ---------------------------------------------------- |
-| `apps/marketing/src/content/**`  | above + `bun run --filter @repo/marketing build`     |
-| Docs / Markdown only (elsewhere) | `bun scripts/assert-docs-links.ts`                   |
-| `scripts/**` only                | above + `bun run lint`                               |
-| Any `.ts` / `.js` / `.svelte`    | above + `bun run check`                              |
-| Task complete or broad changes   | `bun run verify` (all tests, app builds, JS budgets) |
+`bun run check` formats with `bun fmt` before linting, so don't hand-format (`bunx oxlint --fix <paths>` applies safe lint fixes; formatting lives in `bunfig.toml` `[fmt]`, lint rules in `.oxlintrc.json`). Markdown links resolve relative to the containing file and broken links fail the check; use inline code for paths that don't exist yet or are gitignored. Browser E2E is a separate gate. Report which checks you ran.
 
-## Error handling
+## Generated artifacts
 
-- If a tool fails, analyze the error and retry with correction if possible
-- Do not blame the user or environment; adapt and find alternatives
-- If truly blocked, state what failed and one concrete next step — factually, without rhetorical questions
-
-### Shell and CLI (agent)
-
-The agent shell is not an interactive terminal. Commands that exit immediately when a human runs them may still hang here (cold `bunx`/`npx`, missing TTY, auth/browser prompts, sandbox network, dev servers that never exit). **Never leave background shells running** — treat a silent or backgrounded run as failure unless output already arrived.
-
-| Situation                                                                                       | Budget                                                   | Behavior                                                                              |
-| ----------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Instant probe (`--help`, `--version`, `which`, read-only `--json`)                              | **≤5s**                                                  | One attempt per command string per task; no retry loops                               |
-| Repo command with known runtime (`bun run lint`, `bun test <file>`, `bun fmt` on touched paths) | Tool default                                             | Run once; on hang, stop — do not background and poll                                  |
-| Slow but bounded (`bun run check`, `bun run verify`, builds)                                    | Set `block_until_ms` with buffer; still no infinite poll | If it exceeds budget with no output, stop and report                                  |
-| Interactive or auth (`login`, `deploy`, OAuth, prompts, pagers)                                 | —                                                        | **Do not run** — ask the user to run and paste output                                 |
-| Long-running servers (`dev`, `watch`, `convex dev`)                                             | —                                                        | **Do not run** unless the user asked; use existing terminals or ask the user          |
-| Missing credentials / blocked sandbox                                                           | —                                                        | Ask the user to run locally; do not install extra packages or probe undocumented APIs |
-
-**Before probing any CLI:** check `docs/`, `scripts/`, repo wrappers (`bun run setup`, `scripts/lib/*`), and package source (`opensrc`) — exploration is not a reason to spawn shells.
-
-**On any hang, timeout, or empty background output:** stop immediately, tell the user which command failed, ask them to run it locally and paste output, then continue from docs/code fallbacks.
+`convex/_generated/` comes from `bun run codegen` (needs a linked Convex deployment). Vendored `.agents/skills/convex*`, `clerk-*`, `cloudflare`, `wrangler` and `skills-lock.json` come from `bun run setup`. `.claude` is a committed symlink to `.agents`.
 
 <!-- BEGIN:convex-agent-rules -->
 

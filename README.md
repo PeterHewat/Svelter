@@ -26,6 +26,7 @@
 | [docs/ci-cd.md](docs/ci-cd.md)                           | Workflows, secrets, releases, PR labels                           |
 | [docs/monorepo-structure.md](docs/monorepo-structure.md) | Layout, surfaces, env, aliases, codegen                           |
 | [AGENTS.md](AGENTS.md)                                   | Rules for coding agents                                           |
+| [docs/agent-development.md](docs/agent-development.md)   | Area rules for agents (app modes, Tailwind, i18n, E2E, shell)     |
 | [CONTRIBUTING.md](CONTRIBUTING.md)                       | Branches, commits, hooks                                          |
 | [convex/README.md](convex/README.md)                     | Convex folder map                                                 |
 | [SECURITY.md](SECURITY.md)                               | Vulnerability reporting                                           |
