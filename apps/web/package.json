@@ -6,7 +6,7 @@
   "description": "Product web app (SvelteKit SPA)",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && bun ../../scripts/write-pages-edge-files.ts web",
+    "build": "vite build && bun ../../scripts/write-pages-edge-files.ts web && bun ../../scripts/check-bundle-budget.ts web",
     "analyze": "vite build --mode analyze",
     "preview": "vite preview",
     "prepare": "svelte-kit sync",

@@ -75,14 +75,14 @@ This template does **not** use Turborepo, Nx, or similar orchestrators. Tasks ru
 
 ## Typecheck vs build
 
-| Script      | Command                                                  | Purpose                                                                                           |
-| ----------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `codegen`   | `bun scripts/generate.ts` + `assert-convex-generated.ts` | Restore gitignored generated files before typecheck/test                                          |
-| `check`     | `codegen` → `lint` → `typecheck`                         | Default quality gate (CI checks job, agents after workspace edits)                                |
-| `verify`    | `check` → `test`                                         | Full local/PR-equivalent gate                                                                     |
-| `typecheck` | `tsc -p tsconfig.json --noEmit`                          | Solution-wide check, no emit (`skipLibCheck: true` in base — see comment in `tsconfig.base.json`) |
-| `build`     | `tsc -b`                                                 | Emit `.d.ts` for composite packages (`emitDeclarationOnly`) — **not** SvelteKit app bundles       |
-| `build:all` | `build` + `bun run --filter '*' build`                   | Solution `tsc -b`, then each workspace `build` (skips packages without a script)                  |
+| Script      | Command                                                      | Purpose                                                                                                                                                                 |
+| ----------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `codegen`   | `bun scripts/generate.ts` + `assert-convex-generated.ts`     | Restore gitignored generated files before typecheck/test                                                                                                                |
+| `check`     | `codegen` → `lint` → `typecheck` → i18n parity → docs links  | Default quality gate (CI checks job, agents after workspace edits)                                                                                                      |
+| `verify`    | [scripts/verify.ts](../scripts/verify.ts)                    | Full local gate: labelled steps (codegen, lint, types, docs links, tests, app builds with JS budgets) and a failure summary                                             |
+| `typecheck` | `bun check` on `scripts/`, then each workspace's `typecheck` | `bun check` for TypeScript packages and Convex, `svelte-check` for the apps and `ui-svelte`. Every workspace with code is listed in the root script; add new ones there |
+| `build`     | `tsc -b tsconfig.build.json`                                 | Emit `.d.ts` for composite packages (`emitDeclarationOnly`) — **not** SvelteKit app bundles                                                                             |
+| `build:all` | `build` + `bun run --filter '*' build`                       | Solution `tsc -b`, then each workspace `build` (skips packages without a script)                                                                                        |
 
 Convex has no local bundle artifact — `@repo/convex` `build` is `tsc --noEmit`; production upload is `convex deploy` / CI, not root `build`.
 

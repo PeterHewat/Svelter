@@ -10,7 +10,7 @@ export function clerkIssuerDomainFromPublishableKey(
   publishableKey: string,
 ): string | null {
   const match = publishableKey.trim().match(/^pk_(?:test|live)_(.+)$/);
-  if (!match) return null;
+  if (!match?.[1]) return null;
 
   let encoded = match[1];
   const padding = encoded.length % 4;

@@ -67,13 +67,14 @@ export function parseClerkBindZone(content: string): BindDnsRecord[] {
       continue;
     }
     const match = trimmed.match(/^(\S+)\s+IN\s+(\S+)\s+(\S+)/i);
-    if (!match) {
+    const [, name, type, content] = match ?? [];
+    if (!name || !type || !content) {
       continue;
     }
     records.push({
-      name: match[1].replace(/\.$/, ""),
-      type: match[2].toUpperCase(),
-      content: match[3].replace(/\.$/, ""),
+      name: name.replace(/\.$/, ""),
+      type: type.toUpperCase(),
+      content: content.replace(/\.$/, ""),
     });
   }
   return records;

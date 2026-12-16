@@ -195,4 +195,4 @@ Release notes group **merged PRs** by label ([.github/release.yml](../.github/re
 
 There is no Dependabot: its PRs get no repository secrets, so their CI always failed. Dependencies, including the commit-pinned GitHub Actions, are updated by hand in a monthly `dependencies` PR (`bun outdated -r`, `bun update -r`, then [dependency-overrides.md](dependency-overrides.md) for held versions). CI's `bun run audit` fails on high-severity advisories.
 
-`bun run setup` syncs labels to GitHub once per adopted repo (`github.syncedLabels` in [`.svelter/setup.json`](../.svelter/setup.json)). Definitions live in [`packages/config/github-labels.ts`](../packages/config/github-labels.ts) — keep aligned with [.github/release.yml](../.github/release.yml). Use `chore` for CI and workflow changes.
+`bun run setup` syncs labels to GitHub once per adopted repo (`github.syncedLabels` in `.svelter/setup.json`). Definitions live in [`packages/config/github-labels.ts`](../packages/config/github-labels.ts) — keep aligned with [.github/release.yml](../.github/release.yml). Use `chore` for CI and workflow changes.

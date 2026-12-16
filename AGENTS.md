@@ -68,13 +68,13 @@ Before ending a turn, run what applies to your edits.
 
 On touched `.ts` / `.js` / `.svelte` paths: `bunx organize-imports-cli <paths>`. Don't format by hand. `bun run check` formats the tree with `bun fmt` before it lints, the pre-commit hook in `.githooks/` formats and lints staged files, and CI fails on anything unformatted. `bunx oxlint --fix <paths>` applies the safe lint fixes. Formatting lives in `bunfig.toml` `[fmt]`, lint rules in `.oxlintrc.json`; there is no ESLint or Prettier package.
 
-| Change                           | Command                                          |
-| -------------------------------- | ------------------------------------------------ |
-| `apps/marketing/src/content/**`  | above + `bun run --filter @repo/marketing build` |
-| Docs / Markdown only (elsewhere) | None                                             |
-| `scripts/**` only                | above + `bun run lint`                           |
-| Any `.ts` / `.js` / `.svelte`    | above + `bun run check`                          |
-| Task complete or broad changes   | `bun run verify`                                 |
+| Change                           | Command                                              |
+| -------------------------------- | ---------------------------------------------------- |
+| `apps/marketing/src/content/**`  | above + `bun run --filter @repo/marketing build`     |
+| Docs / Markdown only (elsewhere) | `bun scripts/assert-docs-links.ts`                   |
+| `scripts/**` only                | above + `bun run lint`                               |
+| Any `.ts` / `.js` / `.svelte`    | above + `bun run check`                              |
+| Task complete or broad changes   | `bun run verify` (all tests, app builds, JS budgets) |
 
 ## Error handling
 

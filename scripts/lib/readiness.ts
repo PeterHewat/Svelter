@@ -254,7 +254,8 @@ function buildChecks(root: string): Check[] {
 
   const webhookSecret = webEnv.CLERK_WEBHOOK_SIGNING_SECRET?.trim();
   const webhookConfigured =
-    Boolean(webhookSecret) &&
+    webhookSecret !== undefined &&
+    webhookSecret !== "" &&
     !isPlaceholderEnvValue(webhookSecret) &&
     validateClerkWebhookSigningSecret(webhookSecret) === null;
 

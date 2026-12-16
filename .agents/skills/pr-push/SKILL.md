@@ -123,7 +123,7 @@ Do not run sync again before `check` / `verify`. For path-scoped gates below, st
 
 #### Broad or shared changes → full verify
 
-Run **`bun run verify`** (`check` + workspace tests + scripts tests) when any of these apply:
+Run **`bun run verify`** (`check` steps, all tests, app builds with JS budgets) when any of these apply:
 
 - Root tooling or CI: `scripts/**`, `.github/**`, `.githooks/**`, root `package.json`, `bun.lock`, `.oxlintrc.json`, `bunfig.toml`, TS configs, `.env.example` files
 - Shared packages: `packages/ui-svelte/**`, `packages/utils/**`, `packages/test-utils/**`, `packages/tokens/**`, `packages/config/**`, `packages/env-core/**`

@@ -17,7 +17,7 @@ describe("verifyClerkE2ESecrets", () => {
         return new Response("Unauthorized", { status: 401 });
       }
       throw new Error(`Unexpected fetch: ${url}`);
-    }) as typeof fetch;
+    }) as unknown as typeof fetch;
 
     const result = await verifyClerkE2ESecrets(
       fixturePublishable,
@@ -39,7 +39,7 @@ describe("verifyClerkE2ESecrets", () => {
         });
       }
       throw new Error(`Unexpected fetch: ${url}`);
-    }) as typeof fetch;
+    }) as unknown as typeof fetch;
 
     const result = await verifyClerkE2ESecrets(publishableKey, fixtureSecret);
     expect(result.ok).toBe(false);
@@ -65,7 +65,7 @@ describe("verifyClerkE2ESecrets", () => {
         }
         throw new Error(`Unexpected fetch: ${url}`);
       },
-    ) as typeof fetch;
+    ) as unknown as typeof fetch;
 
     const result = await verifyClerkE2ESecrets(
       fixturePublishable,
@@ -106,7 +106,7 @@ describe("verifyClerkE2ESecrets", () => {
         }
         throw new Error(`Unexpected fetch: ${url}`);
       },
-    ) as typeof fetch;
+    ) as unknown as typeof fetch;
 
     const result = await verifyClerkE2ESecrets(
       fixturePublishable,
@@ -148,7 +148,7 @@ describe("verifyClerkE2ESecrets", () => {
         }
         throw new Error(`Unexpected fetch: ${url}`);
       },
-    ) as typeof fetch;
+    ) as unknown as typeof fetch;
 
     const result = await verifyClerkE2ESecrets(
       fixturePublishable,
@@ -189,7 +189,7 @@ describe("verifyClerkE2ESecrets", () => {
         }
         throw new Error(`Unexpected fetch: ${url}`);
       },
-    ) as typeof fetch;
+    ) as unknown as typeof fetch;
 
     const result = await verifyClerkE2ESecrets(
       fixturePublishable,

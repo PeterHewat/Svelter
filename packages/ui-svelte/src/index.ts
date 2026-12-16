@@ -19,7 +19,7 @@ export { default as Modal } from "./modal.svelte";
 export { default as SiteFooter } from "./site-footer.svelte";
 export { default as SiteLogo } from "./site-logo.svelte";
 export { default as SiteNavLinks } from "./site-nav-links.svelte";
-export type { SiteNavLink } from "./site-nav-links.svelte";
+export type { SiteNavLink } from "./site-nav-link";
 export { default as SubmitButton } from "./submit-button.svelte";
 export { default as MoonIcon } from "./theme-toggle/moon-icon.svelte";
 export { default as SunIcon } from "./theme-toggle/sun-icon.svelte";

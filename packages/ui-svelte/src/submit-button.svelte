@@ -4,7 +4,8 @@
   import type { HTMLButtonAttributes } from "svelte/elements";
   import type { ButtonSize, ButtonVariant } from "./index";
 
-  type Props = HTMLButtonAttributes & {
+  type Props = Omit<HTMLButtonAttributes, "class"> & {
+    class?: string;
     variant?: ButtonVariant;
     size?: ButtonSize;
     pending?: boolean;
