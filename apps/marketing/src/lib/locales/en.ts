@@ -84,6 +84,12 @@ const en = {
     subprocessorPurpose: "Purpose",
     subprocessorLocation: "Location",
   },
+  legal: {
+    lastUpdated: "Last updated:",
+    englishOnly: "This document is available in English only.",
+    templateNotice:
+      "Template text: replace this page with your own, reviewed by counsel, before launch.",
+  },
   footer: {
     copyright: "© {{year}} {{name}}",
     product: "Product",
@@ -95,6 +101,7 @@ const en = {
     security: "Security",
     privacy: "Privacy",
     terms: "Terms",
+    imprint: "Imprint",
   },
   pages: {
     features: { title: "Features" },
@@ -105,6 +112,7 @@ const en = {
     docs: { title: "Documentation" },
     privacy: { title: "Privacy Policy" },
     terms: { title: "Terms of Service" },
+    imprint: { title: "Imprint" },
   },
   language: {
     select: "Select language",

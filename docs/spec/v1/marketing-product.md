@@ -27,7 +27,7 @@ Edit `apps/marketing/src/lib/marketing-content.ts`:
 - [ ] `ProductFrame` screenshot: real product UI (or honest MVP screenshot)
 - [ ] Feature rows: two benefits tied to your product (add a third row in content if needed)
 - [ ] FAQ: answers specific to your free tier, data handling, and upgrade path
-- [ ] Enable optional sections only when you have assets: logo bar, metrics, testimonial, integrations, how-it-works, CTA band (`marketingSections`)
+- [ ] Enable optional sections only when you have assets: logo bar, metrics, testimonial, integrations, how-it-works, CTA band (`marketingSections`). Testimonials (with the logo strip) and About ship with placeholder content: switch them off in `marketingShowcase` (`apps/marketing/src/lib/marketing-content.ts`) until you have real material — their header and footer links hide with them
 
 ### 3. Documentation
 
@@ -67,7 +67,7 @@ Stub routes exist but are **not** in nav by default. Add nav/footer links when y
 
 ### 7. Legal & trust
 
-- [ ] `/legal/privacy` and `/legal/terms` — real copy (lawyer or reputable generator + review)
+- [ ] `/legal/privacy`, `/legal/terms` and `/legal/imprint` — fill the `[placeholders]` in `apps/marketing/src/lib/legal-content.ts`, check every section against what your product does, have it reviewed, then set `LEGAL_IS_TEMPLATE = false` to drop the template notice
 - [ ] Security page: subprocessors and data handling match your stack (Clerk, Convex, host)
 
 ### 8. i18n (optional)

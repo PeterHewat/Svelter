@@ -64,6 +64,12 @@ const ko: TranslationDictionary = {
     back: "← 모든 문서",
     sidebar: "문서 탐색",
   },
+  legal: {
+    lastUpdated: "최종 업데이트:",
+    englishOnly: "이 문서는 영어로만 제공됩니다.",
+    templateNotice:
+      "템플릿 문구입니다. 출시 전에 법률 검토를 거친 자체 내용으로 이 페이지를 바꾸세요.",
+  },
   footer: {
     copyright: "© {{year}} {{name}}",
     product: "제품",
@@ -75,6 +81,7 @@ const ko: TranslationDictionary = {
     security: "보안",
     privacy: "개인정보",
     terms: "약관",
+    imprint: "사업자 정보",
   },
   pages: {
     features: { title: "기능" },
@@ -85,6 +92,7 @@ const ko: TranslationDictionary = {
     docs: { title: "문서" },
     privacy: { title: "개인정보 처리방침" },
     terms: { title: "서비스 약관" },
+    imprint: { title: "사업자 정보" },
   },
   language: {
     select: "언어 선택",

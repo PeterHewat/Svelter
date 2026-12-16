@@ -51,12 +51,14 @@
     })),
   );
 
-  const footerColumns = $derived([
-    { title: t("footer.product"), links: productLinks },
-    { title: t("footer.company"), links: companyLinks },
-    { title: t("footer.resources"), links: resourceLinks },
-    { title: t("footer.legal"), links: legalLinks },
-  ]);
+  const footerColumns = $derived(
+    [
+      { title: t("footer.product"), links: productLinks },
+      { title: t("footer.company"), links: companyLinks },
+      { title: t("footer.resources"), links: resourceLinks },
+      { title: t("footer.legal"), links: legalLinks },
+    ].filter((column) => column.links.length > 0),
+  );
 </script>
 
 <footer class="bg-muted text-muted-foreground py-16 text-sm">

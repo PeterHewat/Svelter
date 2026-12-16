@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 // Reduced motion shows every scroll-reveal section at once, so axe sees final colors.
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
-const ROUTES = ["/en", "/en/docs", "/en/blog"] as const;
+const ROUTES = ["/en", "/en/docs", "/en/blog", "/en/legal/privacy"] as const;
 
 for (const theme of ["light", "dark"] as const) {
   for (const route of ROUTES) {

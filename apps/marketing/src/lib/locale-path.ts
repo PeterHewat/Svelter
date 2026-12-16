@@ -22,15 +22,27 @@ export function localizedAnchor(locale: Locale, fragment: string): string {
   return `${localizedPath(locale)}#${id}`;
 }
 
+export type LegalPage = "security" | "privacy" | "terms" | "imprint";
+
+/** All legal page segments, in footer order. */
+export const LEGAL_PAGES = [
+  "security",
+  "privacy",
+  "terms",
+  "imprint",
+] as const satisfies readonly LegalPage[];
+
 /**
- * Build a locale-prefixed legal page URL with a hash fragment (e.g. `/en/legal#privacy`).
+ * Build a locale-prefixed legal page URL (e.g. `/en/legal/privacy`).
  *
  * @param locale - Locale segment
- * @param fragment - Section id without `#` (`security`, `privacy`, `terms`)
+ * @param page - Legal page segment (`security`, `privacy`, `terms`, `imprint`)
+ * @returns Path such as `/en/legal/privacy`
+ * @example
+ * localizedLegalPath("fr", "terms"); // "/fr/legal/terms"
  */
-export function localizedLegalAnchor(locale: Locale, fragment: string): string {
-  const id = fragment.replace(/^#/, "");
-  return `${localizedPath(locale, "legal")}#${id}`;
+export function localizedLegalPath(locale: Locale, page: LegalPage): string {
+  return localizedPath(locale, `legal/${page}`);
 }
 
 /**

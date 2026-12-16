@@ -94,14 +94,44 @@ export type SubprocessorRow = {
   location: string;
 };
 
-export type LegalPageContent = {
+export type LegalSecurityContent = {
   /** Intro paragraph — replace in v1. */
   intro: string;
-};
-
-export type LegalSecurityContent = LegalPageContent & {
   subprocessors: SubprocessorRow[];
 };
+
+/**
+ * Homepage sections that ship with placeholder material (made-up quotes,
+ * logos and team). Set a flag to `false` to hide a section together with its
+ * header and footer links until real content replaces it; the content stays
+ * in this file.
+ */
+export const marketingShowcase = {
+  /** Quotes and, under them, the customer logo strip (`customerLogos.enabled`). */
+  testimonials: true,
+  /** About intro and team cards (`#about`). */
+  about: true,
+} as const satisfies Record<string, boolean>;
+
+/** Homepage section keys and anchor ids that {@link marketingShowcase} can hide. */
+const SHOWCASE_SECTION_IDS: Record<string, keyof typeof marketingShowcase> = {
+  about: "about",
+  testimonial: "testimonials",
+  testimonials: "testimonials",
+};
+
+/**
+ * Whether a homepage section (by key or anchor id) is shown.
+ *
+ * @param id - Section key (`testimonial`) or anchor id (`testimonials`, `about`)
+ * @returns False for a showcase section that is switched off
+ * @example
+ * isMarketingSectionVisible("pricing"); // true — not a showcase section
+ */
+export function isMarketingSectionVisible(id: string): boolean {
+  const flag = SHOWCASE_SECTION_IDS[id];
+  return flag === undefined || marketingShowcase[flag];
+}
 
 /** Template marketing body copy — replace in v1. Labels live in i18n (`mt()`). */
 export const marketingContent = {
@@ -371,13 +401,5 @@ export const marketingContent = {
         },
       ] satisfies SubprocessorRow[],
     } satisfies LegalSecurityContent,
-    privacy: {
-      intro:
-        "Placeholder privacy policy. Engage counsel and replace this entire page before collecting user data in production.",
-    } satisfies LegalPageContent,
-    terms: {
-      intro:
-        "Placeholder terms of service. Replace with counsel-reviewed terms before launch.",
-    } satisfies LegalPageContent,
   },
 };

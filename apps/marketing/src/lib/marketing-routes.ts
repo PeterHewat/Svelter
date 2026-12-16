@@ -1,10 +1,15 @@
 import { getDocSlugs } from "#lib/docs.ts";
 import { MARKETING_LOCALES } from "#lib/i18n.ts";
-import { localizedPath } from "#lib/locale-path.ts";
+import { LEGAL_PAGES, localizedPath } from "#lib/locale-path.ts";
 import { getAllPosts } from "#lib/posts.ts";
 
 /** Static route segments under `/[lang]/` (no leading slash). */
-export const MARKETING_STATIC_ROUTES = ["", "blog", "docs", "legal"] as const;
+export const MARKETING_STATIC_ROUTES = [
+  "",
+  "blog",
+  "docs",
+  ...LEGAL_PAGES.map((page) => `legal/${page}` as const),
+] as const;
 
 /**
  * All prerendered marketing paths (locale prefix included, no origin).
