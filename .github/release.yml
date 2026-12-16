@@ -12,7 +12,6 @@ changelog:
       - wontfix
       - question
     authors:
-      - dependabot[bot]
       - github-actions[bot]
 
   categories:
@@ -40,7 +39,6 @@ changelog:
     - title: Dependencies
       labels:
         - dependencies
-        - github-actions
 
     - title: Other Changes
       labels:

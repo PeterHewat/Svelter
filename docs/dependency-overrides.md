@@ -1,33 +1,26 @@
-# Dependency overrides
+# Dependency overrides, held versions and ignored advisories
 
-Root [package.json](../package.json) `overrides` pin **transitive** dependency versions for security fixes. Run `bun run audit` after changing them. **Keep the version column in this table aligned with `package.json` on every override change.**
+## Shared ranges (catalog)
 
-| Package             | Override   | Reason                                                                                                                 |
-| ------------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `ws`                | `^8.21.0`  | ReDoS / security advisories in older 8.x                                                                               |
-| `devalue`           | `^5.8.1`   | SSR serialization; keep on patched 5.x                                                                                 |
-| `minimatch`         | `^10.2.5`  | ReDoS in older minimatch                                                                                               |
-| `glob`              | `^13.0.6`  | Aligns with minimatch 10.x tree                                                                                        |
-| `test-exclude`      | `^8.0.0`   | Coverage tooling chain                                                                                                 |
-| `brace-expansion`   | `^5.0.7`   | ReDoS in older brace-expansion                                                                                         |
-| `picomatch`         | `^4.0.5`   | Aligns with tooling that depends on picomatch 4                                                                        |
-| `yaml`              | `^2.9.0`   | [GHSA-48c2-rrv3-qjmp](https://github.com/advisories/GHSA-48c2-rrv3-qjmp) (stack overflow in nested YAML)               |
-| `@tootallnate/once` | `^3.0.1`   | [GHSA-vpq2-c234-7xj6](https://github.com/advisories/GHSA-vpq2-c234-7xj6) (transitive tooling)                          |
-| `smol-toml`         | `^1.7.0`   | [GHSA-v3rj-xjv7-4jmq](https://github.com/advisories/GHSA-v3rj-xjv7-4jmq) (transitive tooling)                          |
-| `tar`               | `^7.5.19`  | [GHSA-83g3-92jg-28cx](https://github.com/advisories/GHSA-83g3-92jg-28cx) (transitive extraction)                       |
-| `srvx`              | `^0.11.21` | [GHSA-p36q-q72m-gchr](https://github.com/advisories/GHSA-p36q-q72m-gchr) (transitive tooling)                          |
-| `path-to-regexp`    | `^8.4.2`   | [GHSA-9wv6-86v2-598j](https://github.com/advisories/GHSA-9wv6-86v2-598j) (transitive tooling pins)                     |
-| `undici`            | `^8.7.0`   | Multiple GHSA advisories in Wrangler / tooling transitive tree                                                         |
-| `esbuild`           | `^0.28.1`  | [GHSA-gv7w-rqvm-qjhr](https://github.com/advisories/GHSA-gv7w-rqvm-qjhr) (binary integrity in Deno API)                |
-| `js-cookie`         | `^3.0.8`   | [GHSA-qjx8-664m-686j](https://github.com/advisories/GHSA-qjx8-664m-686j) (`svelte-clerk` → `@clerk/shared` pins 3.0.5) |
+External dependencies used by more than one workspace (Svelte, SvelteKit, Vite, Vitest, Tailwind, Convex, Playwright, …) are declared once in the root [package.json](../package.json) `catalog` and referenced with `catalog:` in each workspace. To move one, edit its catalog entry, run `bun install`, then `bun run verify`. Keep `workspace:*` for internal packages. See [Bun catalogs](https://bun.sh/docs/pm/catalogs).
 
-Re-add an override only when `bun audit` reports a vulnerable range and upstream has not released a fix.
+## Overrides
+
+Root `package.json` `overrides` force a patched transitive version when a parent still declares a vulnerable one. **There are none today:** every advisory in the tree has a fix that the parents accept.
+
+Add an override only for a demonstrated advisory that upstream cannot yet resolve, and check that the consumer supports the replacement version. Add a row here with the affected parent, the advisory, the forced version and when to remove it; then run `bun run audit` and `bun run verify`.
+
+| Package | Forced to | Parent | Advisory | Remove when |
+| ------- | --------- | ------ | -------- | ----------- |
 
 ## Ignored advisories
 
-`bun run audit` (also what CI runs) ignores advisories that have no fixed release and only reach
-tooling that never ships. Remove each ignore once its reason is gone.
+`bun run audit` (also what CI runs) ignores advisories that do not reach this code and have no fix in the supported range. Remove each ignore once its reason is gone.
 
-| Advisory                                                                 | Package        | Why it is ignored                                                                                                                                                                                              |
-| ------------------------------------------------------------------------ | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [GHSA-vfj7-8cjw-p6xm](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm) | `braces@3.0.3` | No fixed release. Reached only through `@clerk/ui` → Solana wallet adapter → `react-native` (an installed peer) → `metro` → `micromatch`; nothing ships it. Goes away with the move from Clerk to Better Auth. |
+| Advisory                                                                 | Package               | Why it is ignored                                                                                                                                                                                   |
+| ------------------------------------------------------------------------ | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [GHSA-3r8g-jcqq-3p5j](https://github.com/advisories/GHSA-3r8g-jcqq-3p5j) | `@sveltejs/kit` `2.x` | DoS while parsing a remote functions `form`. Neither app uses remote functions (the product app is a static SPA, marketing is prerendered with no server). Fixed only in SvelteKit 3; goes with it. |
+
+## Updating
+
+There is no Dependabot. Once a month, update by hand in a `dependencies` PR: `bun outdated -r`, `bun update -r` (stays within the declared ranges), bump catalog entries across majors deliberately, and update the commit-pinned GitHub Actions in `.github/`.

@@ -67,7 +67,7 @@ Subpath imports for `@repo/utils` (prefer narrow imports in new code):
 
 ## Task orchestration
 
-This template does **not** use Turborepo, Nx, or similar orchestrators. Tasks run via Bun workspaces, root [package.json](../package.json) scripts, and `bun run --filter` ([development.md#commands](./development.md#commands)). CI uses path-based job selection and cached installs via `.github/actions/setup-bun`. Rationale: [ADR-003](./adr/003-bun-native-monorepo-tasks-and-ci.md).
+This template does **not** use Turborepo, Nx, or similar orchestrators. Tasks run via Bun workspaces, root [package.json](../package.json) scripts, and `bun run --filter` ([development.md#commands](./development.md#commands)). CI runs every job on every PR with cached installs via `.github/actions/setup-bun`. Rationale: [ADR-003](./adr/003-bun-native-monorepo-tasks-and-ci.md).
 
 `@repo/config` is a workspace package (`noEmit`); Vite still transpiles `aliases.ts` at config load time.
 
@@ -135,6 +135,6 @@ See [ADR-002: Package boundary authoring](./adr/002-package-boundary-authoring.m
 
 ## Dependency overrides
 
-Root `package.json` `overrides` pin transitive versions for security. Rationale and version table: [dependency-overrides.md](./dependency-overrides.md). Update that doc whenever overrides change.
+Shared external dependency ranges live once in the root `package.json` `catalog`; workspace manifests refer to them with `catalog:`. Root `overrides` pin transitive versions only for unresolved security advisories. Catalog, overrides and ignored advisories: [dependency-overrides.md](./dependency-overrides.md). Update that doc whenever any of them change.
 
 ## Further reading

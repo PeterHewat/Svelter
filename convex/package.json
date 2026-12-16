@@ -13,9 +13,9 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
-    "convex": "^1.42.1",
-    "jose": "^6.2.3",
-    "standardwebhooks": "^1.0.0"
+    "convex": "catalog:",
+    "jose": "catalog:",
+    "standardwebhooks": "^1.4.2"
   },
   "devDependencies": {
     "@edge-runtime/vm": "^5.0.0",

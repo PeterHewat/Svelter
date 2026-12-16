@@ -6,7 +6,7 @@ export type GithubLabelSpec = {
 };
 
 /**
- * Label definitions for release notes, Dependabot, and triage.
+ * Label definitions for release notes and triage.
  * Keep aligned with [.github/release.yml](../../.github/release.yml).
  */
 export const GITHUB_LABELS: readonly GithubLabelSpec[] = [
@@ -46,11 +46,6 @@ export const GITHUB_LABELS: readonly GithubLabelSpec[] = [
     description: "Dependency updates",
   },
   {
-    name: "github-actions",
-    color: "000000",
-    description: "GitHub Actions version updates",
-  },
-  {
     name: "chore",
     color: "fef2c0",
     description: "Internal work with no user-facing impact",
@@ -64,16 +59,6 @@ export const GITHUB_LABELS: readonly GithubLabelSpec[] = [
     name: "ignore-for-release",
     color: "ffffff",
     description: "Exclude from generated release notes",
-  },
-  {
-    name: "monorepo",
-    color: "ededed",
-    description: "Monorepo-wide dependency update (Dependabot)",
-  },
-  {
-    name: "typescript",
-    color: "3178c6",
-    description: "TypeScript-related dependency update (Dependabot)",
   },
   {
     name: "duplicate",
