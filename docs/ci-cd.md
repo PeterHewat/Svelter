@@ -135,7 +135,7 @@ Two direct-upload projects from this monorepo (`apps/web`, `apps/marketing`). Pr
 
 **Staging:** merge to `main` → [staging.yml](../.github/workflows/staging.yml) deploys both apps with `wrangler pages deploy … --branch=staging`.
 
-Tune CSP in `packages/config/pages-edge.ts` (emitted to `apps/web/build/_headers`).
+Tune CSP in `packages/config/pages-edge.ts` (emitted to `apps/web/build/_headers` and `apps/marketing/build/_headers`; marketing inline scripts are allowed by build-time hash).
 
 Deploy actions: [deploy-convex](../.github/actions/deploy-convex), [deploy-web](../.github/actions/deploy-web), [deploy-marketing](../.github/actions/deploy-marketing).
 

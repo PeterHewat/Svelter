@@ -22,6 +22,16 @@ describe("marketingPagesHeadersFile", () => {
     expect(headers).toContain(IMMUTABLE_ASSET_CACHE_CONTROL);
     expect(headers).toContain("/init.js");
     expect(headers).toContain(MARKETING_INIT_CACHE_CONTROL);
-    expect(headers).not.toContain("Content-Security-Policy:");
+    expect(headers).toContain("Content-Security-Policy: default-src 'self'");
+  });
+
+  test("allows inline scripts only by hash", () => {
+    const headers = marketingPagesHeadersFile({
+      scriptHashes: ["'sha256-abc'"],
+    });
+    expect(headers).toContain(
+      "script-src 'self' 'sha256-abc'; script-src-attr 'none'",
+    );
+    expect(headers).not.toMatch(/script-src[^;]*'unsafe-inline'/);
   });
 });

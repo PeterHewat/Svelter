@@ -46,9 +46,41 @@ export function webPagesHeadersFile(options?: {
 }
 
 /**
- * Cloudflare Pages `_headers` body for the marketing SSG site (no CSP).
+ * Content-Security-Policy for the prerendered marketing site. Its only script is
+ * `static/init.js`; inline scripts are allowed solely by hash.
+ *
+ * @param options.scriptHashes - Inline script SHA-256 sources from the build output
+ * @returns Header value
+ * @example
+ * buildMarketingContentSecurityPolicy({ scriptHashes: ["'sha256-…'"] });
  */
-export function marketingPagesHeadersFile(): string {
+export function buildMarketingContentSecurityPolicy(options?: {
+  scriptHashes?: readonly string[];
+}): string {
+  const scriptSrc = ["'self'", ...(options?.scriptHashes ?? [])];
+  return [
+    "default-src 'self'",
+    `script-src ${scriptSrc.join(" ")}`,
+    "script-src-attr 'none'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self' data:",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join("; ");
+}
+
+/**
+ * Cloudflare Pages `_headers` body for the marketing SSG site.
+ *
+ * @param options.scriptHashes - Inline script SHA-256 sources from the build output
+ */
+export function marketingPagesHeadersFile(options?: {
+  scriptHashes?: readonly string[];
+}): string {
   const lines = [
     "/_app/immutable/*",
     `  ${IMMUTABLE_ASSET_CACHE_CONTROL}`,
@@ -58,6 +90,7 @@ export function marketingPagesHeadersFile(): string {
     "",
     "/*",
     ...BASE_SECURITY_HEADERS.map((h) => `  ${h}`),
+    `  Content-Security-Policy: ${buildMarketingContentSecurityPolicy(options)}`,
     "",
   ];
   return lines.join("\n");
