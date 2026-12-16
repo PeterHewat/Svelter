@@ -107,7 +107,7 @@ base=main
 
 #### Docs-only
 
-When **every** changed path is docs-only (same patterns as [ci-detect-changes.sh](../../../scripts/ci-detect-changes.sh): `docs/**`, `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`, `SECURITY.md`, `LICENSE`):
+When **every** changed path is docs-only (`docs/**`, `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `CLAUDE.md`, `SECURITY.md`, `LICENSE`):
 
 ```bash
 bun run format
@@ -207,13 +207,12 @@ Apply **one** primary label.
 | `security`        | Security fix or hardening                                                         |
 | `documentation`   | Docs-only or primarily documentation                                              |
 | `dependencies`    | Dependency version bumps in committed manifests                                   |
-| `github-actions`  | GitHub Actions workflow changes                                                   |
 | `chore`           | Internal or tooling work with no user-facing impact (excluded from release notes) |
 | `test`            | Test-only changes (excluded from release notes)                                   |
 
 These labels are **mutually exclusive** primary categories — apply only one. On update, if the drafted label differs from the PR's current primary label, `--remove-label` the old one before or when adding the new one.
 
-Prefer `fix` over `bug` on PRs. Do not apply Dependabot-only labels (`monorepo`, `typescript`) to agent-opened PRs.
+Prefer `fix` over `bug` on PRs. Use `chore` for CI and workflow changes.
 
 ## 3. Execute
 

@@ -199,7 +199,7 @@ bun run --filter @repo/web e2e
 
 Playwright does **not** run on pull requests. In CI: Actions → **E2E** → **Run workflow** ([ci-cd.md](./ci-cd.md#e2e-tests-playwright)); UI-only runs without secrets; full suite needs [repository secrets](./ci-cd.md#repository-secrets) including `CONVEX_DEPLOY_KEY`.
 
-PR CI runs `test:coverage` in path-based jobs (`@repo/web` + `@repo/ui-svelte` enforce thresholds when `apps/web` changes; `@repo/config`, `@repo/env-core`, `@repo/marketing`, `@repo/convex` when those paths change).
+PR CI runs `test:coverage` for every workspace on every pull request (`@repo/web` + `@repo/ui-svelte` enforce thresholds).
 
 Re-run `bun run setup` when local setup is complete ([getting-started.md](./getting-started.md)).
 

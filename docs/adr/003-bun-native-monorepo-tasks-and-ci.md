@@ -11,7 +11,7 @@ This repository is a **small Bun workspace monorepo** (two apps, several package
 - Root and workspace `package.json` scripts
 - `bun run --filter <workspace> <script>`
 - TypeScript project references (`tsc -b`, solution `typecheck`)
-- GitHub Actions with **path-based change detection** and **per-job** `bun install --frozen-lockfile`
+- GitHub Actions running **every job on every PR**, each with a cached `bun install --frozen-lockfile`
 
 Teams scaling monorepos often adopt **Turborepo** (pipeline + remote cache) or **Nx** (project graph, generators, boundary rules). Both add concepts, config surface, and CI entrypoints that compete with the template’s goal: stay Bun-centric and easy to understand on day one.
 
@@ -25,7 +25,7 @@ Teams scaling monorepos often adopt **Turborepo** (pipeline + remote cache) or *
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Local tasks            | Root scripts (`dev`, `generate`, `test`, `lint`, …) and `bun run --filter @repo/*`                                                                                                                     |
 | TypeScript build graph | `tsconfig.json` references + `tsc -b` / `typecheck` (see [monorepo-structure.md](../monorepo-structure.md#typecheck-vs-build))                                                                         |
-| Affected work in CI    | Path rules in [scripts/lib/monorepo-paths.sh](../../scripts/lib/monorepo-paths.sh) (sourced by [ci-detect-changes.sh](../../scripts/ci-detect-changes.sh)); extend when new shared packages appear     |
+| Affected work in CI    | None: every PR runs every job (a few minutes in all). Path-based selection was removed because it saved little and let gaps through                                                                    |
 | CI install time        | `.github/actions/setup-bun` caches `node_modules` + Bun install cache (key includes `bun-revision` + `bun.lock`); `--ignore-scripts` in CI; fewer jobs (checks, web, marketing share one install each) |
 | Boundaries             | Document in [ADR-002](./002-package-boundary-authoring.md); enforce with oxlint `no-restricted-imports` rules as the repo matures—not via Nx module boundaries                                         |
 | Per-surface tests      | Prefer explicit scripts (`test:web`, package-level `test`) over a single growing `bun run --filter '*' test` as workspaces multiply                                                                    |
@@ -50,9 +50,9 @@ Adopters may add Turborepo or Nx in their fork; supersede this ADR if they do.
 
 ### Negative
 
-- **Manual CI maintenance** when adding workspaces or shared packages (path filters must be updated)
+- **Manual CI maintenance** when adding workspaces (add their tests to a job)
 - **No remote task cache** across machines/CI by default—must implement GitHub Actions caching and disciplined scripts
-- **Affected detection** is coarser than a full project graph until path rules are improved
+- **No affected detection**: every PR pays for the whole suite
 - **Boundary enforcement** remains documentation + lint unless adopters add tooling
 
 ### Revisit this decision when

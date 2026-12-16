@@ -23,6 +23,6 @@
     "vitest": ">=4.1.10"
   },
   "devDependencies": {
-    "convex-svelte": "^0.14.0"
+    "convex-svelte": "catalog:"
   }
 }

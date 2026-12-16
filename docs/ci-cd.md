@@ -20,7 +20,7 @@
 
 **Production Pages build:** [deploy.yml](../.github/workflows/deploy.yml) runs `bun scripts/generate-convex.ts` and `bun run --filter @repo/web build` with GitHub **`production`** environment secrets (`PUBLIC_CONVEX_URL`, `PUBLIC_CLERK_PUBLISHABLE_KEY`).
 
-**No Turborepo/Nx:** Path-based jobs and [setup-bun](../.github/actions/setup-bun/action.yml) (`bun install --ignore-scripts` in CI; lifecycle scripts run only where needed). See [ADR-003](./adr/003-bun-native-monorepo-tasks-and-ci.md).
+**No Turborepo/Nx:** Every PR runs every job, with cached installs via [setup-bun](../.github/actions/setup-bun/action.yml) (`bun install --ignore-scripts` in CI; lifecycle scripts run only where needed). See [ADR-003](./adr/003-bun-native-monorepo-tasks-and-ci.md).
 
 ## Deployment tiers
 
@@ -45,15 +45,13 @@ Create **`production`** under **Settings → Environments** and add prod credent
 
 ## CI behavior
 
-Job definitions live in [ci.yml](../.github/workflows/ci.yml). Use **CI required** as the merge gate; other jobs may show **Success (skipped)** when paths or secrets do not apply.
-
-**Docs-only PRs:** only **CI checks** runs `bun fmt --check`; lint/typecheck/build are skipped.
+Job definitions live in [ci.yml](../.github/workflows/ci.yml). Use **CI required** as the merge gate. Every pull request runs every job: the whole suite takes a few minutes, and skipping jobs by changed paths saved little while letting gaps slip through. `main` only changes through squash-merged pull requests, so the secret scan in **CI checks** covers everything that lands.
 
 **`CONVEX_DEPLOY_KEY` (repository):** `convex/_generated/` is not committed. The **checks** job runs `bun run check` (codegen + lint + typecheck). Other jobs that build or test the web app or Convex backend run `bun scripts/generate-convex.ts` and **fail** if the repository deploy key is missing. Use a **dev or preview** deploy key at repository level; keep the **production** key in the GitHub **`production`** environment only ([repository secrets](#repository-secrets) · [setup wizard](./getting-started.md#2-setup-wizard-bun-run-setup)).
 
-**Web job:** When `apps/web/**` changes, one job builds `@repo/web` and runs `test:coverage` for `@repo/web`, `@repo/ui-svelte`, and `@repo/utils` (plus utils integration tests). Coverage is reported in CI; no minimum thresholds are enforced — add `coverage.thresholds` in your fork when you want hard gates.
+**Web job:** builds `@repo/web` and runs `test:coverage` for `@repo/web`, `@repo/ui-svelte`, and `@repo/utils` (plus utils integration tests). Coverage is reported in CI; no minimum thresholds are enforced — add `coverage.thresholds` in your fork when you want hard gates.
 
-**Package / marketing / Convex jobs:** `test:coverage` for `@repo/config`, `@repo/env-core`, `@repo/marketing`, and `@repo/convex` when those paths change.
+**Package / marketing / Convex jobs:** `test:coverage` for `@repo/config`, `@repo/env-core`, `@repo/marketing`, and `@repo/convex`; the package job also runs the `scripts/` tests.
 
 ## Branch protection
 
@@ -71,10 +69,10 @@ In **Settings → Branches** → add a rule for `main`:
 
 Suggested **required status checks** (from [ci.yml](../.github/workflows/ci.yml)):
 
-| Check       | Job                                                                                             |
-| ----------- | ----------------------------------------------------------------------------------------------- |
-| CI required | `required` (job id; display name **CI required** — aggregates path-based jobs)                  |
-| CI checks   | `checks` (detect, audit, secrets, format/lint/typecheck) — optional duplicate of the gate above |
+| Check       | Job                                                                                     |
+| ----------- | --------------------------------------------------------------------------------------- |
+| CI required | `required` (job id; display name **CI required** — fails unless every job succeeded)    |
+| CI checks   | `checks` (audit, secrets, format/lint/typecheck) — optional duplicate of the gate above |
 
 `checks` replaces the former `detect-changes`, `security-audit`, `secrets-scan`, and `quality` jobs. Remove obsolete required checks named `security-audit`, `secrets-scan`, or old job ids (`ci-required`, `ci-checks`) from branch protection if still listed.
 
@@ -195,6 +193,6 @@ Release notes group **merged PRs** by label ([.github/release.yml](../.github/re
 | `test`, `chore`, `ignore-for-release`                                                | Excluded from release notes                   |
 | `duplicate`, `invalid`, `wontfix`, `question`                                        | Issue triage                                  |
 
-Dependabot applies `dependencies`, `github-actions`, `monorepo`, and `typescript`; bot PRs are excluded from notes by author.
+There is no Dependabot: its PRs get no repository secrets, so their CI always failed. Dependencies, including the commit-pinned GitHub Actions, are updated by hand in a monthly `dependencies` PR (`bun outdated -r`, `bun update -r`, then [dependency-overrides.md](dependency-overrides.md) for held versions). CI's `bun run audit` fails on high-severity advisories.
 
 `bun run setup` syncs labels to GitHub once per adopted repo (`github.syncedLabels` in [`.svelter/setup.json`](../.svelter/setup.json)). Definitions live in [`packages/config/github-labels.ts`](../packages/config/github-labels.ts) — keep aligned with [.github/release.yml](../.github/release.yml). Use `chore` for CI and workflow changes.

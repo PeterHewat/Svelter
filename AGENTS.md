@@ -17,7 +17,7 @@
 - **Env (three layers):** `loadWebEnv` in `apps/web/src/lib/web-env.ts`; `requireEnv` in `convex/lib/env.ts` for Convex dashboard vars — never `process.env` in app code; do not import `@repo/utils` from Convex. See [docs/monorepo-structure.md](docs/monorepo-structure.md).
 - Prefer `@repo/utils/*` subpaths (`/env`, `/theme`, `/i18n`, …) over the root barrel
 - Server state: `convex-svelte` `useQuery` / `useConvexClient().mutation` — not `useEffect` + `fetch`
-- Root `package.json` `overrides`: keep [docs/dependency-overrides.md](docs/dependency-overrides.md) in sync when pins change
+- Shared external versions live in the root `package.json` `catalog` (`catalog:` in workspaces); keep [docs/dependency-overrides.md](docs/dependency-overrides.md) in sync with root `overrides` and audit ignores
 - **Convex usage:** a Convex plan's included quota (database I/O, storage, function calls) is shared by every project on the same team, and counts what scripts read and write as well as what the app does. A `convex import`, a seed, a backfill, a migration or clearing a table can use hundreds of MB of database I/O. Before running one against a deployment, estimate its I/O, say it, and run it once; never repeat it to measure its cost. Scripts that reload data send only what changed, and functions a script calls in a loop never scan a whole table. Keep large static data on the CDN, not in Convex, unless the server needs it. Usage: Convex dashboard → Team settings → Usage (it lags by hours).
 
 ## Tailwind v4
@@ -97,16 +97,20 @@ The agent shell is not an interactive terminal. Commands that exit immediately w
 
 **On any hang, timeout, or empty background output:** stop immediately, tell the user which command failed, ask them to run it locally and paste output, then continue from docs/code fallbacks.
 
-<!-- convex-ai-start -->
+<!-- BEGIN:convex-agent-rules -->
 
-This project uses [Convex](https://convex.dev) as its backend.
+## This is NOT the Convex you know
 
-When working on Convex code, **always read
-`convex/_generated/ai/guidelines.md` first** for important guidelines on
-how to correctly use Convex APIs and patterns. The file contains rules that
-override what you may have learned about Convex from training data.
+<!-- prettier-ignore -->
+This version of Convex may differ from your training data: APIs, conventions and
+recommended components may all have changed. Before writing any Convex code,
+read `node_modules/convex/docs/what-to-use-when.md` first, then the relevant
+guide in `node_modules/convex/docs/`. They match the installed version.
 
-Convex agent skills for common tasks can be installed by running
-`npx convex ai-files install`.
+`node_modules/convex/docs/index.md` lists every page.
 
-<!-- convex-ai-end -->
+`npx convex dev` adds this block back if it's removed, so commit it with your
+work.
+
+<!-- To turn this off, run npx convex ai-files disable. -->
+<!-- END:convex-agent-rules -->
