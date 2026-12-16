@@ -65,6 +65,12 @@ const fr: TranslationDictionary = {
     back: "← Toute la documentation",
     sidebar: "Navigation de la documentation",
   },
+  legal: {
+    lastUpdated: "Dernière mise à jour :",
+    englishOnly: "Ce document est disponible en anglais uniquement.",
+    templateNotice:
+      "Texte modèle : remplacez cette page par la vôtre, relue par un juriste, avant le lancement.",
+  },
   footer: {
     copyright: "© {{year}} {{name}}",
     product: "Produit",
@@ -76,6 +82,7 @@ const fr: TranslationDictionary = {
     security: "Sécurité",
     privacy: "Confidentialité",
     terms: "Conditions",
+    imprint: "Mentions légales",
   },
   pages: {
     features: { title: "Fonctionnalités" },
@@ -86,6 +93,7 @@ const fr: TranslationDictionary = {
     docs: { title: "Documentation" },
     privacy: { title: "Politique de confidentialité" },
     terms: { title: "Conditions d'utilisation" },
+    imprint: { title: "Mentions légales" },
   },
   language: {
     select: "Choisir la langue",

@@ -64,6 +64,12 @@ const ru: TranslationDictionary = {
     back: "← Вся документация",
     sidebar: "Навигация по документации",
   },
+  legal: {
+    lastUpdated: "Последнее обновление:",
+    englishOnly: "Этот документ доступен только на английском языке.",
+    templateNotice:
+      "Текст шаблона: перед запуском замените эту страницу собственным текстом, проверенным юристом.",
+  },
   footer: {
     copyright: "© {{year}} {{name}}",
     product: "Продукт",
@@ -75,6 +81,7 @@ const ru: TranslationDictionary = {
     security: "Безопасность",
     privacy: "Конфиденциальность",
     terms: "Условия",
+    imprint: "Выходные данные",
   },
   pages: {
     features: { title: "Возможности" },
@@ -85,6 +92,7 @@ const ru: TranslationDictionary = {
     docs: { title: "Документация" },
     privacy: { title: "Политика конфиденциальности" },
     terms: { title: "Условия использования" },
+    imprint: { title: "Выходные данные" },
   },
   language: {
     select: "Выберите язык",

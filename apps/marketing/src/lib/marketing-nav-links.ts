@@ -1,9 +1,11 @@
 import type { Locale, MarketingTranslationKey } from "#lib/i18n.ts";
 import {
   localizedAnchor,
-  localizedLegalAnchor,
+  localizedLegalPath,
   localizedPath,
+  type LegalPage,
 } from "#lib/locale-path.ts";
+import { isMarketingSectionVisible } from "#lib/marketing-content.ts";
 
 export type MarketingLinkDef = {
   href: (lang: Locale) => string;
@@ -35,44 +37,54 @@ const path = (
     pathSegment: segment,
   }) as const;
 
-const legalAnchor = (
-  fragment: string,
+const legalPage = (
+  page: LegalPage,
   labelKey: MarketingTranslationKey,
 ): MarketingLinkDef =>
   ({
-    href: (lang: Locale) => localizedLegalAnchor(lang, fragment),
+    href: (lang: Locale) => localizedLegalPath(lang, page),
     labelKey,
   }) as const;
 
+/** Drops links to homepage sections that are switched off. */
+function visibleLinks<T extends MarketingLinkDef>(links: readonly T[]): T[] {
+  return links.filter(
+    (link) => !link.sectionId || isMarketingSectionVisible(link.sectionId),
+  );
+}
+
 /** Homepage product anchors — footer Product column. */
-export const productNavLinks = [
+export const productNavLinks = visibleLinks([
   anchor("features", "nav.features"),
   anchor("pricing", "nav.pricing"),
   anchor("faq", "nav.faq"),
-] as const satisfies readonly MarketingLinkDef[];
+] as const satisfies readonly MarketingLinkDef[]);
 
 /** Primary header nav. */
-export const headerNavLinks = [
+export const headerNavLinks = visibleLinks([
   anchor("features", "nav.features"),
   anchor("pricing", "nav.pricing"),
   anchor("faq", "nav.faq"),
   anchor("about", "nav.about"),
   path("docs", "nav.docs"),
   path("blog", "nav.blog"),
-] as const satisfies readonly MarketingLinkDef[];
+] as const satisfies readonly MarketingLinkDef[]);
 
-export const footerCompanyLinks = [
+/** Footer "Company" column (empty, and so hidden, while both sections are off). */
+export const footerCompanyLinks = visibleLinks([
   anchor("about", "footer.about"),
   anchor("testimonials", "footer.testimonials"),
-] as const satisfies readonly MarketingLinkDef[];
+] as const satisfies readonly MarketingLinkDef[]);
 
 export const footerResourceLinks = [
   path("docs", "nav.docs"),
   path("blog", "nav.blog"),
 ] as const satisfies readonly MarketingLinkDef[];
 
+/** Footer legal links (security, privacy, terms, imprint). */
 export const footerLegalLinks = [
-  legalAnchor("security", "footer.security"),
-  legalAnchor("privacy", "footer.privacy"),
-  legalAnchor("terms", "footer.terms"),
+  legalPage("security", "footer.security"),
+  legalPage("privacy", "footer.privacy"),
+  legalPage("terms", "footer.terms"),
+  legalPage("imprint", "footer.imprint"),
 ] as const satisfies readonly MarketingLinkDef[];

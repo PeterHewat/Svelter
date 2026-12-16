@@ -61,6 +61,12 @@ const zh: TranslationDictionary = {
     back: "← 全部文档",
     sidebar: "文档导航",
   },
+  legal: {
+    lastUpdated: "最后更新：",
+    englishOnly: "本文档仅提供英文版本。",
+    templateNotice:
+      "模板文本：上线前请将本页替换为经法律顾问审阅的您自己的内容。",
+  },
   footer: {
     copyright: "© {{year}} {{name}}",
     product: "产品",
@@ -72,6 +78,7 @@ const zh: TranslationDictionary = {
     security: "安全",
     privacy: "隐私",
     terms: "条款",
+    imprint: "法律声明",
   },
   pages: {
     features: { title: "功能" },
@@ -82,6 +89,7 @@ const zh: TranslationDictionary = {
     docs: { title: "文档" },
     privacy: { title: "隐私政策" },
     terms: { title: "服务条款" },
+    imprint: { title: "法律声明" },
   },
   language: {
     select: "选择语言",

@@ -64,6 +64,12 @@ const ja: TranslationDictionary = {
     back: "← すべてのドキュメント",
     sidebar: "ドキュメントナビゲーション",
   },
+  legal: {
+    lastUpdated: "最終更新日:",
+    englishOnly: "この文書は英語でのみ提供されています。",
+    templateNotice:
+      "テンプレートの文章です。公開前に、専門家の確認を受けた独自の内容に置き換えてください。",
+  },
   footer: {
     copyright: "© {{year}} {{name}}",
     product: "プロダクト",
@@ -75,6 +81,7 @@ const ja: TranslationDictionary = {
     security: "セキュリティ",
     privacy: "プライバシー",
     terms: "利用規約",
+    imprint: "運営者情報",
   },
   pages: {
     features: { title: "機能" },
@@ -85,6 +92,7 @@ const ja: TranslationDictionary = {
     docs: { title: "ドキュメント" },
     privacy: { title: "プライバシーポリシー" },
     terms: { title: "利用規約" },
+    imprint: { title: "運営者情報" },
   },
   language: {
     select: "言語を選択",

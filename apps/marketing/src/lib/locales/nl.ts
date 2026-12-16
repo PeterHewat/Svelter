@@ -64,6 +64,12 @@ const nl: TranslationDictionary = {
     back: "← Alle documentatie",
     sidebar: "Documentatienavigatie",
   },
+  legal: {
+    lastUpdated: "Laatst bijgewerkt:",
+    englishOnly: "Dit document is alleen in het Engels beschikbaar.",
+    templateNotice:
+      "Sjabloontekst: vervang deze pagina vóór de lancering door uw eigen, juridisch gecontroleerde tekst.",
+  },
   footer: {
     copyright: "© {{year}} {{name}}",
     product: "Product",
@@ -75,6 +81,7 @@ const nl: TranslationDictionary = {
     security: "Beveiliging",
     privacy: "Privacy",
     terms: "Voorwaarden",
+    imprint: "Colofon",
   },
   pages: {
     features: { title: "Functies" },
@@ -85,6 +92,7 @@ const nl: TranslationDictionary = {
     docs: { title: "Documentatie" },
     privacy: { title: "Privacybeleid" },
     terms: { title: "Servicevoorwaarden" },
+    imprint: { title: "Colofon" },
   },
   language: {
     select: "Taal kiezen",
