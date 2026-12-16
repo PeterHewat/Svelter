@@ -1,5 +1,7 @@
 /** Clerk-related CSP source expressions (see Clerk CSP docs). */
 
+import { cloudflareAnalyticsCspSources } from "./web-analytics";
+
 const CLERK_SCRIPT_SRC = [
   "https://*.clerk.accounts.dev",
   "https://challenges.cloudflare.com",
@@ -64,17 +66,21 @@ export function clerkFapiOriginFromPublishableKey(
  * Builds the web SPA Content-Security-Policy string.
  *
  * @param options.clerkFapiOrigin - Clerk Frontend API origin from the build-time publishable key (production custom domains)
+ * @param options.analyticsToken - `PUBLIC_CF_ANALYTICS_TOKEN`; allows the Web Analytics beacon when valid
  */
 export function buildWebContentSecurityPolicy(options?: {
   clerkFapiOrigin?: string | null;
+  analyticsToken?: string | null;
 }): string {
   const clerkFapiOrigin = options?.clerkFapiOrigin?.trim() || null;
+  const analytics = cloudflareAnalyticsCspSources(options?.analyticsToken);
 
   const scriptSrc = [
     "'self'",
     "'unsafe-inline'",
     ...CLERK_SCRIPT_SRC,
     ...GOOGLE_IDENTITY_SCRIPT_SRC,
+    ...analytics.script,
   ];
   const connectSrc = [
     "'self'",
@@ -83,6 +89,7 @@ export function buildWebContentSecurityPolicy(options?: {
     "https://*.convex.site",
     ...CLERK_CONNECT_SRC,
     ...GOOGLE_IDENTITY_PARENT_SRC,
+    ...analytics.connect,
   ];
   const frameSrc = [
     "'self'",

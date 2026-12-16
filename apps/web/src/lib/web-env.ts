@@ -25,6 +25,12 @@ export function loadWebEnv() {
         parse: asBoolean,
         optional: true,
       },
+      /** Cloudflare Web Analytics site token; analytics stay off when unset. */
+      cfAnalyticsToken: {
+        key: "PUBLIC_CF_ANALYTICS_TOKEN",
+        parse: asString,
+        optional: true,
+      },
     },
     {
       PUBLIC_CONVEX_URL: import.meta.env.PUBLIC_CONVEX_URL,
@@ -32,6 +38,7 @@ export function loadWebEnv() {
         .PUBLIC_CLERK_PUBLISHABLE_KEY,
       PUBLIC_CLIENT_ERROR_REPORTING: import.meta.env
         .PUBLIC_CLIENT_ERROR_REPORTING,
+      PUBLIC_CF_ANALYTICS_TOKEN: import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN,
     },
   );
 }

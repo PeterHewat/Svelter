@@ -18,6 +18,7 @@
     convexErrorReportSender,
     installClientErrorReporting,
   } from "#lib/errors/client-error-report.ts";
+  import { installWebAnalytics } from "#lib/web-analytics.ts";
   import { loadWebEnv } from "#lib/web-env.ts";
   import { version } from "$app/env";
   import { useTranslation } from "#lib/i18n.ts";
@@ -63,6 +64,7 @@
       });
     }
     initializeTheme();
+    installWebAnalytics(env.cfAnalyticsToken, page.url.pathname);
   });
 </script>
 

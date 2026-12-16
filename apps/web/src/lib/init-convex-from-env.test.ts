@@ -37,6 +37,7 @@ describe("initConvexFromEnv", () => {
       convexUrl: "https://example.convex.cloud",
       clerkPublishableKey: "pk_test",
       clientErrorReporting: false,
+      cfAnalyticsToken: "",
     });
 
     initConvexFromEnv();
