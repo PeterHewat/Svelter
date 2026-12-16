@@ -8,8 +8,8 @@
     type ResolvedTheme,
   } from "@repo/utils/theme";
   import { chromeIconSizeClasses } from "../icon-chrome";
-  import MoonIcon from "./moon-icon.svelte";
-  import SunIcon from "./sun-icon.svelte";
+  import MoonIcon from "../icons/moon-icon.svelte";
+  import SunIcon from "../icons/sun-icon.svelte";
 
   interface Props {
     class?: string;

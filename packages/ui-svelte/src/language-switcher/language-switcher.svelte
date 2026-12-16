@@ -16,8 +16,8 @@
   } from "@repo/utils/i18n";
   import { onMount } from "svelte";
   import { chromeIconSizeClasses } from "../icon-chrome";
-  import CheckIcon from "./check-icon.svelte";
-  import I18nIcon from "./i18n-icon.svelte";
+  import CheckIcon from "../icons/check-icon.svelte";
+  import I18nIcon from "../icons/i18n-icon.svelte";
 
   interface Props {
     class?: string;
