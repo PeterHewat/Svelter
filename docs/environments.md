@@ -105,7 +105,7 @@ Details: [ci-cd.md](./ci-cd.md#repository-secrets).
 
 ### Cross-app origins (marketing ↔ product)
 
-Cross-app links resolve **at runtime** from the current URL (port ±1, `-web`/`-marketing` swap on `*.pages.dev`). Apex production release bakes marketing CTAs and canonical URLs via `APEX_DOMAIN` in the deploy-marketing action. See `packages/config/cross-app-origin.ts` and [configuration.md](../../apps/marketing/src/content/docs/configuration.md).
+Cross-app links resolve **at runtime** from the current URL (port ±1, `-web`/`-marketing` swap on `*.pages.dev`). Apex production release bakes marketing CTAs and canonical URLs via `APEX_DOMAIN` in the deploy-marketing action. See `packages/config/cross-app-origin.ts` and [configuration.md](../apps/marketing/src/content/docs/configuration.md).
 
 ## First-time checklist
 

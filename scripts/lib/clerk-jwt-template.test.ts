@@ -16,7 +16,7 @@ describe("hasClerkConvexJwtTemplate", () => {
       Response.json({
         data: [{ name: "other" }, { name: CLERK_CONVEX_JWT_TEMPLATE_NAME }],
       }),
-    ) as typeof fetch;
+    ) as unknown as typeof fetch;
 
     await expect(hasClerkConvexJwtTemplate("sk_test_fixture")).resolves.toBe(
       true,
@@ -48,7 +48,7 @@ describe("ensureClerkConvexJwtTemplate", () => {
       }
       return new Response("not found", { status: 404 });
     });
-    globalThis.fetch = fetchMock as typeof fetch;
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
 
     const result = await ensureClerkConvexJwtTemplate("sk_test_fixture");
     expect(result).toEqual({ ok: true, created: false, updated: true });
@@ -69,7 +69,7 @@ describe("ensureClerkConvexJwtTemplate", () => {
       }
       return new Response("not found", { status: 404 });
     });
-    globalThis.fetch = fetchMock as typeof fetch;
+    globalThis.fetch = fetchMock as unknown as typeof fetch;
 
     const result = await ensureClerkConvexJwtTemplate("sk_test_fixture");
     expect(result).toEqual({ ok: true, created: true, updated: false });

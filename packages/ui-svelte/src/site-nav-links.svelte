@@ -14,11 +14,7 @@
   } from "@repo/utils/chrome";
   import { createNavHighlightPersistence } from "@repo/utils/nav-highlight";
 
-  export type SiteNavLink = {
-    href: string;
-    label: string;
-    active?: boolean;
-  };
+  import type { SiteNavLink } from "./site-nav-link";
 
   interface Props {
     links: SiteNavLink[];
@@ -173,7 +169,7 @@
 
     function onHomeClick(event: MouseEvent) {
       const active = activeLinkEl();
-      if (!active) return;
+      if (!active || !currentTrack || !currentIndicator || !currentHome) return;
 
       event.preventDefault();
       const href = currentHome?.getAttribute("href") ?? "/";
@@ -183,7 +179,7 @@
       dismissNavIndicatorToHome(
         currentTrack,
         active,
-        currentHome!,
+        currentHome,
         currentIndicator,
         {
           onComplete: () => {

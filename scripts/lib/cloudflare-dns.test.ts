@@ -39,11 +39,11 @@ describe("ensureCloudflareDnsRecord", () => {
         );
       }
       if (url.includes("/dns_records/rec_old") && method === "PATCH") {
-        patched = JSON.parse(String(init.body));
+        patched = JSON.parse(String(init?.body));
         return new Response(JSON.stringify({ success: true, result: {} }));
       }
       throw new Error(`unexpected fetch: ${url} ${init?.method ?? "GET"}`);
-    }) as typeof fetch;
+    }) as unknown as typeof fetch;
 
     const outcome = await ensureCloudflareDnsRecord("token", zone, {
       name: "clkmail.example.com",
@@ -84,7 +84,7 @@ describe("ensureCloudflareDnsRecord", () => {
         return new Response(JSON.stringify({ success: true, result: {} }));
       }
       throw new Error(`unexpected fetch: ${url}`);
-    }) as typeof fetch;
+    }) as unknown as typeof fetch;
 
     const outcome = await ensureCloudflareDnsRecord("token", zone, {
       name: "clerk.example.com",
@@ -155,14 +155,14 @@ describe("importClerkDnsRecordsToCloudflare", () => {
         const id = url.split("/dns_records/")[1];
         for (const [name, row] of state) {
           if (row.id === id) {
-            const body = JSON.parse(String(init.body)) as { content: string };
+            const body = JSON.parse(String(init?.body)) as { content: string };
             state.set(name, { ...row, content: body.content });
           }
         }
         return new Response(JSON.stringify({ success: true, result: {} }));
       }
       throw new Error(`unexpected fetch: ${url}`);
-    }) as typeof fetch;
+    }) as unknown as typeof fetch;
 
     const summary = await importClerkDnsRecordsToCloudflare("token", zone, [
       {

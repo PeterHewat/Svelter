@@ -39,8 +39,8 @@ Repo root ([package.json](../package.json)):
 
 ```bash
 # Quality gate
-bun run check                       # codegen + lint + typecheck (CI + default agent gate)
-bun run verify                      # check + workspace tests + scripts tests
+bun run check                       # codegen + lint + typecheck + i18n parity + docs links (CI + default agent gate)
+bun run verify                      # labelled full gate: check steps, all tests, app builds + JS budgets
 
 # Dev
 bun run dev:convex            # Convex (repo root)
@@ -54,7 +54,7 @@ bun run format:fix            # bun fmt
 
 # Codegen / typecheck
 bun run codegen               # generate Convex (when linked), assert artifacts
-bun run typecheck             # tsc solution-wide, no emit (artifacts must already exist)
+bun run typecheck             # scripts/ + every workspace's typecheck (artifacts must already exist)
 
 # Test
 bun run test                  # all workspaces with a test script
@@ -222,3 +222,7 @@ Not included in this template. Playwright visual snapshots are not wired in CI. 
 ```bash
 code --add-mcp '{"name":"chrome-devtools-mcp","command":"npx","args":["-y","chrome-devtools-mcp@latest"]}'
 ```
+
+## JavaScript budgets
+
+Each app's `build` ends with [scripts/check-bundle-budget.ts](../scripts/check-bundle-budget.ts), which fails when the gzip JavaScript of the heaviest prerendered page (initial) or of the whole build (total, lazy chunks included) goes over that app's budget. Budgets sit about 10% above the measured size. Raise one only in the PR that needs it, with a note in the script saying what the new bytes are for.

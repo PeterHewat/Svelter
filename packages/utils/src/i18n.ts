@@ -81,18 +81,15 @@ export type FlatTranslations = Record<string, string>;
  */
 type TranslationsRegistry = Record<Locale, FlatTranslations>;
 
+/** An empty registry with one entry per supported locale. */
+function emptyRegistry(): TranslationsRegistry {
+  return Object.fromEntries(
+    Object.keys(SUPPORTED_LOCALES).map((locale) => [locale, {}]),
+  ) as TranslationsRegistry;
+}
+
 // Internal translations registry
-let translationsRegistry: TranslationsRegistry = {
-  en: {},
-  es: {},
-  fr: {},
-  de: {},
-  pt: {},
-  it: {},
-  nl: {},
-  pl: {},
-  ru: {},
-};
+let translationsRegistry: TranslationsRegistry = emptyRegistry();
 
 /**
  * Flatten a nested translation dictionary into dot-notation keys.
@@ -165,17 +162,7 @@ export function getTranslations(locale: Locale): FlatTranslations {
  * Useful for testing.
  */
 export function clearTranslations(): void {
-  translationsRegistry = {
-    en: {},
-    es: {},
-    fr: {},
-    de: {},
-    pt: {},
-    it: {},
-    nl: {},
-    pl: {},
-    ru: {},
-  };
+  translationsRegistry = emptyRegistry();
 }
 
 /**
