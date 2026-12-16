@@ -12,7 +12,7 @@ How **development**, **staging**, and **production** map across Clerk, Convex, C
 | **Staging**     | Pre-prod on fixed URLs | Same as development               | `staging.{slug}-web.pages.dev`, `staging.{slug}-marketing.pages.dev` |
 | **Production**  | Customer-facing        | Prod deployment, Clerk (prod app) | `{slug}-web.pages.dev` (+ `example.com` / `www` when apex is set)    |
 
-Replace `example.com` with your apex domain from [`.svelter/setup.json`](../.svelter/setup.json). Staging and local share the **dev** Convex database — never production data.
+Replace `example.com` with your apex domain from `.svelter/setup.json`. Staging and local share the **dev** Convex database — never production data.
 
 ## Deploy triggers
 

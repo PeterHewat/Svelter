@@ -27,7 +27,7 @@ Setup configures **two stacks**. Staging (`staging.*.pages.dev` on merge to `mai
 
 ## Wizard behavior
 
-- **Idempotent** (safe to re-run anytime): should not duplicate Clerk apps, corrupt [`.svelter/setup.json`](../.svelter/setup.json), or worsen secret placement. Interrupted runs resume; create-or-skip steps skip when already done. Prompts still run (with saved defaults). GitHub CI secrets and Cloudflare Pages are **required** for a successful development pipeline — declining them pauses setup.
+- **Idempotent** (safe to re-run anytime): should not duplicate Clerk apps, corrupt `.svelter/setup.json`, or worsen secret placement. Interrupted runs resume; create-or-skip steps skip when already done. Prompts still run (with saved defaults). GitHub CI secrets and Cloudflare Pages are **required** for a successful development pipeline — declining them pauses setup.
 - **Interactive** (local TTY): prompts run each time; previous answers from `.svelter/setup.json` are defaults (Enter keeps them).
 - **Non-TTY** (CI, piped stdin): skip prompts; use existing `.svelter/setup.json` and env only. GitHub Actions secret sync, Cloudflare bootstrap, and production bootstrap require an interactive TTY — or pass `--sync-secrets` when `gh` / `CLOUDFLARE_API_TOKEN` are already set.
 - Dashboard URLs appear as clickable links in setup output. Manual tiers:
