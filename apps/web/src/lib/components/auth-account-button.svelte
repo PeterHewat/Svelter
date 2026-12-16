@@ -2,8 +2,8 @@
   import type { Snippet } from "svelte";
   import { cn } from "@repo/utils";
   import { iconButtonClass, iconSlotClass } from "@repo/utils/chrome";
-  import AnonymousUserIcon from "$lib/components/anonymous-user-icon.svelte";
-  import AuthIconSpinner from "$lib/components/auth-icon-spinner.svelte";
+  import AnonymousUserIcon from "#lib/components/anonymous-user-icon.svelte";
+  import AuthIconSpinner from "#lib/components/auth-icon-spinner.svelte";
 
   interface Props {
     /** When true, shows a spinner ring and disables the anonymous button. */

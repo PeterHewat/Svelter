@@ -1,4 +1,4 @@
-import { setAuthShellModule } from "$lib/clerk-load.svelte";
+import { setAuthShellModule } from "#lib/clerk-load.svelte.ts";
 
 let loadPromise: Promise<void> | null = null;
 
@@ -9,9 +9,9 @@ let loadPromise: Promise<void> | null = null;
 export function loadAuthShell(): Promise<void> {
   if (!loadPromise) {
     loadPromise = Promise.all([
-      import("$lib/components/auth-shell.svelte"),
+      import("#lib/components/auth-shell.svelte"),
       // Prefetch only — warms the chunk before AppHeader dynamically imports it.
-      import("$lib/components/app-header-clerk.svelte"),
+      import("#lib/components/app-header-clerk.svelte"),
     ]).then(([shellModule]) => {
       setAuthShellModule(shellModule.default);
     });

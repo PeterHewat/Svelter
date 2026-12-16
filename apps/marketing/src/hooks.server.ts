@@ -1,4 +1,4 @@
-import type { Handle } from "@sveltejs/kit";
+import type { Handle } from "@sveltejs/kit/hooks";
 
 /** Inject `<html lang="…">` from the locale route param during prerender. */
 export const handle: Handle = async ({ event, resolve }) => {

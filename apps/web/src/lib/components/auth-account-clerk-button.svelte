@@ -1,14 +1,14 @@
 <script lang="ts">
   import { cn } from "@repo/utils";
   import { UserButton } from "svelte-clerk/client";
-  import AuthAccountButton from "$lib/components/auth-account-button.svelte";
+  import AuthAccountButton from "#lib/components/auth-account-button.svelte";
   import {
     readCachedAvatarUrl,
     writeCachedAvatarUrl,
-  } from "$lib/clerk-avatar-cache";
-  import { useClerkAvatarReady } from "$lib/clerk-avatar-ready.svelte";
-  import { mayHaveClerkSession } from "$lib/clerk-session-hint";
-  import { useAppAuth } from "$lib/use-app-auth.svelte";
+  } from "#lib/clerk-avatar-cache.ts";
+  import { useClerkAvatarReady } from "#lib/clerk-avatar-ready.svelte.ts";
+  import { mayHaveClerkSession } from "#lib/clerk-session-hint.ts";
+  import { useAppAuth } from "#lib/use-app-auth.svelte.ts";
 
   interface Props {
     ariaLabel: string;

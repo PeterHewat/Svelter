@@ -1,5 +1,5 @@
-import { docPageSchema, type DocPageMeta } from "$lib/docs-schema";
-import { createMarkdownCollection } from "$lib/markdown-collection";
+import { docPageSchema, type DocPageMeta } from "#lib/docs-schema.ts";
+import { createMarkdownCollection } from "#lib/markdown-collection.ts";
 
 const collection = createMarkdownCollection({
   glob: import.meta.glob("../content/docs/*.md", {

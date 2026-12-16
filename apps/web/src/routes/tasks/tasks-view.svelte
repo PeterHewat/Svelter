@@ -1,13 +1,13 @@
 <script lang="ts">
-  import type { Id } from "$convex/_generated/dataModel";
-  import { api } from "$convex/_generated/api";
+  import type { Id } from "@convex/dataModel";
+  import { api } from "@convex/api";
   import { Button, SubmitButton } from "@repo/ui-svelte";
   import { cn } from "@repo/utils";
   import { focusRing } from "@repo/utils/focus";
   import { useConvexClient, useQuery } from "convex-svelte";
-  import { openAuthModal } from "$lib/auth-ui.svelte";
-  import { convexAuthReady } from "$lib/convex-clerk-ready.svelte";
-  import { useTranslation } from "$lib/i18n";
+  import { openAuthModal } from "#lib/auth-ui.svelte.ts";
+  import { convexAuthReady } from "#lib/convex-clerk-ready.svelte.ts";
+  import { useTranslation } from "#lib/i18n.ts";
 
   const { t } = useTranslation();
 

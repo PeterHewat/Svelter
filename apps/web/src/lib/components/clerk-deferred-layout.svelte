@@ -3,15 +3,15 @@
   import { SiteFooter } from "@repo/ui-svelte";
   import { siteMainContainerClass } from "@repo/utils/chrome";
   import { onMount } from "svelte";
-  import AppHeader from "$lib/components/app-header.svelte";
+  import AppHeader from "#lib/components/app-header.svelte";
   import {
     clerkLoad,
     getAuthShell,
     initClerkLoad,
     requestClerkLoad,
-  } from "$lib/clerk-load.svelte";
-  import { needsClerkForRoute } from "$lib/clerk-routes";
-  import { useTranslation } from "$lib/i18n";
+  } from "#lib/clerk-load.svelte.ts";
+  import { needsClerkForRoute } from "#lib/clerk-routes.ts";
+  import { useTranslation } from "#lib/i18n.ts";
 
   interface Props {
     publishableKey: string;
@@ -58,7 +58,7 @@
   $effect(() => {
     if (clerkLoad.status === "ready") return;
     if (!clerkLoad.requested && clerkLoad.status === "idle") return;
-    void import("$lib/load-auth-shell.ts").then((module) =>
+    void import("#lib/load-auth-shell.ts").then((module) =>
       module.loadAuthShell(),
     );
   });

@@ -59,6 +59,8 @@ Setup: [getting-started.md](./getting-started.md).
 
 TypeScript paths live in [tsconfig.paths.json](../tsconfig.paths.json) (extended by `tsconfig.base.json`). Vite and Vitest consume the same targets via [packages/config/aliases.ts](../packages/config/aliases.ts). When adding a workspace package, update both files.
 
+Inside each SvelteKit app, `#lib` / `#lib/*` are Node subpath imports declared in the app's `package.json` `imports` (SvelteKit 3 no longer generates `$lib`). Import with the file extension: `#lib/i18n.ts`, `#lib/components/auth-modal.svelte`. Convex types come from `@convex/api` and `@convex/dataModel`.
+
 Subpath imports for `@repo/utils` (prefer narrow imports in new code):
 
 - `@repo/utils` — `cn()` and barrel re-exports

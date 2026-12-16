@@ -51,6 +51,8 @@ Common targets: `svelte`, `@sveltejs/kit`, `@sveltejs/adapter-static`, `convex-s
 
 Marketing builds full HTML at CI time. Product runs Convex + Clerk in the browser only.
 
+Both apps use **SvelteKit 3**: there is no `svelte.config.js`; each app's options live in `kit.config.ts`, passed to `sveltekit(kitConfig)` in `vite.config.ts` (and `vitest.config.ts`). App code imports from `#lib/…` with the file extension (`#lib/foo.ts`, `#lib/bar.svelte`), declared in the app's `package.json` `imports`; `$lib` no longer exists. Param matchers live in `src/params.ts` (`defineParams`), hook types come from `@sveltejs/kit/hooks`, and `page.url` is read-only.
+
 ## Generated artifacts (gitignored)
 
 | Path                                                                                                                              | Restore                                    |

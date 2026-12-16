@@ -106,7 +106,9 @@ export function appendCrossAppPrefs(
  *
  * @param searchParams - Current page query string
  */
-export function applyCrossAppPrefsFromUrl(searchParams: URLSearchParams): void {
+export function applyCrossAppPrefsFromUrl(
+  searchParams: Pick<URLSearchParams, "get">,
+): void {
   const lang = searchParams.get(CROSS_APP_LANG_PARAM);
   if (lang && isLocale(lang)) {
     useI18nStore.getState().setLocale(lang);
@@ -146,7 +148,9 @@ export function stripCrossAppPrefsFromSearchParams(
  * urlWithoutCrossAppPrefs(new URL("https://app.example.com/?lang=fr&theme=dark"));
  * // "/"
  */
-export function urlWithoutCrossAppPrefs(url: URL): string | null {
+export function urlWithoutCrossAppPrefs(
+  url: Pick<URL, "pathname" | "search" | "hash">,
+): string | null {
   const params = new URLSearchParams(url.search);
   if (!stripCrossAppPrefsFromSearchParams(params)) {
     return null;

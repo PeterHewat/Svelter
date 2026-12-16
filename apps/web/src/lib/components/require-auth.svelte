@@ -2,9 +2,9 @@
   import { goto } from "$app/navigation";
   import { onMount } from "svelte";
   import { page } from "$app/state";
-  import { openAuthModal } from "$lib/auth-ui.svelte";
-  import { isAuthEnabled } from "$lib/backend";
-  import { useAppAuth } from "$lib/use-app-auth.svelte";
+  import { openAuthModal } from "#lib/auth-ui.svelte.ts";
+  import { isAuthEnabled } from "#lib/backend.ts";
+  import { useAppAuth } from "#lib/use-app-auth.svelte.ts";
 
   let { children } = $props();
 

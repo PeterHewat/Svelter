@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { useTranslation } from "$lib/i18n";
-  import BackendSetup from "$lib/components/backend-setup.svelte";
-  import { isAuthEnabled } from "$lib/backend";
-  import { marketingHomeHref } from "$lib/marketing-link";
+  import { useTranslation } from "#lib/i18n.ts";
+  import BackendSetup from "#lib/components/backend-setup.svelte";
+  import { isAuthEnabled } from "#lib/backend.ts";
+  import { marketingHomeHref } from "#lib/marketing-link.ts";
   import { useThemeStore } from "@repo/utils/theme";
   import { focusRing } from "@repo/utils/focus";
 

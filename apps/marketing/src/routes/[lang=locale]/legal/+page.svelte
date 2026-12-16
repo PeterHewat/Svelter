@@ -1,13 +1,13 @@
 <script lang="ts">
   import { cn } from "@repo/utils";
-  import type { MarketingTranslationKey } from "$lib/i18n";
-  import { useMarketingT } from "$lib/marketing-context";
+  import type { MarketingTranslationKey } from "#lib/i18n.ts";
+  import { useMarketingT } from "#lib/marketing-context.ts";
   import {
     marketingContent,
     type LegalPageContent,
     type LegalSecurityContent,
-  } from "$lib/marketing-content";
-  import { SITE_NAME } from "$lib/site";
+  } from "#lib/marketing-content.ts";
+  import { SITE_NAME } from "#lib/site.ts";
 
   const t = useMarketingT();
   const { security, privacy, terms } = marketingContent.legal;

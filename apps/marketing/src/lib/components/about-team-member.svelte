@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { AboutTeamMember } from "$lib/marketing-content";
+  import type { AboutTeamMember } from "#lib/marketing-content.ts";
 
   interface Props {
     member: AboutTeamMember;

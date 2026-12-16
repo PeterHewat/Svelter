@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Reveal from "$lib/components/reveal.svelte";
-  import Section from "$lib/components/section.svelte";
-  import type { MarketingTranslationKey } from "$lib/i18n";
-  import { useMarketingT } from "$lib/marketing-context";
-  import type { FaqItem } from "$lib/marketing-content";
-  import { marketingContent } from "$lib/marketing-content";
+  import Reveal from "#lib/components/reveal.svelte";
+  import Section from "#lib/components/section.svelte";
+  import type { MarketingTranslationKey } from "#lib/i18n.ts";
+  import { useMarketingT } from "#lib/marketing-context.ts";
+  import type { FaqItem } from "#lib/marketing-content.ts";
+  import { marketingContent } from "#lib/marketing-content.ts";
 
   interface Props {
     /** FAQ items — defaults to homepage FAQ. */

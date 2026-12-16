@@ -1,8 +1,8 @@
 <script lang="ts">
-  import ProductFrame from "$lib/components/product-frame.svelte";
-  import Reveal from "$lib/components/reveal.svelte";
-  import { useMarketingT } from "$lib/marketing-context";
-  import { SITE_NAME } from "$lib/site";
+  import ProductFrame from "#lib/components/product-frame.svelte";
+  import Reveal from "#lib/components/reveal.svelte";
+  import { useMarketingT } from "#lib/marketing-context.ts";
+  import { SITE_NAME } from "#lib/site.ts";
 
   const t = useMarketingT();
 </script>

@@ -15,11 +15,10 @@ Add an override only for a demonstrated advisory that upstream cannot yet resolv
 
 ## Ignored advisories
 
-`bun run audit` (also what CI runs) ignores advisories that do not reach this code and have no fix in the supported range. Remove each ignore once its reason is gone.
+`bun run audit` (also what CI runs) fails on high-severity advisories. **None are ignored today.** Add an `--ignore GHSA-…` to the `audit` script only for an advisory that does not reach this code and has no fix in the supported range, together with a row here; remove it once its reason is gone.
 
-| Advisory                                                                 | Package               | Why it is ignored                                                                                                                                                                                   |
-| ------------------------------------------------------------------------ | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [GHSA-3r8g-jcqq-3p5j](https://github.com/advisories/GHSA-3r8g-jcqq-3p5j) | `@sveltejs/kit` `2.x` | DoS while parsing a remote functions `form`. Neither app uses remote functions (the product app is a static SPA, marketing is prerendered with no server). Fixed only in SvelteKit 3; goes with it. |
+| Advisory | Package | Why it is ignored |
+| -------- | ------- | ----------------- |
 
 ## Updating
 

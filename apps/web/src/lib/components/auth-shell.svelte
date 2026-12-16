@@ -1,9 +1,9 @@
 <script lang="ts">
   import { ClerkProvider } from "svelte-clerk/client";
-  import { clerkAppearance, ui } from "$lib/clerk-ui";
-  import ConvexClerkSync from "$lib/components/convex-clerk-sync.svelte";
-  import AuthModal from "$lib/components/auth-modal.svelte";
-  import { initConvexFromEnv } from "$lib/init-convex-from-env";
+  import { clerkAppearance, ui } from "#lib/clerk-ui.ts";
+  import ConvexClerkSync from "#lib/components/convex-clerk-sync.svelte";
+  import AuthModal from "#lib/components/auth-modal.svelte";
+  import { initConvexFromEnv } from "#lib/init-convex-from-env.ts";
 
   initConvexFromEnv();
 

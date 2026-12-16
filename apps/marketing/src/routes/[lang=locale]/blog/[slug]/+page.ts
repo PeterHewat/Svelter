@@ -1,5 +1,5 @@
-import { localeEntries } from "$lib/i18n";
-import { getAllPosts, getPost } from "$lib/posts";
+import { localeEntries } from "#lib/i18n.ts";
+import { getAllPosts, getPost } from "#lib/posts.ts";
 import { error } from "@sveltejs/kit";
 import type { PageLoad } from "./$types";
 

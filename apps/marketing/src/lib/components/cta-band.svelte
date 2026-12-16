@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Reveal from "$lib/components/reveal.svelte";
-  import Section from "$lib/components/section.svelte";
-  import ProductAppLink from "$lib/components/product-app-link.svelte";
-  import { useMarketingT } from "$lib/marketing-context";
+  import Reveal from "#lib/components/reveal.svelte";
+  import Section from "#lib/components/section.svelte";
+  import ProductAppLink from "#lib/components/product-app-link.svelte";
+  import { useMarketingT } from "#lib/marketing-context.ts";
 
   const t = useMarketingT();
 </script>

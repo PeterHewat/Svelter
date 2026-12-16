@@ -1,5 +1,5 @@
-import { parseFrontmatter } from "$lib/frontmatter";
-import { renderMarkdown } from "$lib/markdown";
+import { parseFrontmatter } from "#lib/frontmatter.ts";
+import { renderMarkdown } from "#lib/markdown.ts";
 import type { z } from "zod";
 
 function slugFromPath(path: string): string {

@@ -4,7 +4,13 @@
     /* Override base config: Convex backend doesn't need DOM types */
     "lib": ["ESNext"],
     "types": ["node"],
-    "noEmit": true
+    /* Composite so apps/web can reference it for `@convex/api` types. */
+    "composite": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "."
   },
   "include": ["**/*.ts"],
   "exclude": ["node_modules", "dist"]

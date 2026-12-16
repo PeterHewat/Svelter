@@ -1,15 +1,15 @@
 <script lang="ts">
   import { cn } from "@repo/utils";
   import { siteNavLinkClass } from "@repo/utils/chrome";
-  import { useMarketingLang, useMarketingT } from "$lib/marketing-context";
+  import { useMarketingLang, useMarketingT } from "#lib/marketing-context.ts";
   import {
     footerCompanyLinks,
     footerLegalLinks,
     footerResourceLinks,
     productNavLinks,
-  } from "$lib/marketing-nav-links";
-  import { localizedPath } from "$lib/locale-path";
-  import { SITE_NAME } from "$lib/site";
+  } from "#lib/marketing-nav-links.ts";
+  import { localizedPath } from "#lib/locale-path.ts";
+  import { SITE_NAME } from "#lib/site.ts";
 
   const t = useMarketingT();
   const lang = useMarketingLang();

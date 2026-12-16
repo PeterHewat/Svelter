@@ -1,11 +1,11 @@
 <script lang="ts">
   import "../../app.css";
-  import MarketingFooter from "$lib/components/marketing-footer.svelte";
-  import MarketingLocaleProvider from "$lib/components/marketing-locale-provider.svelte";
-  import MarketingNav from "$lib/components/marketing-nav.svelte";
-  import { MARKETING_LOCALES, type Locale } from "$lib/i18n";
-  import { switchLocalePath } from "$lib/locale-path";
-  import { productAppOriginMetaContent } from "$lib/product-links";
+  import MarketingFooter from "#lib/components/marketing-footer.svelte";
+  import MarketingLocaleProvider from "#lib/components/marketing-locale-provider.svelte";
+  import MarketingNav from "#lib/components/marketing-nav.svelte";
+  import { MARKETING_LOCALES, type Locale } from "#lib/i18n.ts";
+  import { switchLocalePath } from "#lib/locale-path.ts";
+  import { productAppOriginMetaContent } from "#lib/product-links.ts";
 
   let { data, children } = $props();
 

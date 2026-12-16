@@ -1,6 +1,6 @@
-import { isAuthEnabled } from "$lib/backend";
-import { clearCachedAvatarUrl } from "$lib/clerk-avatar-cache";
-import { clearGoogleOneTapTried } from "$lib/google-one-tap-auth";
+import { isAuthEnabled } from "#lib/backend.ts";
+import { clearCachedAvatarUrl } from "#lib/clerk-avatar-cache.ts";
+import { clearGoogleOneTapTried } from "#lib/google-one-tap-auth.ts";
 import { useClerkContext } from "svelte-clerk/client";
 
 const disabledAuth = {

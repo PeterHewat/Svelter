@@ -6,8 +6,8 @@
     mt,
     SUPPORTED_LOCALES,
     type Locale,
-  } from "$lib/i18n";
-  import { localizedPath } from "$lib/locale-path";
+  } from "#lib/i18n.ts";
+  import { localizedPath } from "#lib/locale-path.ts";
 
   interface Props {
     /** Optional path segment after the locale (e.g. `blog`). */
