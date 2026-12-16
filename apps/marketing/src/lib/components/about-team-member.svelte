@@ -33,7 +33,7 @@
       />
     {:else}
       <span
-        class="text-foreground/10 text-5xl font-semibold tracking-wide select-none"
+        class="text-muted-foreground text-5xl font-semibold tracking-wide select-none"
         aria-hidden="true"
       >
         {initials}
