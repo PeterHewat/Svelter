@@ -1,0 +1,44 @@
+name: Bug
+description: Report unexpected behavior.
+labels: [bug]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        [
+          Product app,
+          Marketing site,
+          Convex backend,
+          Authentication,
+          Setup wizard,
+          CI or deployment,
+          Build or tooling,
+        ]
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include a small example when it helps; omit credentials and private data.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Browser, device, and input method
+      placeholder: Firefox on Windows, mouse; Chrome on Android, touch

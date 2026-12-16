@@ -17,7 +17,10 @@ export default defineConfig({
     screenshot: "only-on-failure",
     video: isCI ? "off" : "retain-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+  ],
   webServer: {
     command: "bun run dev",
     url: baseURL,

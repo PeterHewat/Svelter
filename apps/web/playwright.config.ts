@@ -46,12 +46,19 @@ const convexUrl =
   (isPlaywrightUiOnly() ? "https://test-project.convex.cloud" : "");
 const uiOnly = isPlaywrightUiOnly();
 
-const playwrightProjects = [
+/** Signed-out suites, run in Chromium and Firefox. */
+const uiTestMatch = /(home|routing|accessibility)\.e2e\.ts/;
+const uiProjects = [
+  { name: "ui", testMatch: uiTestMatch, use: { ...devices["Desktop Chrome"] } },
   {
-    name: "ui",
-    testMatch: /(home|routing)\.e2e\.ts/,
-    use: { ...devices["Desktop Chrome"] },
+    name: "firefox",
+    testMatch: uiTestMatch,
+    use: { ...devices["Desktop Firefox"] },
   },
+];
+
+const playwrightProjects = [
+  ...uiProjects,
   {
     name: "clerk setup",
     testMatch: /clerk\.setup\.ts/,
@@ -80,9 +87,7 @@ export default defineConfig({
       reducedMotion: "reduce",
     },
   },
-  projects: uiOnly
-    ? [{ name: "ui", use: { ...devices["Desktop Chrome"] } }]
-    : [...playwrightProjects],
+  projects: uiOnly ? uiProjects : playwrightProjects,
   webServer: {
     command: "bun run dev",
     url: baseURL,

@@ -64,7 +64,7 @@ bun run test:integration      # @repo/utils integration tests only
 bun run --filter @repo/web test     # scoped (mirror CI path detection)
 
 # E2E
-bun run e2e:install           # Playwright Chromium (once per machine)
+bun run e2e:install           # Playwright Chromium + Firefox (once per machine)
 bun run --filter @repo/web e2e
 
 # Dependencies
@@ -195,7 +195,9 @@ bun run e2e:install
 bun run --filter @repo/web e2e
 ```
 
-`tasks.e2e.ts` signs in via `@clerk/testing` against your **dev** Convex deployment (`PUBLIC_CONVEX_URL` from `bun run dev:convex` — never production). It runs only when E2E env is set; otherwise Playwright runs **UI-only** (`home.e2e.ts`, `routing.e2e.ts`).
+`tasks.e2e.ts` signs in via `@clerk/testing` against your **dev** Convex deployment (`PUBLIC_CONVEX_URL` from `bun run dev:convex` — never production). It runs only when E2E env is set; otherwise Playwright runs **UI-only** (`home.e2e.ts`, `routing.e2e.ts`, `accessibility.e2e.ts`). Signed-out suites run in Chromium and Firefox.
+
+**Accessibility:** `accessibility.e2e.ts` in each app runs [axe](https://github.com/dequelabs/axe-core) (WCAG 2.1 A/AA) on the main pages in light and dark themes and fails on any violation. Marketing runs with reduced motion so scroll-reveal sections are scanned in their final colors.
 
 Playwright does **not** run on pull requests. In CI: Actions → **E2E** → **Run workflow** ([ci-cd.md](./ci-cd.md#e2e-tests-playwright)); UI-only runs without secrets; full suite needs [repository secrets](./ci-cd.md#repository-secrets) including `CONVEX_DEPLOY_KEY`.
 

@@ -1,0 +1,21 @@
+name: Change
+description: Suggest a product or developer experience improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What should users or developers be able to do?
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Relevant constraints or alternatives
+      description: Consider touch and keyboard access, locales, Convex usage, and what adopters of the template would need to change.
