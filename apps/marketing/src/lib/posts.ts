@@ -2,8 +2,8 @@ import {
   blogPostSchema,
   type BlogPostMeta,
   type BlogPostType,
-} from "$lib/blog-schema";
-import { createMarkdownCollection } from "$lib/markdown-collection";
+} from "#lib/blog-schema.ts";
+import { createMarkdownCollection } from "#lib/markdown-collection.ts";
 
 const collection = createMarkdownCollection({
   glob: import.meta.glob("../content/blog/*.md", {

@@ -5,17 +5,17 @@
     authModal,
     clearAuthModalPending,
     openAuthModal,
-  } from "$lib/auth-ui.svelte";
-  import { isAuthEnabled } from "$lib/backend";
+  } from "#lib/auth-ui.svelte.ts";
+  import { isAuthEnabled } from "#lib/backend.ts";
   import {
     hasAuthLoginParam,
     stripAuthLoginFromSearchParams,
     urlWithoutAuthLoginParam,
-  } from "$lib/clerk-routes";
+  } from "#lib/clerk-routes.ts";
   import {
     clearGoogleOneTapTried,
     openSignInWithGoogleOneTapFallback,
-  } from "$lib/google-one-tap-auth";
+  } from "#lib/google-one-tap-auth.ts";
   import { useClerkContext } from "svelte-clerk/client";
 
   const clerk = useClerkContext();
@@ -40,9 +40,8 @@
     const cleaned = urlWithoutAuthLoginParam(page.url);
     if (cleaned) {
       void goto(cleaned, {
-        replaceState: true,
-        keepFocus: true,
-        noScroll: true,
+        replace: true,
+        reset: false,
       });
     }
 
@@ -68,9 +67,8 @@
 
     if (clerk.auth.userId) {
       void goto(redirectTo, {
-        replaceState: true,
-        keepFocus: true,
-        noScroll: true,
+        replace: true,
+        reset: false,
       });
       return;
     }

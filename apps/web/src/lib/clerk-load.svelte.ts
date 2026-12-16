@@ -1,7 +1,7 @@
 import {
   markClerkLoadRequested,
   shouldEagerLoadClerk,
-} from "$lib/clerk-session-hint";
+} from "#lib/clerk-session-hint.ts";
 import type { Component } from "svelte";
 
 export type ClerkLoadStatus = "idle" | "loading" | "ready";

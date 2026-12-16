@@ -1,7 +1,7 @@
 /**
  * Global auth modal state (login / sign-up in a dialog).
  */
-import { requestClerkLoad } from "$lib/clerk-load.svelte";
+import { requestClerkLoad } from "#lib/clerk-load.svelte.ts";
 
 export type OpenAuthModalOptions = {
   /** Skip Google One Tap and open the Clerk sign-in modal (explicit login intent). */

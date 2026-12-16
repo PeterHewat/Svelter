@@ -1,8 +1,8 @@
 <script lang="ts">
   import { cn } from "@repo/utils";
-  import ProductFrame from "$lib/components/product-frame.svelte";
-  import Reveal from "$lib/components/reveal.svelte";
-  import type { FeatureRowContent } from "$lib/marketing-content";
+  import ProductFrame from "#lib/components/product-frame.svelte";
+  import Reveal from "#lib/components/reveal.svelte";
+  import type { FeatureRowContent } from "#lib/marketing-content.ts";
 
   type Props = {
     row: FeatureRowContent;

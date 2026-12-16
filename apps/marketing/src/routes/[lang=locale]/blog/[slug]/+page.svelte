@@ -1,8 +1,8 @@
 <script lang="ts">
-  import MarkdownContent from "$lib/components/markdown-content.svelte";
-  import { useMarketingLang, useMarketingT } from "$lib/marketing-context";
-  import { localizedPath } from "$lib/locale-path";
-  import { SITE_NAME } from "$lib/site";
+  import MarkdownContent from "#lib/components/markdown-content.svelte";
+  import { useMarketingLang, useMarketingT } from "#lib/marketing-context.ts";
+  import { localizedPath } from "#lib/locale-path.ts";
+  import { SITE_NAME } from "#lib/site.ts";
 
   let { data } = $props();
 

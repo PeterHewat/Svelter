@@ -1,5 +1,5 @@
-import { isBackendEnabled } from "$lib/backend";
-import { loadWebEnv } from "$lib/web-env";
+import { isBackendEnabled } from "#lib/backend.ts";
+import { loadWebEnv } from "#lib/web-env.ts";
 import { setupConvex } from "convex-svelte";
 
 /**

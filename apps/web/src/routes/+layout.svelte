@@ -11,13 +11,13 @@
   } from "@repo/utils/cross-app-prefs";
   import { initializeTheme, useThemeStore } from "@repo/utils/theme";
   import { onMount } from "svelte";
-  import ClerkDeferredLayout from "$lib/components/clerk-deferred-layout.svelte";
-  import AppHeader from "$lib/components/app-header.svelte";
-  import { isAuthEnabled } from "$lib/backend";
-  import { loadWebEnv } from "$lib/web-env";
-  import { useTranslation } from "$lib/i18n";
-  import { marketingHomeHref } from "$lib/marketing-link";
-  import "$lib/i18n";
+  import ClerkDeferredLayout from "#lib/components/clerk-deferred-layout.svelte";
+  import AppHeader from "#lib/components/app-header.svelte";
+  import { isAuthEnabled } from "#lib/backend.ts";
+  import { loadWebEnv } from "#lib/web-env.ts";
+  import { useTranslation } from "#lib/i18n.ts";
+  import { marketingHomeHref } from "#lib/marketing-link.ts";
+  import "#lib/i18n.ts";
 
   let { children } = $props();
 
@@ -45,9 +45,8 @@
     const cleanedUrl = urlWithoutCrossAppPrefs(page.url);
     if (cleanedUrl) {
       void goto(cleanedUrl, {
-        replaceState: true,
-        keepFocus: true,
-        noScroll: true,
+        replace: true,
+        reset: false,
       });
     }
     initializeTheme();

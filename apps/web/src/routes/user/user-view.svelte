@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { api } from "$convex/_generated/api";
+  import { api } from "@convex/api";
   import { useQuery } from "convex-svelte";
-  import { convexAuthReady } from "$lib/convex-clerk-ready.svelte";
-  import { useTranslation } from "$lib/i18n";
+  import { convexAuthReady } from "#lib/convex-clerk-ready.svelte.ts";
+  import { useTranslation } from "#lib/i18n.ts";
 
   const { t } = useTranslation();
 

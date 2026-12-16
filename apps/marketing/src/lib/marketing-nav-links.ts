@@ -1,9 +1,9 @@
-import type { Locale, MarketingTranslationKey } from "$lib/i18n";
+import type { Locale, MarketingTranslationKey } from "#lib/i18n.ts";
 import {
   localizedAnchor,
   localizedLegalAnchor,
   localizedPath,
-} from "$lib/locale-path";
+} from "#lib/locale-path.ts";
 
 export type MarketingLinkDef = {
   href: (lang: Locale) => string;

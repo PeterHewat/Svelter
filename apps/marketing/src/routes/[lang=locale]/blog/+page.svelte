@@ -1,7 +1,7 @@
 <script lang="ts">
-  import BlogIndex from "$lib/components/blog-index.svelte";
-  import { useMarketingT } from "$lib/marketing-context";
-  import { SITE_NAME } from "$lib/site";
+  import BlogIndex from "#lib/components/blog-index.svelte";
+  import { useMarketingT } from "#lib/marketing-context.ts";
+  import { SITE_NAME } from "#lib/site.ts";
 
   let { data } = $props();
 

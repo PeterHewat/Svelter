@@ -1,7 +1,7 @@
 <script lang="ts">
   import { cn } from "@repo/utils";
-  import type { Locale } from "$lib/i18n";
-  import { productAppHref } from "$lib/product-links";
+  import type { Locale } from "#lib/i18n.ts";
+  import { productAppHref } from "#lib/product-links.ts";
   import type { Snippet } from "svelte";
   import type { HTMLAnchorAttributes } from "svelte/elements";
 

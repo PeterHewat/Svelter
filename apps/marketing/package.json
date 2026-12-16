@@ -10,7 +10,7 @@
     "build": "bun run build:init && vite build && bun ../../scripts/optimize-marketing-build.ts && bun ../../scripts/write-pages-edge-files.ts marketing",
     "analyze": "vite build --mode analyze",
     "preview": "vite preview",
-    "prepare": "svelte-kit sync || echo ''",
+    "prepare": "svelte-kit sync",
     "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && bun check --no-script -p src/init/tsconfig.json",
     "test": "vitest run --passWithNoTests",
     "test:coverage": "vitest run --coverage --passWithNoTests",
@@ -37,5 +37,9 @@
     "tailwindcss": "catalog:",
     "typescript": "~6.0.3",
     "vite": "catalog:"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.ts",
+    "#lib/*": "./src/lib/*"
   }
 }

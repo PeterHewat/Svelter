@@ -1,9 +1,9 @@
 <script lang="ts">
-  import PricingTierCard from "$lib/components/pricing-tier-card.svelte";
-  import Reveal from "$lib/components/reveal.svelte";
-  import Section from "$lib/components/section.svelte";
-  import { marketingContent } from "$lib/marketing-content";
-  import { useMarketingT } from "$lib/marketing-context";
+  import PricingTierCard from "#lib/components/pricing-tier-card.svelte";
+  import Reveal from "#lib/components/reveal.svelte";
+  import Section from "#lib/components/section.svelte";
+  import { marketingContent } from "#lib/marketing-content.ts";
+  import { useMarketingT } from "#lib/marketing-context.ts";
 
   const t = useMarketingT();
 

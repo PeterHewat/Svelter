@@ -2,7 +2,7 @@ import {
   ensureLocaleLoaded,
   getLocaleDataVersion,
   subscribeLocaleData,
-} from "$lib/locale-loader";
+} from "#lib/locale-loader.ts";
 import { t as translate, useI18nStore } from "@repo/utils/i18n";
 
 /**

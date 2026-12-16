@@ -9,7 +9,7 @@
     "build": "vite build && bun ../../scripts/write-pages-edge-files.ts web",
     "analyze": "vite build --mode analyze",
     "preview": "vite preview",
-    "prepare": "svelte-kit sync || echo ''",
+    "prepare": "svelte-kit sync",
     "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "test": "vitest run --passWithNoTests",
     "test:coverage": "vitest run --coverage",
@@ -41,5 +41,9 @@
     "tailwindcss": "catalog:",
     "typescript": "~6.0.3",
     "vite": "catalog:"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.ts",
+    "#lib/*": "./src/lib/*"
   }
 }

@@ -8,11 +8,11 @@
     ThemeToggle,
   } from "@repo/ui-svelte";
   import { siteHeaderClass } from "@repo/utils/chrome";
-  import AuthAccountButton from "$lib/components/auth-account-button.svelte";
-  import { getAppNavLinks } from "$lib/app-nav-links";
-  import { openAuthModal } from "$lib/auth-ui.svelte";
-  import { isAuthEnabled } from "$lib/backend";
-  import { useTranslation } from "$lib/i18n";
+  import AuthAccountButton from "#lib/components/auth-account-button.svelte";
+  import { getAppNavLinks } from "#lib/app-nav-links.ts";
+  import { openAuthModal } from "#lib/auth-ui.svelte.ts";
+  import { isAuthEnabled } from "#lib/backend.ts";
+  import { useTranslation } from "#lib/i18n.ts";
 
   type HeaderMode = "anonymous" | "loading" | "ready";
 
@@ -27,7 +27,7 @@
   const { t } = useTranslation();
 
   let ClerkAuthButton = $state<
-    typeof import("$lib/components/app-header-clerk.svelte").default | null
+    typeof import("#lib/components/app-header-clerk.svelte").default | null
   >(null);
 
   const authActionLoading = $derived(
@@ -46,7 +46,7 @@
       return;
     }
     let cancelled = false;
-    void import("$lib/components/app-header-clerk.svelte").then((module) => {
+    void import("#lib/components/app-header-clerk.svelte").then((module) => {
       if (!cancelled) ClerkAuthButton = module.default;
     });
     return () => {

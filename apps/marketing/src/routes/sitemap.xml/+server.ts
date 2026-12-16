@@ -1,4 +1,4 @@
-import { buildSitemapXml } from "$lib/marketing-routes";
+import { buildSitemapXml } from "#lib/marketing-routes.ts";
 
 export const prerender = true;
 

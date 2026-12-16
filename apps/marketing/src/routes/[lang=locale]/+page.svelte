@@ -1,9 +1,9 @@
 <script lang="ts">
-  import Hero from "$lib/components/hero.svelte";
-  import OgMeta from "$lib/components/og-meta.svelte";
-  import { useMarketingT } from "$lib/marketing-context";
-  import { homepageSections } from "$lib/homepage-sections";
-  import { SITE_NAME } from "$lib/site";
+  import Hero from "#lib/components/hero.svelte";
+  import OgMeta from "#lib/components/og-meta.svelte";
+  import { useMarketingT } from "#lib/marketing-context.ts";
+  import { homepageSections } from "#lib/homepage-sections.ts";
+  import { SITE_NAME } from "#lib/site.ts";
 
   let { data } = $props();
 

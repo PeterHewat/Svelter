@@ -1,5 +1,5 @@
-import { getAllDocs, getDoc } from "$lib/docs";
-import { localeEntries } from "$lib/i18n";
+import { getAllDocs, getDoc } from "#lib/docs.ts";
+import { localeEntries } from "#lib/i18n.ts";
 import { error } from "@sveltejs/kit";
 import type { PageLoad } from "./$types";
 

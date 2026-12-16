@@ -1,7 +1,7 @@
 <script lang="ts">
   import { cn } from "@repo/utils";
-  import type { PricingTier } from "$lib/marketing-content";
-  import { useMarketingT } from "$lib/marketing-context";
+  import type { PricingTier } from "#lib/marketing-content.ts";
+  import { useMarketingT } from "#lib/marketing-context.ts";
 
   interface Props {
     tier: PricingTier;

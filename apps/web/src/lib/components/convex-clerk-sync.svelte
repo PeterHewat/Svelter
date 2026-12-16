@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { api } from "$convex/_generated/api";
+  import { api } from "@convex/api";
   import { useConvexClient } from "convex-svelte";
   import { useClerkContext } from "svelte-clerk/client";
   import {
@@ -8,12 +8,12 @@
     convexAuthModeFromClerk,
     readStoredAnonUserId,
     resolveAnonymousConvexToken,
-  } from "$lib/anonymous-auth";
-  import { isAuthEnabled } from "$lib/backend";
-  import { isClerkSessionHydrating } from "$lib/clerk-session-hint";
-  import { convexAuthReady } from "$lib/convex-clerk-ready.svelte";
-  import { convexSiteUrl } from "$lib/convex-site-url";
-  import { loadWebEnv } from "$lib/web-env";
+  } from "#lib/anonymous-auth.ts";
+  import { isAuthEnabled } from "#lib/backend.ts";
+  import { isClerkSessionHydrating } from "#lib/clerk-session-hint.ts";
+  import { convexAuthReady } from "#lib/convex-clerk-ready.svelte.ts";
+  import { convexSiteUrl } from "#lib/convex-site-url.ts";
+  import { loadWebEnv } from "#lib/web-env.ts";
 
   if (!isAuthEnabled()) {
     convexAuthReady.ready = true;

@@ -24,12 +24,12 @@
     SiteLogo,
     SunIcon,
   } from "@repo/ui-svelte";
-  import ProductAppLink from "$lib/components/product-app-link.svelte";
-  import { MARKETING_LOCALES, SUPPORTED_LOCALES } from "$lib/i18n";
-  import { useMarketingLang, useMarketingT } from "$lib/marketing-context";
-  import { headerNavLinks } from "$lib/marketing-nav-links";
-  import { localizedPath, switchLocalePath } from "$lib/locale-path";
-  import { SITE_NAME } from "$lib/site";
+  import ProductAppLink from "#lib/components/product-app-link.svelte";
+  import { MARKETING_LOCALES, SUPPORTED_LOCALES } from "#lib/i18n.ts";
+  import { useMarketingLang, useMarketingT } from "#lib/marketing-context.ts";
+  import { headerNavLinks } from "#lib/marketing-nav-links.ts";
+  import { localizedPath, switchLocalePath } from "#lib/locale-path.ts";
+  import { SITE_NAME } from "#lib/site.ts";
 
   interface Props {
     pathname: string;

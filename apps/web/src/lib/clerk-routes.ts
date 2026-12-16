@@ -4,7 +4,9 @@ const CLERK_ROUTE_PREFIXES = ["/tasks", "/user", "/login"] as const;
 /**
  * @returns True when the URL includes `?auth=login`
  */
-export function hasAuthLoginParam(searchParams: URLSearchParams): boolean {
+export function hasAuthLoginParam(
+  searchParams: Pick<URLSearchParams, "get">,
+): boolean {
   return searchParams.get("auth") === "login";
 }
 
@@ -27,7 +29,9 @@ export function stripAuthLoginFromSearchParams(
  * @param url - Current page URL
  * @returns Clean path when `auth=login` was present, else `null`
  */
-export function urlWithoutAuthLoginParam(url: URL): string | null {
+export function urlWithoutAuthLoginParam(
+  url: Pick<URL, "pathname" | "search" | "hash">,
+): string | null {
   const params = new URLSearchParams(url.search);
   if (!stripAuthLoginFromSearchParams(params)) return null;
   const search = params.toString();
@@ -42,7 +46,7 @@ export function urlWithoutAuthLoginParam(url: URL): string | null {
  */
 export function needsClerkForRoute(
   pathname: string,
-  searchParams: URLSearchParams,
+  searchParams: Pick<URLSearchParams, "get">,
 ): boolean {
   return (
     CLERK_ROUTE_PREFIXES.some(

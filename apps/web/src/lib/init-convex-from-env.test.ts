@@ -4,11 +4,11 @@ const { setupConvex } = vi.hoisted(() => ({
   setupConvex: vi.fn(),
 }));
 
-vi.mock("$lib/backend", () => ({
+vi.mock("#lib/backend.ts", () => ({
   isBackendEnabled: vi.fn(),
 }));
 
-vi.mock("$lib/web-env", () => ({
+vi.mock("#lib/web-env.ts", () => ({
   loadWebEnv: vi.fn(),
 }));
 
@@ -16,8 +16,8 @@ vi.mock("convex-svelte", () => ({
   setupConvex,
 }));
 
-import { isBackendEnabled } from "$lib/backend";
-import { loadWebEnv } from "$lib/web-env";
+import { isBackendEnabled } from "#lib/backend.ts";
+import { loadWebEnv } from "#lib/web-env.ts";
 import { initConvexFromEnv } from "./init-convex-from-env";
 
 describe("initConvexFromEnv", () => {

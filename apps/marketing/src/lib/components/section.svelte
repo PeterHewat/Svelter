@@ -1,6 +1,6 @@
 <script lang="ts">
   import { cn } from "@repo/utils";
-  import Reveal from "$lib/components/reveal.svelte";
+  import Reveal from "#lib/components/reveal.svelte";
   import type { Snippet } from "svelte";
 
   type Props = {

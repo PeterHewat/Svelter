@@ -18,6 +18,7 @@ import { buildSync } from "esbuild";
 import { execSync } from "node:child_process";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
+import { kitConfig } from "./kit.config.ts";
 
 function bundleMarketingInit(): void {
   buildSync({
@@ -81,7 +82,7 @@ export default defineConfig({
       bakedApexMarketingOrigin(apexDomain),
     ),
   },
-  plugins: [marketingInitPlugin(), tailwindcss(), sveltekit()],
+  plugins: [marketingInitPlugin(), tailwindcss(), sveltekit(kitConfig)],
   resolve: {
     alias: createRepoAliases([...marketingAliasKeys]),
     dedupe: [...dedupeWebVite],

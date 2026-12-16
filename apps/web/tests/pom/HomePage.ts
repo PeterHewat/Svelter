@@ -15,7 +15,7 @@ export class HomePage {
     this.themeToggle = page.getByRole("button", {
       name: /switch to .* theme/i,
     });
-    this.title = page.getByRole("heading", { level: 1, hidden: true });
+    this.title = page.getByRole("heading", { level: 1, includeHidden: true });
     this.intro = page.locator("main p").first();
     this.marketingLink = page.getByRole("link", {
       name: /go back to the marketing website/i,

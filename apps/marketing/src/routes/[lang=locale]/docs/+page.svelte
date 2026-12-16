@@ -1,8 +1,8 @@
 <script lang="ts">
-  import DocsShell from "$lib/components/docs-shell.svelte";
-  import { useMarketingLang, useMarketingT } from "$lib/marketing-context";
-  import { localizedPath } from "$lib/locale-path";
-  import { SITE_NAME } from "$lib/site";
+  import DocsShell from "#lib/components/docs-shell.svelte";
+  import { useMarketingLang, useMarketingT } from "#lib/marketing-context.ts";
+  import { localizedPath } from "#lib/locale-path.ts";
+  import { SITE_NAME } from "#lib/site.ts";
 
   let { data } = $props();
 

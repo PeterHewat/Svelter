@@ -18,7 +18,7 @@
       "@repo/config/env-placeholders": [
         "./packages/config/env-placeholders.ts"
       ],
-      "@convex/api": ["./convex/_generated/api.js"],
+      "@convex/api": ["./convex/_generated/api.d.ts"],
       "@convex/dataModel": ["./convex/_generated/dataModel.d.ts"]
     }
   }
