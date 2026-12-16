@@ -46,6 +46,7 @@
     "format": "bun fmt --check",
     "format:fix": "bun fmt",
     "setup": "bun scripts/setup.ts",
+    "generate:brand": "bun scripts/generate-brand-assets.ts",
     "codegen": "bun scripts/generate.ts && bun scripts/assert-convex-generated.ts",
     "sync:svelte-kit": "bun run --filter @repo/web prepare && bun run --filter @repo/marketing prepare",
     "typecheck": "bun check --no-script -p scripts/tsconfig.json && bun run --filter @repo/config --filter @repo/env-core --filter @repo/test-utils --filter @repo/utils --filter @repo/ui-svelte --filter @repo/convex --filter @repo/web --filter @repo/marketing typecheck",
@@ -70,6 +71,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^4.1.12",
@@ -80,6 +82,7 @@
     "jose": "catalog:",
     "opensrc": "^0.7.3",
     "oxlint": "^1.98.0",
+    "png-to-ico": "^3.0.2",
     "typescript": "~6.0.3",
     "vite": "catalog:",
     "vitest": "catalog:",

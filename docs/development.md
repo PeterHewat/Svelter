@@ -118,25 +118,23 @@ CI and local scripts use the same Node/Bun major versions. Recommended editors: 
 
 Semantic tokens (avoid arbitrary values): `text-primary`, `bg-muted`, `rounded-md`, spacing scale, typography utilities.
 
-- **Web:** Tailwind v4 `@theme` in `apps/web/src/index.css` + `@repo/tokens/theme.css`
-- **Marketing:** same tokens in `apps/marketing/src/styles/global.css`
+- **Web:** Tailwind v4 `@theme` in `apps/web/src/app.css` + `@repo/tokens/theme.css`
+- **Marketing:** same tokens in `apps/marketing/src/app.css`
 - **Class merging:** `cn()` from `@repo/utils`
 
-Add Svelte components in `packages/ui-svelte`:
-
-```bash
-# Add components manually under packages/ui-svelte/src/
-```
-
-Import in Svelte files:
+Shared Svelte components live in `packages/ui-svelte/src/`. Icons are in `icons/` (stroke icons size through `chromeIconClass`, color from `currentColor`); import them from the barrel:
 
 ```svelte
 <script lang="ts">
-  import { Button } from "@repo/ui-svelte";
+  import { Button, CopyIcon } from "@repo/ui-svelte";
 </script>
 
-<Button variant="primary">Click me</Button>
+<Button variant="primary"><CopyIcon class="h-4 w-4" /> Copy</Button>
 ```
+
+### Logo and favicons
+
+`packages/config/brand/logo.svg` is the single source. After replacing it, run `bun run generate:brand` to write `favicon.svg`, `favicon.ico` (16/32/48 px), `logo.png` (64 px, used by `SiteLogo`) and `apple-touch-icon.png` (180 px) into both apps' `static/`, then commit the results.
 
 Marketing content: `apps/marketing/src/routes/`, shared theme in `src/app.css`. Stack notes: [apps/marketing/README.md](../apps/marketing/README.md).
 
