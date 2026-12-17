@@ -1,10 +1,16 @@
-import type { BindDnsRecord } from "./clerk-dns-zone";
 import {
   CloudflareApiError,
   cloudflareFetch,
   isCloudflareAlreadyExistsError,
   type CloudflareZone,
 } from "./cloudflare-api";
+
+/** A DNS record to create in Cloudflare. */
+export type DnsRecordInput = {
+  name: string;
+  type: string;
+  content: string;
+};
 
 type CloudflareDnsRecord = {
   id: string;
@@ -15,19 +21,12 @@ type CloudflareDnsRecord = {
 };
 
 export type EnsureCloudflareDnsRecordOptions = {
-  /** Cloudflare proxy (orange cloud). Clerk CNAMEs must stay `false`. */
+  /** Cloudflare proxy (orange cloud). Defaults to DNS-only. */
   proxied?: boolean;
 };
 
 export type EnsureCloudflareDnsRecordResult =
   "created" | "exists" | "updated" | "fixed_proxy";
-
-export type ImportClerkDnsRecordsResult = {
-  created: number;
-  updated: number;
-  fixedProxy: number;
-  existing: number;
-};
 
 function normalizeDnsName(name: string): string {
   return name.trim().toLowerCase().replace(/\.$/, "");
@@ -48,7 +47,7 @@ function normalizeDnsContent(content: string): string {
 export async function ensureCloudflareDnsRecord(
   token: string,
   zone: CloudflareZone,
-  record: BindDnsRecord,
+  record: DnsRecordInput,
   options?: EnsureCloudflareDnsRecordOptions,
 ): Promise<EnsureCloudflareDnsRecordResult> {
   const proxied = options?.proxied ?? false;
@@ -113,39 +112,4 @@ export async function ensureCloudflareDnsRecord(
     }
     throw err;
   }
-}
-
-/**
- * Imports Clerk BIND zone records into Cloudflare DNS (DNS-only CNAMEs).
- *
- * @param token - Cloudflare API token
- * @param zone - Target zone
- * @param records - Parsed BIND records
- */
-export async function importClerkDnsRecordsToCloudflare(
-  token: string,
-  zone: CloudflareZone,
-  records: BindDnsRecord[],
-): Promise<ImportClerkDnsRecordsResult> {
-  const result: ImportClerkDnsRecordsResult = {
-    created: 0,
-    updated: 0,
-    fixedProxy: 0,
-    existing: 0,
-  };
-
-  for (const record of records) {
-    const outcome = await ensureCloudflareDnsRecord(token, zone, record);
-    if (outcome === "created") {
-      result.created += 1;
-    } else if (outcome === "updated") {
-      result.updated += 1;
-    } else if (outcome === "fixed_proxy") {
-      result.fixedProxy += 1;
-    } else {
-      result.existing += 1;
-    }
-  }
-
-  return result;
 }

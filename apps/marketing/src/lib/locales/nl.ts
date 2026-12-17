@@ -3,7 +3,7 @@ import type { TranslationDictionary } from "@repo/utils";
 const nl: TranslationDictionary = {
   meta: {
     homeDescription:
-      "Productieklaar monorepo-sjabloon voor product en marketing met SvelteKit, Clerk, Convex en Tailwind.",
+      "Productieklaar monorepo-sjabloon voor product en marketing met SvelteKit, Better Auth, Convex en Tailwind.",
     pricingDescription:
       "Vergelijk Free-, Pro- en Business-abonnementen. Start gratis met transparante limieten.",
   },

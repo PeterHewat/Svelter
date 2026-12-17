@@ -31,14 +31,14 @@ export function storeAnonUserId(userId: string): void {
 }
 
 /**
- * Clears the guest user id after upgrading to a Clerk account.
+ * Clears the guest user id after upgrading to a full account.
  */
 export function clearStoredAnonUserId(): void {
   localStorage.removeItem(ANON_USER_ID_KEY);
 }
 
 /**
- * Clears in-memory guest JWT cache (e.g. when switching to Clerk auth).
+ * Clears in-memory guest JWT cache (e.g. when switching to a signed-in token).
  */
 export function clearAnonymousTokenCache(): void {
   cachedToken = null;
@@ -102,30 +102,27 @@ async function requestAnonymousToken(
   return payload;
 }
 
-export type ConvexAuthMode = "idle" | "guest" | "clerk";
+export type ConvexAuthMode = "idle" | "guest" | "signedIn";
 
 /**
- * Maps Clerk load state to the Convex auth mode we should configure.
+ * Maps Better Auth session state to the Convex auth mode to configure.
  *
- * Avoids `guest` while Clerk session cookies indicate a returning or in-flight
- * sign-in (e.g. Google One Tap redirect) so we do not race anonymous auth
- * against `session.getToken({ template: "convex" })`.
+ * Stays `idle` while the session is loading or an OAuth return is being
+ * exchanged, so anonymous auth does not race a sign-in that is completing.
+ *
+ * @param input - Session loading state, whether a session exists, and whether an OAuth return is pending
+ * @returns Which token the Convex client should use
  */
-export function convexAuthModeFromClerk(input: {
-  isLoaded: boolean;
-  userId: string | null | undefined;
+export function convexAuthModeFromSession(input: {
+  isPending: boolean;
   hasSession: boolean;
-  /** Clerk session cookies or OAuth return — Clerk may still be hydrating. */
-  clerkSessionHydrating?: boolean;
+  oauthReturnPending?: boolean;
 }): ConvexAuthMode {
-  if (!input.isLoaded) {
+  if (input.oauthReturnPending) {
     return "idle";
   }
-  if (input.userId) {
-    return "clerk";
+  if (input.hasSession) {
+    return "signedIn";
   }
-  if (input.clerkSessionHydrating) {
-    return "idle";
-  }
-  return "guest";
+  return input.isPending ? "idle" : "guest";
 }

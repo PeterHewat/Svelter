@@ -7,17 +7,17 @@ import {
 
 const ENV_KEYS = [
   "PUBLIC_CONVEX_URL",
-  "PUBLIC_CLERK_PUBLISHABLE_KEY",
-  "CLERK_SECRET_KEY",
   "E2E_USER_EMAIL",
+  "E2E_USER_PASSWORD",
+  "E2E_AUTH_PROVISION_SECRET",
   "PLAYWRIGHT_UI_ONLY",
 ] as const;
 
 function setValidE2EEnv(): void {
   process.env.PUBLIC_CONVEX_URL = "https://happy-animal-123.convex.cloud";
-  process.env.PUBLIC_CLERK_PUBLISHABLE_KEY = "pk_test_example";
-  process.env.CLERK_SECRET_KEY = "sk_test_example";
   process.env.E2E_USER_EMAIL = "e2e.test@example.org";
+  process.env.E2E_USER_PASSWORD = "correct-horse-battery";
+  process.env.E2E_AUTH_PROVISION_SECRET = "provision-secret";
 }
 
 describe("e2e-auth", () => {
@@ -29,20 +29,20 @@ describe("e2e-auth", () => {
 
   it("reports placeholder env issues", () => {
     process.env.PUBLIC_CONVEX_URL = "https://your-project.convex.cloud";
-    process.env.PUBLIC_CLERK_PUBLISHABLE_KEY = "pk_live_not_dev";
     process.env.E2E_USER_EMAIL = "e2e.test@your-domain.com";
+    process.env.E2E_USER_PASSWORD = "short";
 
     const issues = getTasksE2EConfigIssues();
     expect(issues.some((issue) => issue.includes("PUBLIC_CONVEX_URL"))).toBe(
       true,
     );
-    expect(
-      issues.some((issue) => issue.includes("PUBLIC_CLERK_PUBLISHABLE_KEY")),
-    ).toBe(true);
     expect(issues.some((issue) => issue.includes("E2E_USER_EMAIL"))).toBe(true);
-    expect(issues.some((issue) => issue.includes("CLERK_SECRET_KEY"))).toBe(
+    expect(issues.some((issue) => issue.includes("E2E_USER_PASSWORD"))).toBe(
       true,
     );
+    expect(
+      issues.some((issue) => issue.includes("E2E_AUTH_PROVISION_SECRET")),
+    ).toBe(true);
     expect(isTasksE2EConfigured()).toBe(false);
   });
 

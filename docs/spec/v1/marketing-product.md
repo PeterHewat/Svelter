@@ -16,7 +16,7 @@ Replace template placeholders with **product-specific** marketing. The v0 templa
 
 - [ ] `PRODUCT_NAME`, `PRODUCT_TAGLINE`, `GITHUB_REPO_URL` in `packages/config/product.ts`
 - [ ] Cross-app links work end-to-end on your deploy tier (runtime resolution; apex release bakes marketing CTAs via `APEX_DOMAIN` — see `cross-app-origin.ts`)
-- [ ] Clerk, Convex, Cloudflare (or host) env for **your** deployment — see root README
+- [ ] Better Auth, Resend, Convex, Cloudflare (or host) env for **your** deployment — see root README
 - [ ] Favicon, OG default image, social handles in footer config / i18n
 
 ### 2. Positioning & homepage content
@@ -68,7 +68,7 @@ Stub routes exist but are **not** in nav by default. Add nav/footer links when y
 ### 7. Legal & trust
 
 - [ ] `/legal/privacy`, `/legal/terms` and `/legal/imprint` — fill the `[placeholders]` in `apps/marketing/src/lib/legal-content.ts`, check every section against what your product does, have it reviewed, then set `LEGAL_IS_TEMPLATE = false` to drop the template notice
-- [ ] Security page: subprocessors and data handling match your stack (Clerk, Convex, host)
+- [ ] Security page: subprocessors and data handling match your stack (Convex, Resend, Google if enabled, host)
 
 ### 8. i18n (optional)
 
@@ -92,7 +92,7 @@ Stub routes exist but are **not** in nav by default. Add nav/footer links when y
 
 Apply to **your** copy:
 
-- Primary CTA: “Open app” → product (freemium; Clerk auth and billing in-app)
+- Primary CTA: “Open app” → product (freemium; auth and billing in-app)
 - Free tier limits stated plainly on pricing and FAQ
 - Product UI in hero — no stock-photo substitutes for the product
 - Every section earns its place; leave optional sections disabled until you have real content

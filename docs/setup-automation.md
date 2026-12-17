@@ -6,14 +6,14 @@ What `bun run setup` automates, what stays manual, and dashboard URLs for fallba
 
 ## Development vs Production during setup
 
-Setup configures **two stacks**. Staging (`staging.*.pages.dev` on merge to `main`) uses the **Development** stack — not a third Clerk/Convex deployment.
+Setup configures **two stacks**. Staging (`staging.*.pages.dev` on merge to `main`) uses the **Development** stack — not a third Convex deployment.
 
-| Setup step                        | Stack                  | What it configures                                                                                              |
-| --------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Convex + Clerk (first half)       | **Development**        | Clerk Development (`pk_test_…`), Convex **dev** deployment, `apps/web/.env.local`, dev webhook                  |
-| GitHub Actions repository secrets | **Development**        | PR CI, Playwright, staging deploys on `main`                                                                    |
-| Cloudflare Pages                  | **Production hosting** | Pages projects, apex DNS, deploy tokens (used by **both** staging branch deploys and release deploys)           |
-| Production (release-* tags)       | **Production**         | Clerk Production (`pk_live_…` via `clerk deploy`), Convex **prod**, GitHub **`production`** environment secrets |
+| Setup step                        | Stack                  | What it configures                                                                                     |
+| --------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| Convex + Better Auth              | **Development**        | Convex **dev** deployment, Better Auth env (`SITE_URL`, secret, Resend, Google), `apps/web/.env.local` |
+| GitHub Actions repository secrets | **Development**        | PR CI, Playwright, staging deploys on `main`                                                           |
+| Cloudflare Pages                  | **Production hosting** | Pages projects, apex DNS, deploy tokens (used by **both** staging branch deploys and release deploys)  |
+| Production (release-* tags)       | **Production**         | Convex **prod**, Better Auth env on prod, GitHub **`production`** environment secrets                  |
 
 **Is Production fully set up?**
 
@@ -27,11 +27,11 @@ Setup configures **two stacks**. Staging (`staging.*.pages.dev` on merge to `mai
 
 ## Wizard behavior
 
-- **Idempotent** (safe to re-run anytime): should not duplicate Clerk apps, corrupt `.svelter/setup.json`, or worsen secret placement. Interrupted runs resume; create-or-skip steps skip when already done. Prompts still run (with saved defaults). GitHub CI secrets and Cloudflare Pages are **required** for a successful development pipeline — declining them pauses setup.
+- **Idempotent** (safe to re-run anytime): should not rotate existing secrets, corrupt `.svelter/setup.json`, or worsen secret placement. Interrupted runs resume; create-or-skip steps skip when already done. Prompts still run (with saved defaults). GitHub CI secrets and Cloudflare Pages are **required** for a successful development pipeline — declining them pauses setup.
 - **Interactive** (local TTY): prompts run each time; previous answers from `.svelter/setup.json` are defaults (Enter keeps them).
 - **Non-TTY** (CI, piped stdin): skip prompts; use existing `.svelter/setup.json` and env only. GitHub Actions secret sync, Cloudflare bootstrap, and production bootstrap require an interactive TTY — or pass `--sync-secrets` when `gh` / `CLOUDFLARE_API_TOKEN` are already set.
 - Dashboard URLs appear as clickable links in setup output. Manual tiers:
-  - **ACTION REQUIRED** — setup **exits**; finish the step, then re-run `bun run setup` (Convex not linked, Cloudflare zone missing, Clerk Production incomplete, registrar nameservers not delegated, etc.).
+  - **ACTION REQUIRED** — setup **exits**; finish the step, then re-run `bun run setup` (Convex not linked, Cloudflare zone missing, registrar nameservers not delegated, etc.).
   - **→** (immediate) — do this **now** before the next prompt in the same run (e.g. create GCP OAuth client, then paste credentials; create Cloudflare zone in dashboard, then confirm lookup).
   - **→ Follow up:** — optional or informational only; setup continues (agent skills install warnings, production pipeline follow-ups when development is already ready).
 
@@ -76,7 +76,7 @@ Created on first `bun run setup`. Stores product identity, Cloudflare Pages proj
 - `github.syncedLabels` — issue/PR labels created via `gh label create` (one-time).
 - `github.syncedMergeSettings` — squash-only merge settings via `gh api` (one-time; adopted repos only).
 - `github.syncedBranchRules` — `main` branch ruleset (linear history, PRs, `CI required`) via `gh api` when the plan allows (one-time; adopted repos only).
-- `github.syncedSecrets.repo` — repository secrets for PR CI / E2E (dev Convex + Clerk).
+- `github.syncedSecrets.repo` — repository secrets for PR CI / E2E (dev Convex + E2E account).
 - `github.syncedSecrets.cloudflare` — repository secrets for Cloudflare Pages deploy workflows.
 - `github.syncedSecrets.production` — GitHub **production** environment secrets for `release-*` releases.
 - `cloudflare.synced` — Pages projects and domains configured (not a GitHub sync step).
@@ -86,13 +86,13 @@ Also writes `packages/config/product.ts`, rebrands `README.md` when adopting the
 
 ### Secrets (never in `.svelter/`)
 
-| Location                        | Contents                                                 |
-| ------------------------------- | -------------------------------------------------------- |
-| `apps/web/.env.local`           | `PUBLIC_*`, `CLERK_SECRET_KEY`, `E2E_USER_EMAIL`         |
-| Root `.env.local`               | `CONVEX_DEPLOYMENT`, optional `CONVEX_DEPLOY_KEY`        |
-| `.svelter/clerk-production.env` | Clerk Production keys from `clerk env pull` (gitignored) |
-| GitHub Actions secrets          | CI and deploy keys                                       |
-| CI build env (Actions)          | `PUBLIC_*` baked at compile time — not Pages dashboard   |
+| Location               | Contents                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `apps/web/.env.local`  | `PUBLIC_*`, `E2E_*`, optional `RESEND_API_KEY` / `EMAIL_FROM` / `GOOGLE_OAUTH_*` that setup copies to Convex |
+| Root `.env.local`      | `CONVEX_DEPLOYMENT`, optional `CONVEX_DEPLOY_KEY`                                                            |
+| Convex environment     | `BETTER_AUTH_SECRET`, `RESEND_API_KEY`, `GOOGLE_CLIENT_SECRET`, `ANON_AUTH_PRIVATE_KEY`, …                   |
+| GitHub Actions secrets | CI and deploy keys                                                                                           |
+| CI build env (Actions) | `PUBLIC_*` baked at compile time — not Pages dashboard                                                       |
 
 ---
 
@@ -100,28 +100,25 @@ Also writes `packages/config/product.ts`, rebrands `README.md` when adopting the
 
 ### Still manual or checklist-only
 
-| Area                     | Today                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Account signup / billing | Convex, Clerk, Cloudflare, GitHub dashboards                                                                                                                                                                                                                                                                                                                           |
-| Convex first link        | Setup runs `convex dev --once` (OAuth in the same terminal); sets Clerk issuer and re-pushes                                                                                                                                                                                                                                                                           |
-| Clerk app creation       | [Clerk CLI](https://clerk.com/docs/cli) (`clerk apps create`, `clerk env pull`) when authenticated; dashboard fallback                                                                                                                                                                                                                                                 |
-| Clerk JWT template       | Automated via Backend API when `CLERK_SECRET_KEY` is set; manual dashboard fallback on failure                                                                                                                                                                                                                                                                         |
-| Clerk webhook → Convex   | Interactive setup prompts for signing secret after Clerk Dashboard steps (or reads web env) — [details](#clerk-webhook-to-convex-profile-sync)                                                                                                                                                                                                                         |
-| Clerk allowed origins    | Automated via Backend API when `CLERK_SECRET_KEY` is set; manual PATCH fallback on failure                                                                                                                                                                                                                                                                             |
-| Google OAuth + One Tap   | Guided GCP checklist; enables connection via Clerk CLI `config patch` when linked; prompts for credentials and patches Clerk (manual dashboard fallback)                                                                                                                                                                                                               |
-| Apex domain              | Optional in identity wizard (Enter to skip). Prints a **Cloudflare-first DNS** checklist when set. Re-run setup to add a domain later.                                                                                                                                                                                                                                 |
-| DNS at registrar         | When apex is set: setup creates the Cloudflare zone (API or **Domains → Add a domain**), creates **Pages CNAMEs** (proxied apex + www), syncs Clerk CNAMEs from the **Clerk Domains API** (`.svelter/clerk-{apex}.zone` BIND fallback), attaches Pages domains, then **pauses** with generic registrar nameserver steps until you confirm (`cloudflare.dnsConfigured`) |
-| E2E test user            | Wizard defaults `e2e.test@{apex}` when apex is set, else `e2e.test@example.com`; creates user via Clerk API and writes `E2E_USER_EMAIL`                                                                                                                                                                                                                                |
-| Org GitHub policies      | Org-wide rulesets or policies that override repository settings — outside setup                                                                                                                                                                                                                                                                                        |
+| Area                     | Today                                                                                                                                                                                                                                                                  |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Account signup / billing | Convex, Cloudflare, GitHub, Resend, Google Cloud dashboards                                                                                                                                                                                                            |
+| Convex first link        | Setup runs `convex dev --once` (OAuth in the same terminal), then sets the Better Auth env and re-pushes                                                                                                                                                               |
+| Better Auth secret       | Generated once per deployment (`BETTER_AUTH_SECRET`); never rotated by re-runs                                                                                                                                                                                         |
+| Resend                   | Prompts for an API key and sender per deployment — optional on development, required on production ([details](#email-resend))                                                                                                                                          |
+| Google sign-in + One Tap | Prints the redirect URI and JavaScript origin, prompts for the OAuth client — optional ([details](#google-sign-in-and-one-tap))                                                                                                                                        |
+| Apex domain              | Optional in identity wizard (Enter to skip). Prints a **Cloudflare-first DNS** checklist when set. Re-run setup to add a domain later.                                                                                                                                 |
+| DNS at registrar         | When apex is set: setup creates the Cloudflare zone (API or **Domains → Add a domain**), creates **Pages CNAMEs** (proxied apex + www), attaches Pages domains, then **pauses** with generic registrar nameserver steps until you confirm (`cloudflare.dnsConfigured`) |
+| E2E test user            | Wizard defaults `e2e.test@{apex}` when apex is set, else `e2e.test@example.com`; generates the password and provisioning secret. Playwright creates the account itself through the dev-only route                                                                      |
+| Org GitHub policies      | Org-wide rulesets or policies that override repository settings — outside setup                                                                                                                                                                                        |
 
 ### Feasibility summary
 
-| Category    | Examples                                                                                                                                                                                                                                                                                                                                                          |
-| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Script**  | `PRODUCT_NAME`, `PRODUCT_TAGLINE`, `.env.local`, `convex env set`, deploy keys, `gh secret set`, `gh label create`, GitHub merge settings + `main` ruleset (`github.syncedMergeSettings`, `github.syncedBranchRules`), Pages domains via API, Clerk DNS import to Cloudflare, Clerk JWT template + origins + webhook prep + Google OAuth enable/credentials patch |
-| **Guided**  | Clerk CLI `env pull` or paste keys, inline Convex link, `wrangler login` or Cloudflare API token paste, DNS, E2E user, **Google Cloud OAuth client** (JavaScript origins + redirect URI)                                                                                                                                                                          |
-| **Manual**  | Account signup, registrar nameserver change (when apex is set), Clerk email/password toggle (if E2E needs it), `release-*` release approval, org-wide GitHub policy overrides, Google Cloud project/consent screen                                                                                                                                                |
-| **Blocked** | Clerk setup without CLI login or dashboard access                                                                                                                                                                                                                                                                                                                 |
+| Category   | Examples                                                                                                                                                                                                                                                                    |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Script** | `PRODUCT_NAME`, `PRODUCT_TAGLINE`, `.env.local`, `convex env set` (Better Auth, guest keys, E2E), deploy keys, `gh secret set`, `gh label create`, GitHub merge settings + `main` ruleset (`github.syncedMergeSettings`, `github.syncedBranchRules`), Pages domains via API |
+| **Guided** | Inline Convex link, `wrangler login` or Cloudflare API token paste, DNS, Resend API key, **Google Cloud OAuth client** (JavaScript origin + redirect URI)                                                                                                                   |
+| **Manual** | Account signup, registrar nameserver change (when apex is set), Resend sending-domain verification, `release-*` release approval, org-wide GitHub policy overrides, Google Cloud project/consent screen                                                                     |
 
 ---
 
@@ -136,62 +133,37 @@ Placeholders: `{org}`, `{repo}`, `{apex}`, `{cf-account}`, `{pages-web-project}`
 | Web       | `staging.{slug}-web.pages.dev`       | `{slug}-web.pages.dev`       | `example.com`                 |
 | Marketing | `staging.{slug}-marketing.pages.dev` | `{slug}-marketing.pages.dev` | `www.example.com`             |
 
-Without an apex, setup can defer Clerk Production and still sync Convex + Cloudflare to the GitHub **`production`** environment. Clerk requires a domain you own before `pk_live_…` keys exist — not `*.pages.dev`. Re-run setup with an apex (or after `clerk deploy`) to finish Clerk and custom Cloudflare domains.
+Without an apex, production `SITE_URL` is `https://{slug}-web.pages.dev` and sign-in works there. Re-run setup after adding an apex so `SITE_URL` moves to it.
 
-### Clerk
+### Better Auth
 
-| Step                          | URL                                                                                                 |
-| ----------------------------- | --------------------------------------------------------------------------------------------------- |
-| Sign in / home                | [dashboard.clerk.com](https://dashboard.clerk.com)                                                  |
-| Create application            | [dashboard.clerk.com/apps](https://dashboard.clerk.com/apps)                                        |
-| API keys (Development)        | [API keys](https://dashboard.clerk.com/last-active?path=api-keys)                                   |
-| API keys (Production)         | Same path; switch instance to Production                                                            |
-| JWT templates → Convex preset | [JWT templates](https://dashboard.clerk.com/last-active?path=jwt-templates)                         |
-| Webhooks (manual fallback)    | [Webhooks](https://dashboard.clerk.com/last-active?path=webhooks)                                   |
-| Allowed origins (Development) | `PATCH /v1/instance` with `sk_test_…` (setup does this automatically)                               |
-| Integrations → Convex         | [Integrations](https://dashboard.clerk.com/last-active?path=integrations)                           |
-| SSO connections → Google      | [SSO connections](https://dashboard.clerk.com/last-active?path=user-authentication/sso-connections) |
+Better Auth runs inside Convex as the [`@convex-dev/better-auth`](https://labs.convex.dev/better-auth) component; its routes live on `https://<deployment>.convex.site/api/auth/*`. Setup sets, per deployment:
 
-After the app exists, setup pulls or prompts for `PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`, derives `CLERK_JWT_ISSUER_DOMAIN`, and uploads it to Convex before the first successful function push. If Convex linking provisions a deployment before the issuer is set, setup detects the linked deployment, sets the env var, and retries the push automatically.
+| Variable                                                  | Development                               | Production                                           |
+| --------------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------- |
+| `SITE_URL`                                                | `http://localhost:3000`                   | Apex web origin, else `https://{slug}-web.pages.dev` |
+| `BETTER_AUTH_SECRET`                                      | Generated                                 | Generated                                            |
+| `PAGES_WEB_PROJECT`                                       | Web Pages project (trusts staging origin) | —                                                    |
+| `RESEND_API_KEY`, `EMAIL_FROM`                            | Optional                                  | Required                                             |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`                | Optional                                  | Optional                                             |
+| `E2E_AUTH_PROVISION_ENABLED`, `E2E_AUTH_PROVISION_SECRET` | Set for Playwright                        | Never                                                |
 
-#### Google OAuth and One Tap
+#### Email (Resend)
 
-Google sign-in via the Clerk modal works with Clerk’s shared dev credentials. **Google One Tap** (prompt on `/tasks` when signed out) requires **custom Google OAuth credentials** in Clerk — even on Development instances.
+Sign-up verification and password reset send 6-digit codes through [Resend](https://resend.com). Create an API key at [resend.com/api-keys](https://resend.com/api-keys) and verify the sending domain at [resend.com/domains](https://resend.com/domains); add its DNS records in Cloudflare when your domain is there. `EMAIL_FROM` defaults to `{Product} <noreply@{apex}>`.
 
-When `CLERK_SECRET_KEY` is set and the Clerk issuer is known, setup:
+On development, without Resend, codes are skipped while `SITE_URL` is local, so only the E2E account (marked verified by the provisioning route) can sign up. Production refuses to send without a key, so setup reports the Production step as partial until both values are set. Setup reads `RESEND_API_KEY` / `EMAIL_FROM` from `apps/web/.env.local` for development.
 
-1. Prints **Authorized JavaScript origins** (localhost, staging `*.pages.dev`, production URLs) and Clerk’s **OAuth redirect URI**
-2. Guides **OAuth consent screen** on new GCP projects ([consent screen](https://console.cloud.google.com/apis/credentials/consent) — Credentials shows a yellow banner until configured), then a **Web application** OAuth client ([Credentials](https://console.cloud.google.com/apis/credentials))
-3. Enables the Google SSO connection via `clerk config patch` when the project is linked (`clerk auth login` + `clerk link`). On an interactive run, prints a GCP-only checklist, then prompts for credentials and patches Clerk — **no Clerk dashboard paste** when the patch succeeds.
-4. Prompts for `GOOGLE_OAUTH_DEVELOPMENT_CLIENT_ID` / `GOOGLE_OAUTH_DEVELOPMENT_CLIENT_SECRET` (Development). When an apex domain is configured, Production bootstrap **requires** separate `GOOGLE_OAUTH_PRODUCTION_*` credentials — setup blocks until both are set. Manual **Configure → SSO connections → Google** steps appear only when the CLI patch fails.
+#### Google sign-in and One Tap
 
-**Best practice:** two OAuth clients in the same GCP project — `{Product} (Development)` with localhost + staging origins and the Clerk Development redirect URI; `{Product} (Production)` with apex + www origins and `https://accounts.{apex}/v1/oauth_callback`.
+Optional on both stacks. Create a **Web application** OAuth client in [Google Cloud → Credentials](https://console.cloud.google.com/apis/credentials) (configure the consent screen first on a new project):
 
-**Google Cloud:** standard Sign-in OAuth clients are created in the [console](https://console.cloud.google.com/apis/credentials) only (no `gcloud` automation) — see feasibility table below.
+- **Authorized JavaScript origins:** the web origin (`http://localhost:3000`, the staging origin, the production origin) — One Tap needs it.
+- **Authorized redirect URI:** `https://<deployment>.convex.site/api/auth/callback/google` — one per Convex deployment.
 
-**Production:** before interactive `clerk deploy`, setup prints a Production OAuth checklist (separate client required when apex is set), opens [Credentials](https://console.cloud.google.com/apis/credentials), then runs the Clerk deploy wizard. At the Google OAuth prompt, paste Production credentials. Setup patches Clerk Production again after deploy when `sk_live_…` keys are available.
+Setup prints both values, then prompts for the client ID and secret, or reads `GOOGLE_OAUTH_DEVELOPMENT_CLIENT_ID` / `_SECRET` (or `GOOGLE_OAUTH_PRODUCTION_*`) from `apps/web/.env.local`. It sets `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` on Convex and `PUBLIC_GOOGLE_CLIENT_ID` in the web env and GitHub secrets. Without it, the Google button and One Tap stay hidden.
 
-Without custom credentials, Google One Tap will not render; the sign-in modal’s Google button may still work in Development.
-
-#### Clerk webhook to Convex profile sync
-
-Convex stores Clerk profile fields (`firstName`, `lastName`, `email`, `imageUrl`) for queries. JWT claims seed them on sign-in; the webhook keeps them authoritative when users change profile data in Clerk.
-
-When `CLERK_SECRET_KEY` and a linked Convex deployment are present, setup (after the first Convex push):
-
-1. Prints the webhook URL: `https://<deployment>.convex.site/clerk-webhook`
-2. On an interactive run, setup prompts for the signing secret after you create the endpoint (required).
-
-Create the endpoint in the [Clerk Dashboard](https://dashboard.clerk.com/last-active?path=webhooks):
-
-1. **Add endpoint** → paste the URL from setup output
-2. Subscribe to `user.created`, `user.updated`, `user.deleted`
-3. Copy **Signing secret** → paste when setup prompts, or set `CLERK_WEBHOOK_SIGNING_SECRET` in `apps/web/.env.local` and re-run setup
-4. Run `bun run dev:convex` and send a test event
-
-**Production:** repeat for the Production Clerk instance and prod Convex deployment URL after the Production setup step — Development and Production use separate webhook endpoints and signing secrets.
-
-Without the webhook, profile fields still populate on sign-in from JWT claims; they will not update when the user changes avatar or name in Clerk until the next sign-in.
+**Best practice:** two OAuth clients in the same GCP project — `{Product} (Development)` and `{Product} (Production)`, each with its own deployment's redirect URI.
 
 ### Convex
 
@@ -204,14 +176,15 @@ Without the webhook, profile fields still populate on sign-in from JWT claims; t
 | Environment variables   | …/settings/environment-variables                                                             |
 | Deploy keys             | …/settings/deploy-keys                                                                       |
 
-When linked + Clerk issuer known, setup runs:
+When linked, setup runs (secrets go through stdin, never argv):
 
 ```bash
-bunx convex env set CLERK_JWT_ISSUER_DOMAIN "https://your-app.clerk.accounts.dev"
+bunx convex env set SITE_URL http://localhost:3000
+bunx convex env set BETTER_AUTH_SECRET   # generated
 bunx convex deployment token create github-ci --save-env
 ```
 
-Setup also generates `ANON_AUTH_ISSUER`, `ANON_AUTH_JWKS`, and `ANON_AUTH_PRIVATE_KEY` on the **dev** deployment (guest JWT signing). The **Production** setup step repeats the same trio on the **prod** deployment using that deployment’s `.convex.site` issuer.
+Setup also generates `ANON_AUTH_JWKS` and `ANON_AUTH_PRIVATE_KEY` on the **dev** deployment (guest JWT signing; the issuer is derived in code as `<CONVEX_SITE_URL>/anonymous`). The **Production** setup step repeats the pair on the **prod** deployment.
 
 ### Cloudflare Pages
 
@@ -246,7 +219,6 @@ On repos created from this template (not `PeterHewat/Svelter`), setup also confi
 | `gh`     | `gh auth login -s repo,workflow`                       |
 | Convex   | `bunx convex login`                                    |
 | Wrangler | `bunx wrangler login` or `CLOUDFLARE_API_TOKEN` in env |
-| Clerk    | `bunx clerk auth login`                                |
 
 Setup probes these at the start of each interactive run. Missing tools print macOS `brew install …` hints or official docs URLs; you can continue in manual mode.
 
@@ -254,14 +226,13 @@ Setup probes these at the start of each interactive run. Missing tools print mac
 
 ## Apex domain and DNS (Cloudflare-first)
 
-When you set an apex domain in the identity wizard, setup assumes **DNS is hosted on Cloudflare**, not at your registrar. **You do not add CNAMEs by hand** — setup creates Pages and Clerk DNS records via the Cloudflare API. Your only manual DNS step is pointing **registrar nameservers** at Cloudflare when prompted.
+When you set an apex domain in the identity wizard, setup assumes **DNS is hosted on Cloudflare**, not at your registrar. **You do not add CNAMEs by hand** — setup creates the Pages DNS records via the Cloudflare API. Your only manual DNS step is pointing **registrar nameservers** at Cloudflare when prompted.
 
 1. **Cloudflare zone** — setup tries the API; fallback is Dashboard → **Domains → Add a domain** (not Workers & Pages). `wrangler login` can create Pages projects but **cannot** create DNS zones.
 2. **Cloudflare Pages custom domains** — setup attaches `example.com` → web project and `www.example.com` → marketing project via API. Dashboard fallback (Custom domains tab on each Pages project) appears only if the API step fails.
 3. **Pages DNS records** — proxied CNAMEs in Cloudflare DNS (`example.com` → `{web}.pages.dev`, `www` → `{marketing}.pages.dev`) are created automatically when the API token has Zone → DNS → Edit.
-4. **Clerk production** — runs only after the Cloudflare zone exists. `clerk deploy` uses the **same** apex domain you entered earlier; Clerk CNAMEs are imported into **Cloudflare DNS** automatically (DNS-only / grey cloud).
-5. **Clerk DNS sync** — after `clerk deploy`, setup fetches CNAME targets from `GET /v1/domains` (`sk_live_…`) and creates DNS-only records in Cloudflare. `clerk deploy` may write a BIND file at repo root; setup relocates it to `.svelter/clerk-{apex}.zone` as a fallback.
-6. **Registrar** — setup prints **generic** nameserver steps (wording varies by OVH, Namecheap, etc.): switch to custom nameservers using the two values Cloudflare assigns **your** zone (copy from the zone Overview — do not use example hostnames from docs).
+4. **Resend sending domain** — add the DKIM / SPF records Resend shows for your domain in Cloudflare DNS (manual; Resend lists them on the domain page).
+5. **Registrar** — setup prints **generic** nameserver steps (wording varies by OVH, Namecheap, etc.): switch to custom nameservers using the two values Cloudflare assigns **your** zone (copy from the zone Overview — do not use example hostnames from docs).
 
 Re-run `bun run setup` after the zone exists and after registrar nameservers propagate.
 
@@ -271,13 +242,12 @@ Re-run `bun run setup` after the zone exists and after registrar nameservers pro
 
 ```mermaid
 flowchart TD
-  start[bun run setup] --> cli[CLI prerequisites gh convex wrangler clerk]
+  start[bun run setup] --> cli[CLI prerequisites gh convex wrangler]
   cli --> identity[Prompt product name tagline optional apex]
   identity --> scaffold[Copy .env.local if missing]
-  scaffold --> clerk[Clerk CLI or dashboard keys]
-  clerk --> convex{Convex linked?}
+  scaffold --> convex{Convex linked?}
   convex -->|no| convexLink[convex dev --once OAuth link]
-  convex -->|yes| sync[sync Clerk issuer + PUBLIC_CONVEX_URL]
+  convex -->|yes| sync[Better Auth env + guest keys + PUBLIC_CONVEX_URL]
   convexLink --> sync
   sync --> codegen[generate.ts + agent skills]
   codegen --> readiness[readiness report]
@@ -288,7 +258,7 @@ flowchart TD
   cf -->|yes| cfBootstrap[Pages projects + domains + gh secrets]
   cf -->|no| checklist[Print Cloudflare + DNS checklist]
   cfBootstrap --> prod{Configure production?}
-  prod -->|yes| prodSecrets[gh secret set --env production + clerk deploy]
+  prod -->|yes| prodSecrets[Better Auth on Convex prod + gh secret set --env production]
   prod -->|no| done
   prodSecrets --> done
   checklist --> done
@@ -309,7 +279,7 @@ bun run setup -- --sync-secrets
 
 # Convex (repo-pinned — bunx)
 bun run dev:convex
-bunx convex env set CLERK_JWT_ISSUER_DOMAIN "https://….clerk.accounts.dev"
+bunx convex env set SITE_URL http://localhost:3000
 bunx convex deployment token create github-ci --save-env
 
 # GitHub (global gh)
@@ -322,18 +292,13 @@ bunx wrangler login
 export CLOUDFLARE_API_TOKEN=…   # optional CI fallback
 export CLOUDFLARE_ACCOUNT_ID=…
 bunx wrangler pages deploy apps/web/build --project-name=my-app-web --branch=staging
-
-# Clerk (repo-pinned — bunx)
-bunx clerk auth login
-bunx clerk env pull --file .env.local   # from apps/web
-bunx clerk deploy                        # provision Production
 ```
 
 ---
 
 ## Security
 
-- Never log secret values; mask in prompts (`pk_test_…`, `sk_test_…`).
-- Deploy keys and `CLERK_SECRET_KEY` only in `.env.local`, GitHub Secrets, or CI env — never in `.svelter/setup.json`.
+- Never log secret values; mask them in prompts.
+- Deploy keys, `BETTER_AUTH_SECRET` and the Resend / Google secrets only in `.env.local`, the Convex environment, GitHub Secrets, or CI env — never in `.svelter/setup.json`.
 - `gh secret set` reads from stdin or env vars, not echo.
-- Preview/dev share Clerk test users and Convex dev — never prod credentials in repository secrets ([environments.md](./environments.md)).
+- Preview/dev share the E2E account and Convex dev — never prod credentials in repository secrets ([environments.md](./environments.md)).

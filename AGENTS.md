@@ -2,7 +2,7 @@
 
 Instructions for coding agents, whatever the harness. `CLAUDE.md` is a symlink to this file. `bunx convex ai-files install` rewrites the marked Convex section at the end; do not quote its marker strings elsewhere.
 
-Svelter is a Bun monorepo template: a SvelteKit SPA product app (`apps/web`), a prerendered SvelteKit marketing site (`apps/marketing`), and a Convex + Clerk backend. Start from [docs/architecture.md](docs/architecture.md) and [docs/monorepo-structure.md](docs/monorepo-structure.md); acceptance criteria live in [docs/spec/](docs/spec/). Area-specific rules (app modes and SvelteKit 3, Tailwind v4, i18n, E2E, dependency source, shell use) are in [docs/agent-development.md](docs/agent-development.md) — read the relevant section before working in that area.
+Svelter is a Bun monorepo template: a SvelteKit SPA product app (`apps/web`), a prerendered SvelteKit marketing site (`apps/marketing`), and a Convex + Better Auth backend. Start from [docs/architecture.md](docs/architecture.md) and [docs/monorepo-structure.md](docs/monorepo-structure.md); acceptance criteria live in [docs/spec/](docs/spec/). Area-specific rules (app modes and SvelteKit 3, Tailwind v4, i18n, E2E, dependency source, shell use) are in [docs/agent-development.md](docs/agent-development.md) — read the relevant section before working in that area.
 
 ## Git
 
@@ -39,7 +39,7 @@ Before finishing, run what applies:
 
 ## Generated artifacts
 
-`convex/_generated/` comes from `bun run codegen` (needs a linked Convex deployment). Vendored `.agents/skills/convex*`, `clerk-*`, `cloudflare`, `wrangler` and `skills-lock.json` come from `bun run setup`. `.claude` is a committed symlink to `.agents`.
+`convex/_generated/` comes from `bun run codegen` (needs a linked Convex deployment). Vendored `.agents/skills/convex*`, `cloudflare`, `wrangler` and `skills-lock.json` come from `bun run setup`. `.claude` is a committed symlink to `.agents`.
 
 <!-- BEGIN:convex-agent-rules -->
 

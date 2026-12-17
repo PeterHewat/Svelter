@@ -50,7 +50,7 @@ Document key user journeys:
 
 1. User visits app
 2. Clicks sign in
-3. Completes Clerk sign-in (email/password or social)
+3. Signs in (email and password, or Google)
 4. Redirected to dashboard
 
 ### Core User Flow

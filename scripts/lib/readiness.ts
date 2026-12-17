@@ -1,28 +1,18 @@
 /* eslint-disable no-console -- CLI output via setup */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { isPlaceholderE2eEmail } from "../../packages/config/e2e-auth";
+import {
+  E2E_MIN_PASSWORD_LENGTH,
+  isPlaceholderE2eEmail,
+} from "../../packages/config/e2e-auth";
 import {
   isPlaceholderEnvValue,
   isRealConvexDeployment,
   parseDotenvAssignmentValue,
 } from "../../packages/config/env-placeholders";
-import {
-  areClerkAgentSkillsInstalled,
-  areCloudflareAgentSkillsInstalled,
-} from "./agent-skills";
-import {
-  validateClerkDevelopmentKeys,
-  validateClerkDevelopmentPublishableKeyPaste,
-  validateClerkDevelopmentSecretKeyPaste,
-} from "./clerk-instance";
-import {
-  readClerkPublishableKey,
-  readConvexUrlFromWebEnv,
-} from "./clerk-web-env";
+import { areCloudflareAgentSkillsInstalled } from "./agent-skills";
 import { isConvexLinked } from "./convex-link";
 import { isConvexNodeModulesHoisted } from "./convex-node-modules";
-import { validateClerkWebhookSigningSecret } from "./sync-clerk-webhook";
 
 type Check = {
   name: string;
@@ -200,18 +190,6 @@ function buildChecks(root: string): Check[] {
     optional: true,
   });
 
-  const clerkSkillsOk = areClerkAgentSkillsInstalled(root);
-  checks.push({
-    name: "Clerk agent skills",
-    ok: clerkSkillsOk,
-    detail: clerkSkillsOk
-      ? "clerk-react-patterns, clerk-testing, clerk-backend-api"
-      : "missing",
-    remediation:
-      "bun run setup  # or: bunx skills add clerk/skills -y -a cursor --skill clerk-react-patterns --skill clerk-testing --skill clerk-backend-api",
-    optional: true,
-  });
-
   const cloudflareSkillsOk = areCloudflareAgentSkillsInstalled(root);
   checks.push({
     name: "Cloudflare agent skills",
@@ -223,50 +201,18 @@ function buildChecks(root: string): Check[] {
   });
 
   const webEnv = readEnvFile(root, "apps/web/.env.local");
-  const convexUrl = readConvexUrlFromWebEnv(webEnv);
-  const clerkKey = readClerkPublishableKey(webEnv);
-  const clerkSecret = webEnv.CLERK_SECRET_KEY?.trim();
-  const clerkPublishableOk =
-    Boolean(clerkKey) &&
-    !isPlaceholderEnvValue(clerkKey) &&
-    validateClerkDevelopmentPublishableKeyPaste(clerkKey!) === null;
-  const clerkSecretOk =
-    Boolean(clerkSecret) &&
-    !isPlaceholderEnvValue(clerkSecret) &&
-    validateClerkDevelopmentSecretKeyPaste(clerkSecret!) === null;
-  const clerkPairOk =
-    clerkPublishableOk &&
-    clerkSecretOk &&
-    validateClerkDevelopmentKeys(clerkKey!, clerkSecret!) === null;
-  const backendConfigured = !isPlaceholderEnvValue(convexUrl) && clerkPairOk;
+  const convexUrl = webEnv.PUBLIC_CONVEX_URL?.trim();
+  const backendConfigured = !isPlaceholderEnvValue(convexUrl);
 
   checks.push({
-    name: "Backend (Convex + Clerk env)",
+    name: "Backend (Convex env)",
     ok: backendConfigured,
     detail: backendConfigured
-      ? "PUBLIC_CONVEX_URL, PUBLIC_CLERK_PUBLISHABLE_KEY, and CLERK_SECRET_KEY set"
+      ? "PUBLIC_CONVEX_URL set (Better Auth runs on this deployment)"
       : convexLinked
-        ? "placeholders or missing in apps/web/.env.local"
+        ? "placeholder or missing in apps/web/.env.local"
         : "PUBLIC_CONVEX_URL pending — resume `bun run setup` to link Convex and sync env",
     remediation: "bun run setup — docs/getting-started.md",
-    deferUntilConvex: true,
-  });
-
-  const webhookSecret = webEnv.CLERK_WEBHOOK_SIGNING_SECRET?.trim();
-  const webhookConfigured =
-    webhookSecret !== undefined &&
-    webhookSecret !== "" &&
-    !isPlaceholderEnvValue(webhookSecret) &&
-    validateClerkWebhookSigningSecret(webhookSecret) === null;
-
-  checks.push({
-    name: "Clerk webhook (profile sync)",
-    ok: webhookConfigured,
-    detail: webhookConfigured
-      ? "CLERK_WEBHOOK_SIGNING_SECRET set"
-      : "missing — Convex profile sync needs a Clerk webhook",
-    remediation:
-      "bun run setup — create the Clerk webhook endpoint and paste whsec_…",
     deferUntilConvex: true,
   });
 
@@ -281,16 +227,24 @@ function buildChecks(root: string): Check[] {
   }
 
   const e2eEmail = process.env.E2E_USER_EMAIL ?? webEnv.E2E_USER_EMAIL;
-  const e2eSecret = process.env.CLERK_SECRET_KEY ?? webEnv.CLERK_SECRET_KEY;
+  const e2ePassword =
+    process.env.E2E_USER_PASSWORD ?? webEnv.E2E_USER_PASSWORD ?? "";
+  const e2eSecret =
+    process.env.E2E_AUTH_PROVISION_SECRET ?? webEnv.E2E_AUTH_PROVISION_SECRET;
+  const e2eReady = Boolean(
+    e2eSecret &&
+    e2eEmail &&
+    !isPlaceholderE2eEmail(e2eEmail) &&
+    e2ePassword.length >= E2E_MIN_PASSWORD_LENGTH,
+  );
   checks.push({
     name: "E2E tasks (optional)",
-    ok: Boolean(e2eSecret && e2eEmail && !isPlaceholderE2eEmail(e2eEmail)),
-    detail:
-      e2eSecret && e2eEmail
-        ? "CLERK_SECRET_KEY + E2E_USER_EMAIL set"
-        : "not configured",
+    ok: e2eReady,
+    detail: e2eReady
+      ? "E2E_USER_EMAIL, E2E_USER_PASSWORD and E2E_AUTH_PROVISION_SECRET set"
+      : "not configured",
     remediation:
-      "Run `bun run setup` to provision E2E user, or set vars in apps/web/.env.local — docs/development.md",
+      "Run `bun run setup` to configure the E2E account, or set vars in apps/web/.env.local — docs/development.md",
     optional: true,
   });
 

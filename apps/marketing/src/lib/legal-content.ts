@@ -4,8 +4,8 @@ import { SITE_NAME } from "#lib/site.ts";
  * Privacy policy, terms of service and imprint, in English only.
  *
  * **Template text, not legal advice.** It describes the data flows this
- * template ships with (Cloudflare Pages for the sites, Clerk for sign-in,
- * Convex for the backend) so a fork starts from something accurate. Bracketed
+ * template ships with (Cloudflare Pages for the sites, Better Auth on Convex
+ * for sign-in and the backend, Resend for sign-in emails) so a fork starts from something accurate. Bracketed
  * placeholders such as `[Operator full name]` must be filled in, every section
  * checked against what your product actually does, and the result reviewed
  * by counsel before launch. Then set {@link LEGAL_IS_TEMPLATE} to `false` and
@@ -53,7 +53,8 @@ export const privacyPolicy: LegalDocument = {
       blocks: [
         "Visiting the websites. Our websites are served by Cloudflare. Cloudflare processes your IP address and request details (browser, requested page, time) to deliver the pages and protect them against attacks.",
         "Your preferences. Your language and light or dark theme are stored in your browser (local storage) so the sites remember them. They are not sent to us.",
-        "Your account. When you sign up, our sign-in provider Clerk stores your email address, your name and profile picture if your sign-in method supplies them, and the data needed to sign you in and keep you signed in (sessions, including IP address and browser).",
+        "Your account. When you sign up, we store your email address, your name, your password as a one-way hash (if you choose one), your profile picture if Google supplies it, and the data needed to keep you signed in (sessions, including IP address and browser). This data is kept in our backend, Convex.",
+        "Sign-in emails. To verify your email address or reset your password, we send you a one-time code through our email provider, Resend, which processes your email address to deliver it.",
         "Using the app. What you create in the app is stored in our backend, Convex, together with your account id, so you can reach it from any device.",
         "[Describe any other data your product collects: analytics, payments, emails, support messages, AI providers, and so on.]",
       ],

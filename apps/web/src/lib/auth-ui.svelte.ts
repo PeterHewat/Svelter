@@ -1,41 +1,44 @@
 /**
- * Global auth modal state (login / sign-up in a dialog).
+ * Global sign-in dialog state.
  */
-import { requestClerkLoad } from "#lib/clerk-load.svelte.ts";
+import { requestAuthLoad } from "#lib/auth-load.svelte.ts";
+import { safeRedirectPath } from "#lib/safe-redirect.ts";
+
+export type AuthModalView = "sign-in" | "sign-up";
 
 export type OpenAuthModalOptions = {
-  /** Skip Google One Tap and open the Clerk sign-in modal (explicit login intent). */
-  skipOneTap?: boolean;
+  /** Initial view (defaults to sign-in). */
+  view?: AuthModalView;
 };
 
 export const authModal = $state({
-  /** Queued until Clerk is loaded and can open its native sign-in modal. */
-  pending: false,
-  /** Path to navigate to after successful sign-in (e.g. `/tasks`). */
+  /** Whether the dialog is open (it renders once the auth shell has loaded). */
+  open: false,
+  /** Same-origin path to navigate to after sign-in (e.g. `/tasks`). */
   redirectTo: null as string | null,
-  /** When true, open Clerk sign-in directly instead of Google One Tap first. */
-  skipOneTap: false,
+  /** View shown when the dialog opens. */
+  view: "sign-in" as AuthModalView,
 });
 
 /**
- * Open the auth modal.
+ * Open the sign-in dialog, loading the auth shell first if needed.
  *
- * @param redirectTo - Optional post-login destination
- * @param options - Flow options (e.g. skip One Tap for `/login` deep links)
+ * @param redirectTo - Optional post-sign-in path
+ * @param options - Initial view
  */
 export function openAuthModal(
   redirectTo?: string,
   options?: OpenAuthModalOptions,
 ): void {
-  requestClerkLoad();
-  authModal.pending = true;
-  authModal.redirectTo = redirectTo ?? null;
-  authModal.skipOneTap = options?.skipOneTap ?? false;
+  requestAuthLoad();
+  authModal.open = true;
+  authModal.redirectTo = safeRedirectPath(redirectTo);
+  authModal.view = options?.view ?? "sign-in";
 }
 
-/** Clear a queued sign-in request after Clerk opens its modal. */
-export function clearAuthModalPending(): void {
-  authModal.pending = false;
+/** Close the dialog and forget its redirect. */
+export function closeAuthModal(): void {
+  authModal.open = false;
   authModal.redirectTo = null;
-  authModal.skipOneTap = false;
+  authModal.view = "sign-in";
 }

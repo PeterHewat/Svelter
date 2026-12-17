@@ -14,7 +14,7 @@ describe("parseConvexProdDeploymentSlug", () => {
   test("parses env set output", () => {
     expect(
       parseConvexProdDeploymentSlug(
-        "✔ Successfully set CLERK_JWT_ISSUER_DOMAIN (on prod deployment laudable-deer-836)",
+        "✔ Successfully set SITE_URL (on prod deployment laudable-deer-836)",
       ),
     ).toBe("laudable-deer-836");
   });

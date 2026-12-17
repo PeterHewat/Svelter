@@ -13,7 +13,7 @@
     ariaLabel: string;
     title?: string;
     onclick: () => void;
-    /** Optional layer rendered above the anonymous button (e.g. Clerk UserButton). */
+    /** Optional layer rendered above the anonymous button. */
     overlay?: Snippet;
   }
 
@@ -59,15 +59,3 @@
     {@render overlay?.()}
   </div>
 </div>
-
-<style>
-  :global(.auth-account-avatar-image) {
-    width: 38px;
-    height: 38px;
-    max-width: 38px;
-    max-height: 38px;
-    border-radius: 9999px;
-    object-fit: cover;
-    object-position: center;
-  }
-</style>

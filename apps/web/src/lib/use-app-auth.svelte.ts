@@ -1,38 +1,39 @@
+import { signOutOfAuth } from "#lib/auth-session.ts";
 import { isAuthEnabled } from "#lib/backend.ts";
-import { clearCachedAvatarUrl } from "#lib/clerk-avatar-cache.ts";
-import { clearGoogleOneTapTried } from "#lib/google-one-tap-auth.ts";
-import { useClerkContext } from "svelte-clerk/client";
+import { useAuthSession } from "#lib/use-auth-session.svelte.ts";
 
 const disabledAuth = {
   isLoading: false,
   isAuthenticated: false,
+  user: null,
   signOut: async () => {},
 };
 
 /**
- * App-facing Clerk auth hook with loading state for UI gates.
+ * App-facing auth state for UI gates. Call inside the auth shell.
+ *
+ * @returns Loading state, the signed-in user (or null) and `signOut`
  */
 export function useAppAuth() {
   if (!isAuthEnabled()) {
     return disabledAuth;
   }
 
-  const clerk = useClerkContext();
+  const session = useAuthSession();
 
-  const isLoading = $derived(!clerk.isLoaded);
-  const isAuthenticated = $derived(Boolean(clerk.auth.userId));
+  const isLoading = $derived(session.isPending && !session.data);
+  const user = $derived(session.data?.user ?? null);
 
   return {
     get isLoading() {
       return isLoading;
     },
     get isAuthenticated() {
-      return isAuthenticated;
+      return Boolean(session.data?.session);
     },
-    signOut: async () => {
-      clearGoogleOneTapTried();
-      clearCachedAvatarUrl();
-      await clerk.clerk?.signOut();
+    get user() {
+      return user;
     },
+    signOut: signOutOfAuth,
   };
 }

@@ -44,10 +44,6 @@ describe("parseCliVersion", () => {
     expect(parseCliVersion("convex 1.41.0")).toBe("1.41.0");
   });
 
-  it("parses Clerk CLI output", () => {
-    expect(parseCliVersion("clerk 1.5.0")).toBe("1.5.0");
-  });
-
   it("returns undefined for empty output", () => {
     expect(parseCliVersion("")).toBeUndefined();
     expect(parseCliVersion("   ")).toBeUndefined();

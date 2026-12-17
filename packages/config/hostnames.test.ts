@@ -1,8 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { webDevOrigin } from "./dev-ports";
 import {
-  clerkDevelopmentOrigins,
-  clerkProductionOrigins,
   deriveProductionHostnames,
   deriveStagingHostnames,
   PAGES_STAGING_BRANCH,
@@ -58,29 +55,5 @@ describe("pagesOrigin", () => {
     expect(pagesOrigin("svelter-marketing", PAGES_STAGING_BRANCH)).toBe(
       "https://staging.svelter-marketing.pages.dev",
     );
-  });
-});
-
-describe("clerkProductionOrigins", () => {
-  test("includes pages.dev only without apex", () => {
-    expect(clerkProductionOrigins("svelter-web")).toEqual([
-      "https://svelter-web.pages.dev",
-    ]);
-  });
-
-  test("includes pages.dev and apex with apex", () => {
-    expect(clerkProductionOrigins("svelter-web", "example.com")).toEqual([
-      "https://svelter-web.pages.dev",
-      "https://example.com",
-    ]);
-  });
-});
-
-describe("clerkDevelopmentOrigins", () => {
-  test("includes localhost and staging web origin", () => {
-    expect(clerkDevelopmentOrigins("svelter-web")).toEqual([
-      webDevOrigin,
-      "https://staging.svelter-web.pages.dev",
-    ]);
   });
 });

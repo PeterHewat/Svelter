@@ -1,7 +1,7 @@
 /**
  * Requires a non-empty Convex environment variable.
  *
- * @param name - Dashboard variable name (e.g. `CLERK_JWT_ISSUER_DOMAIN`)
+ * @param name - Dashboard variable name (e.g. `BETTER_AUTH_SECRET`)
  * @returns Trimmed value
  * @throws Error when missing or blank
  */

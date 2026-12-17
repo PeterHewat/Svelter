@@ -44,30 +44,48 @@ const nl: TranslationDictionary = {
     email: "E-mail",
     password: "Wachtwoord",
     google: "Doorgaan met Google",
-    tabsLabel: "Inloggen of registreren",
-    signInTab: "Inloggen",
-    signUpTab: "Registreren",
     signInTitle: "Inloggen",
     signUpTitle: "Account aanmaken",
     or: "of",
     noAccount: "Geen account?",
     hasAccount: "Heb je al een account?",
+    name: "Naam",
+    newPassword: "Nieuw wachtwoord",
+    code: "Code",
+    verifyTitle: "Controleer je e-mail",
+    verifyBody: "Voer de code in die we naar {{email}} hebben gestuurd.",
+    verifySubmit: "E-mail bevestigen",
+    resendCode: "Nieuwe code sturen",
+    codeSent: "Er is een nieuwe code onderweg.",
+    forgotPassword: "Wachtwoord vergeten?",
+    forgotTitle: "Wachtwoord opnieuw instellen",
+    forgotBody: "We mailen je een code om je wachtwoord opnieuw in te stellen.",
+    sendCode: "Code sturen",
+    resetTitle: "Kies een nieuw wachtwoord",
+    resetBody:
+      "Voer de code in die naar {{email}} is gestuurd en een nieuw wachtwoord.",
+    resetSubmit: "Wachtwoord opnieuw instellen",
+    backToSignIn: "Terug naar inloggen",
+    passwordHint: "Minstens 8 tekens.",
+    pending: "Even geduld…",
+    account: "Account",
+    accountMenu: "Accountmenu",
     errors: {
+      invalidCode: "De code is onjuist of verlopen.",
+      tooManyRequests:
+        "Te veel pogingen. Wacht een minuut en probeer het opnieuw.",
+      weakPassword: "Gebruik minstens 8 tekens.",
       invalidCredentials: "Ongeldig e-mailadres of wachtwoord.",
-      accountNotFound:
-        "Geen account met dit e-mailadres. Probeer je te registreren.",
       accountExists:
         "Er bestaat al een account met dit e-mailadres. Probeer in te loggen.",
       generic: "Inloggen mislukt. Probeer het opnieuw.",
-      serverNotConfigured:
-        "Auth is niet volledig geconfigureerd. Voer bun run setup uit voor Clerk + Convex.",
     },
   },
   home: {
     title: PRODUCT_NAME,
     introBeforeSetup: "Dit is de product-webapp. Na ",
     introAfterSetup:
-      " zouden Convex en Clerk verbonden moeten zijn. Gebruik het als startvoorbeeld en vervang daarna deze demo door je eigen project.",
+      " zouden Convex en Better Auth verbonden moeten zijn. Gebruik het als startvoorbeeld en vervang daarna deze demo door je eigen project.",
     tasksNote:
       " controleert of de backend correct is aangesloten. Werkt zonder inloggen (gastlimiet: 3 taken). Log in om gasttaken samen te voegen in je account.",
     userNote: " toont je Convex-profiel.",
@@ -76,11 +94,11 @@ const nl: TranslationDictionary = {
   backend: {
     setupTitle: "Cloudconfiguratie afronden",
     setupBody:
-      "Koppel Convex en configureer Clerk voor de taken-demo. Volg de stappen hieronder en start daarna bun run dev:convex en bun run dev:web in aparte terminals.",
+      "Koppel Convex en configureer Better Auth voor de taken-demo. Volg de stappen hieronder en start daarna bun run dev:convex en bun run dev:web in aparte terminals.",
     stepConvex:
       "Voer bun run setup uit om Convex te koppelen en PUBLIC_CONVEX_URL te synchroniseren",
     stepAuth:
-      "Voer bun run setup uit om Clerk te configureren (publishable key + Convex issuer)",
+      "Voer bun run setup uit om Better Auth in te stellen (secret, site-URL en e-mail)",
     stepEnv: "Zie docs/getting-started.md in deze repository",
     setupGuide:
       "Volledige handleiding: docs/getting-started.md in deze repository",
@@ -111,6 +129,20 @@ const nl: TranslationDictionary = {
     exportDataHint: "Slaat je profiel en taken op als één JSON-bestand.",
     exportDataPending: "Gegevens worden voorbereid…",
     exportDataFailed: "Exporteren mislukt. Probeer het opnieuw.",
+    profileTitle: "Profiel",
+    saved: "Opgeslagen.",
+    currentPassword: "Huidig wachtwoord",
+    changePassword: "Wachtwoord wijzigen",
+    passwordChanged: "Wachtwoord gewijzigd. Andere apparaten zijn uitgelogd.",
+    sessionTitle: "Sessie",
+    deleteTitle: "Account verwijderen",
+    deleteHint:
+      "Verwijdert je account en al je taken. Dit kan niet ongedaan worden gemaakt.",
+    deleteButton: "Account verwijderen…",
+    deleteConfirm: "Ja, verwijder mijn account",
+    deleteFailed:
+      "Account verwijderen mislukt. Log uit, log opnieuw in en probeer het nog eens.",
+    actionFailed: "Er ging iets mis. Probeer het opnieuw.",
   },
   footer: {
     copyright: "© {{year}} {{name}}",

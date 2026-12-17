@@ -2,7 +2,7 @@
 
 Analyze this code for security vulnerabilities:
 
-- **Authentication & Authorization**: Verify proper Clerk + Convex JWT integration and access controls
+- **Authentication & Authorization**: Verify Better Auth on Convex (sessions, email verification, rate limits) and access controls
 - **Data Validation**: Ensure all inputs are validated using Convex schema validation
 - **XSS Prevention**: Check for potential Cross-Site Scripting vulnerabilities
 - **CSRF Protection**: Verify protection against Cross-Site Request Forgery

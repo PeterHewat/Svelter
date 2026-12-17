@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import {
   defaultE2eEmail,
   E2E_EMAIL_WITHOUT_APEX,
+  isE2eProvisionerEmail,
   isPlaceholderE2eEmail,
 } from "./e2e-auth";
 
@@ -31,5 +32,13 @@ describe("isPlaceholderE2eEmail", () => {
   test("accepts setup fallback and apex-derived addresses", () => {
     expect(isPlaceholderE2eEmail(E2E_EMAIL_WITHOUT_APEX)).toBe(false);
     expect(isPlaceholderE2eEmail("e2e.test@foobar.com")).toBe(false);
+  });
+});
+
+describe("isE2eProvisionerEmail", () => {
+  test("accepts only real e2e.test addresses", () => {
+    expect(isE2eProvisionerEmail("e2e.test@example.com")).toBe(true);
+    expect(isE2eProvisionerEmail("e2e.test@your-domain.com")).toBe(false);
+    expect(isE2eProvisionerEmail("ada@example.com")).toBe(false);
   });
 });

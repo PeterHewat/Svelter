@@ -3,7 +3,7 @@ import { webDevOrigin } from "@repo/config/dev-ports";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
-  clerkPublishableKeyForE2E,
+  E2E_AUTH_STATE,
   isPlaywrightUiOnly,
 } from "./tests/helpers/e2e-auth-config";
 
@@ -40,7 +40,6 @@ loadEnvFile(".env.local");
 
 const isCI = !!process.env.CI;
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? webDevOrigin;
-const clerkPublishableKey = clerkPublishableKeyForE2E();
 const convexUrl =
   process.env.PUBLIC_CONVEX_URL ??
   (isPlaywrightUiOnly() ? "https://test-project.convex.cloud" : "");
@@ -60,14 +59,15 @@ const uiProjects = [
 const playwrightProjects = [
   ...uiProjects,
   {
-    name: "clerk setup",
-    testMatch: /clerk\.setup\.ts/,
+    name: "auth setup",
+    testMatch: /auth\.setup\.ts/,
+    use: { ...devices["Desktop Chrome"] },
   },
   {
     name: "tasks",
     testMatch: /tasks\.e2e\.ts/,
-    use: { ...devices["Desktop Chrome"] },
-    dependencies: ["clerk setup"],
+    use: { ...devices["Desktop Chrome"], storageState: E2E_AUTH_STATE },
+    dependencies: ["auth setup"],
   },
 ];
 
@@ -96,11 +96,6 @@ export default defineConfig({
     env: {
       ...process.env,
       PUBLIC_CONVEX_URL: convexUrl,
-      CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY ?? "",
-      PUBLIC_CLERK_PUBLISHABLE_KEY: clerkPublishableKey ?? "",
-      ...(clerkPublishableKey
-        ? { CLERK_PUBLISHABLE_KEY: clerkPublishableKey }
-        : {}),
     },
   },
   reporter: isCI

@@ -8,11 +8,11 @@ Svelter uses three environment layers. Never read `process.env` directly in app 
 
 ## Product app (`apps/web`)
 
-Public variables are loaded via `loadWebEnv` in `apps/web/src/lib/web-env.ts`. Copy `.env.example` to `.env.local` and fill in Clerk and Convex URLs.
+Public variables are loaded via `loadWebEnv` in `apps/web/src/lib/web-env.ts`. Copy `.env.example` to `.env.local` and fill in the Convex URL (and optionally the Google client id for One Tap).
 
 ## Convex backend
 
-Server secrets use `requireEnv` in `convex/lib/env.ts`. Set values in the Convex dashboard for each deployment.
+Server secrets use `requireEnv` in `convex/lib/env.ts`. Set values in the Convex dashboard for each deployment. Sign-in (Better Auth) runs on Convex too and reads `SITE_URL`, `BETTER_AUTH_SECRET`, and optionally Google and Resend credentials from there.
 
 ## Marketing site
 

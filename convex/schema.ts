@@ -12,7 +12,7 @@ export default defineSchema({
     firstName: v.optional(v.string()),
     lastName: v.optional(v.string()),
     imageUrl: v.optional(v.string()),
-    /** JWT `sub` — `anon_…` for guests, Clerk user id when signed in. */
+    /** JWT `sub` — `anon_…` for guests, Better Auth user id when signed in. */
     tokenIdentifier: v.string(),
     createdAt: v.number(),
     updatedAt: v.number(),

@@ -26,12 +26,12 @@
 
   const { t } = useTranslation();
 
-  let ClerkAuthButton = $state<
-    typeof import("#lib/components/app-header-clerk.svelte").default | null
+  let AccountButton = $state<
+    typeof import("#lib/components/app-header-account.svelte").default | null
   >(null);
 
   const authActionLoading = $derived(
-    mode === "loading" || (mode === "ready" && ClerkAuthButton === null),
+    mode === "loading" || (mode === "ready" && AccountButton === null),
   );
 
   const navLinks = $derived(getAppNavLinks(page.url.pathname, t));
@@ -42,12 +42,12 @@
 
   $effect(() => {
     if (mode !== "ready" || !isAuthEnabled()) {
-      ClerkAuthButton = null;
+      AccountButton = null;
       return;
     }
     let cancelled = false;
-    void import("#lib/components/app-header-clerk.svelte").then((module) => {
-      if (!cancelled) ClerkAuthButton = module.default;
+    void import("#lib/components/app-header-account.svelte").then((module) => {
+      if (!cancelled) AccountButton = module.default;
     });
     return () => {
       cancelled = true;
@@ -82,8 +82,8 @@
         }}
       />
       {#if isAuthEnabled()}
-        {#if mode === "ready" && ClerkAuthButton}
-          <ClerkAuthButton />
+        {#if mode === "ready" && AccountButton}
+          <AccountButton />
         {:else}
           <AuthAccountButton
             loading={authActionLoading}

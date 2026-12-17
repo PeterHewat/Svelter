@@ -7,6 +7,7 @@ import {
   GUEST_SEEN_REFRESH_MS,
   SIGNED_IN_TASK_LIMIT,
 } from "./lib/constants";
+import { deleteUserAndOwnedData } from "./model/user_deletion";
 import {
   applyUserProfile,
   formatUserDisplayName,
@@ -14,9 +15,8 @@ import {
   getUserByToken,
   isGuestTokenIdentifier,
   isGuestUser,
-  profileFromClerkWebhook,
+  profileFromAuthUser,
   profileFromIdentity,
-  upsertClerkUserFromWebhook,
 } from "./model/users";
 
 /**
@@ -47,16 +47,16 @@ export const accountStatus = query({
 });
 
 /**
- * Ensures a Clerk user row exists and seeds profile fields from the JWT.
+ * Ensures a signed-in user row exists and seeds profile fields from the JWT.
  *
- * Call after Clerk sign-in when there is no guest session to merge.
+ * Call after sign-in when there is no guest session to merge.
  */
 export const syncCurrentUser = mutation({
   args: {},
   handler: async (ctx) => {
     const identity = await requireIdentity(ctx);
     if (isAnonymousIdentity(identity)) {
-      throw new ConvexError("Clerk account required");
+      throw new ConvexError("Account required");
     }
     const user = await getOrCreateUserFromIdentity(ctx, identity);
     return user._id;
@@ -64,7 +64,7 @@ export const syncCurrentUser = mutation({
 });
 
 /**
- * Merges a guest session into the signed-in Clerk account.
+ * Merges a guest session into the signed-in account.
  *
  * First sign-up upgrades the guest row in place. Returning users merge guest
  * tasks into the existing account and delete the ephemeral guest row.
@@ -84,7 +84,7 @@ export const mergeGuestSessionIntoAccount = mutation({
       throw new ConvexError("Sign in with a full account first");
     }
 
-    const clerkSubject = identity.subject;
+    const accountSubject = identity.subject;
     if (!isGuestTokenIdentifier(args.guestTokenIdentifier)) {
       return { migratedTaskCount: 0, upgradedInPlace: false };
     }
@@ -101,11 +101,11 @@ export const mergeGuestSessionIntoAccount = mutation({
       .withIndex("by_user", (q) => q.eq("userId", guestUser._id))
       .collect();
 
-    const existingAccount = await getUserByToken(ctx, clerkSubject);
+    const existingAccount = await getUserByToken(ctx, accountSubject);
 
     if (!existingAccount) {
       await ctx.db.patch(guestUser._id, {
-        tokenIdentifier: clerkSubject,
+        tokenIdentifier: accountSubject,
         updatedAt: now,
       });
       await applyUserProfile(ctx, guestUser._id, profile, "fillMissing");
@@ -130,40 +130,41 @@ export const mergeGuestSessionIntoAccount = mutation({
   },
 });
 
-type ClerkUserPayload = {
-  id: string;
-  first_name?: string | null;
-  last_name?: string | null;
-  email_addresses?: Array<{ email_address: string }>;
-  image_url?: string | null;
-  profile_image_url?: string | null;
-};
-
 /**
- * Upserts a Clerk user profile from a webhook event.
+ * Copies a Better Auth profile change (name, email, image) onto the app row.
+ *
+ * @internal Called from the Better Auth `user.update` hook.
  */
-export const upsertFromClerk = internalMutation({
+export const syncProfileFromAuth = internalMutation({
   args: {
-    data: v.any(),
+    tokenIdentifier: v.string(),
+    name: v.optional(v.string()),
+    email: v.optional(v.string()),
+    image: v.optional(v.string()),
   },
-  handler: async (ctx, args) => {
-    const data = args.data as ClerkUserPayload;
-    const profile = profileFromClerkWebhook(data);
-    return await upsertClerkUserFromWebhook(ctx, data.id, profile);
+  handler: async (ctx, { tokenIdentifier, ...fields }) => {
+    const user = await getUserByToken(ctx, tokenIdentifier);
+    if (!user) return;
+    await applyUserProfile(
+      ctx,
+      user._id,
+      profileFromAuthUser(fields),
+      "overwrite",
+    );
   },
 });
 
 /**
- * Removes a Clerk user synced from webhooks.
+ * Deletes the app data of an account Better Auth just deleted.
+ *
+ * @internal Called from the Better Auth `deleteUser.afterDelete` hook.
  */
-export const deleteFromClerk = internalMutation({
-  args: {
-    tokenIdentifier: v.string(),
-  },
-  handler: async (ctx, args) => {
-    const user = await getUserByToken(ctx, args.tokenIdentifier);
+export const deleteAccountData = internalMutation({
+  args: { tokenIdentifier: v.string() },
+  handler: async (ctx, { tokenIdentifier }) => {
+    const user = await getUserByToken(ctx, tokenIdentifier);
     if (user) {
-      await ctx.db.delete(user._id);
+      await deleteUserAndOwnedData(ctx, user._id);
     }
   },
 });

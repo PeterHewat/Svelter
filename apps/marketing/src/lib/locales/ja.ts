@@ -3,7 +3,7 @@ import type { TranslationDictionary } from "@repo/utils";
 const ja: TranslationDictionary = {
   meta: {
     homeDescription:
-      "SvelteKit、Clerk、Convex、Tailwind を使った、プロダクトとマーケティング向けの本番対応モノレポテンプレート。",
+      "SvelteKit、Better Auth、Convex、Tailwind を使った、プロダクトとマーケティング向けの本番対応モノレポテンプレート。",
     pricingDescription:
       "Free、Pro、Business プランを比較。透明なテンプレート制限で無料から始められます。",
   },

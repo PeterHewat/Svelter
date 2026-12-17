@@ -1,8 +1,6 @@
 /* eslint-disable no-console -- CLI wizard */
 import { deriveProductionHostnames } from "../../packages/config/hostnames";
 import { hasApexDomain } from "../../packages/config/validate-domain";
-import { clerkBindZonePath, readClerkBindZoneRecords } from "./clerk-dns-zone";
-import { readClerkProductionSecretKey } from "./clerk-web-env";
 import {
   CloudflareApiError,
   findPagesProjectByName,
@@ -21,7 +19,6 @@ import { cloudflareApexDnsAutomationFailedSteps } from "./cloudflare-manual-step
 import { printManualAction } from "./manual-action";
 import { cloudflareZoneDnsUrl } from "./platform-urls";
 import type { SetupConfig } from "./setup-config";
-import { syncClerkDnsToCloudflare } from "./sync-clerk-cloudflare-dns";
 
 let apexDnsSyncedThisSetupRun = false;
 
@@ -110,24 +107,20 @@ export async function syncPagesHostingDnsRecords(
 }
 
 /**
- * Imports Clerk BIND records and Pages CNAMEs into Cloudflare DNS.
+ * Creates the Pages CNAMEs for the apex and `www` in Cloudflare DNS.
  *
- * @param root - Repository root
  * @param token - Cloudflare API token with Zone DNS Edit
  * @param accountId - Cloudflare account ID
  * @param apex - Apex domain
  * @param webProject - Web Pages project name
  * @param marketingProject - Marketing Pages project name
- * @param clerkSecretKey - Optional Clerk production secret (`sk_live_…`)
  */
 export async function syncApexDnsRecords(
-  root: string,
   token: string,
   accountId: string,
   apex: string,
   webProject: string,
   marketingProject: string,
-  clerkSecretKey?: string,
 ): Promise<void> {
   const zone = await findZoneByName(token, apex);
   if (!zone) {
@@ -150,19 +143,14 @@ export async function syncApexDnsRecords(
   } else if (pages.existing > 0) {
     console.log(`✓ Pages DNS records already present (${pages.existing})`);
   }
-
-  await syncClerkDnsToCloudflare(root, token, zone, apex, clerkSecretKey);
 }
 
 function printApexDnsImportFallback(
-  root: string,
   apex: string,
   accountId?: string,
   webProject?: string,
   marketingProject?: string,
 ): void {
-  const zoneFile = clerkBindZonePath(root, apex);
-  const hasClerkZone = Boolean(readClerkBindZoneRecords(root, apex)?.length);
   const steps =
     accountId && webProject && marketingProject
       ? cloudflareApexDnsAutomationFailedSteps(
@@ -174,10 +162,7 @@ function printApexDnsImportFallback(
       : [
           cloudflareZoneDnsUrl(apex),
           "Re-run `bun run setup` and paste a Cloudflare API token with Zone → DNS → Edit when prompted",
-          "Setup creates Pages CNAMEs and Clerk CNAMEs automatically — no manual records unless API sync fails",
-          hasClerkZone
-            ? `Clerk BIND fallback: ${zoneFile}`
-            : "Clerk CNAMEs appear after `clerk deploy` — setup imports them via API",
+          "Setup creates the Pages CNAMEs automatically — no manual records unless API sync fails",
         ];
   printManualAction("Automated DNS sync failed", steps);
 }
@@ -186,23 +171,19 @@ type ApexDnsSyncAttempt =
   { ok: true } | { ok: false; auth: boolean; detail: string };
 
 async function attemptApexDnsSync(
-  root: string,
   token: string,
   accountId: string,
   apex: string,
   webProject: string,
   marketingProject: string,
-  clerkSecretKey?: string,
 ): Promise<ApexDnsSyncAttempt> {
   try {
     await syncApexDnsRecords(
-      root,
       token,
       accountId,
       apex,
       webProject,
       marketingProject,
-      clerkSecretKey,
     );
     return { ok: true };
   } catch (err) {
@@ -217,7 +198,7 @@ async function attemptApexDnsSync(
 }
 
 /**
- * Syncs Pages + Clerk DNS into Cloudflare, retrying with a pasted API token when
+ * Syncs the Pages DNS records into Cloudflare, retrying with a pasted API token when
  * `wrangler login` OAuth cannot edit zone DNS.
  *
  * @param root - Repository root
@@ -226,7 +207,6 @@ async function attemptApexDnsSync(
  * @param apex - Apex domain
  * @param webProject - Web Pages project name
  * @param marketingProject - Marketing Pages project name
- * @param clerkSecretKey - Optional Clerk production secret (`sk_live_…`)
  * @returns Whether DNS sync succeeded
  */
 export async function syncApexDnsForHosting(
@@ -236,16 +216,13 @@ export async function syncApexDnsForHosting(
   apex: string,
   webProject: string,
   marketingProject: string,
-  clerkSecretKey?: string,
 ): Promise<boolean> {
   let result = await attemptApexDnsSync(
-    root,
     resolved.token,
     accountId,
     apex,
     webProject,
     marketingProject,
-    clerkSecretKey,
   );
 
   if (
@@ -264,13 +241,11 @@ export async function syncApexDnsForHosting(
     });
     if (durable) {
       result = await attemptApexDnsSync(
-        root,
         durable.token,
         accountId,
         apex,
         webProject,
         marketingProject,
-        clerkSecretKey,
       );
     }
   }
@@ -286,18 +261,12 @@ export async function syncApexDnsForHosting(
       "  `wrangler login` usually cannot edit DNS — paste a long-lived API token when setup prompts",
     );
   }
-  printApexDnsImportFallback(
-    root,
-    apex,
-    accountId,
-    webProject,
-    marketingProject,
-  );
+  printApexDnsImportFallback(apex, accountId, webProject, marketingProject);
   return false;
 }
 
 /**
- * Best-effort sync of Pages + Clerk DNS into Cloudflare for the apex zone.
+ * Best-effort sync of the Pages DNS records into Cloudflare for the apex zone.
  *
  * Retries with a pasted long-lived token when `wrangler login` OAuth cannot edit DNS.
  *
@@ -319,13 +288,12 @@ export async function trySyncApexDnsToCloudflare(
     return;
   }
   const apex = setup.apexDomain!;
-  const clerkSecretKey = readClerkProductionSecretKey(root);
 
   const resolved =
     getSessionCloudflareApiToken() ?? (await resolveCloudflareApiToken(root));
   if (!resolved) {
     console.log("○ Apex DNS sync skipped — no Cloudflare API token");
-    printApexDnsImportFallback(root, apex);
+    printApexDnsImportFallback(apex);
     return;
   }
 
@@ -336,6 +304,5 @@ export async function trySyncApexDnsToCloudflare(
     apex,
     meta.projectNameWeb,
     meta.projectNameMarketing,
-    clerkSecretKey,
   );
 }

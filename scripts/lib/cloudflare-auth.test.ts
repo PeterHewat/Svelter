@@ -108,11 +108,9 @@ describe("validateCloudflareApiToken", () => {
     expect(validateCloudflareApiToken("short")).not.toBeNull();
   });
 
-  test("rejects Clerk and Google credential shapes", () => {
+  test("rejects Resend and Google credential shapes", () => {
     const padded = "x".repeat(31);
-    expect(validateCloudflareApiToken(`pk_test_${padded}`)).toContain("Clerk");
-    expect(validateCloudflareApiToken(`sk_test_${padded}`)).toContain("Clerk");
-    expect(validateCloudflareApiToken(`whsec_${padded}`)).toContain("webhook");
+    expect(validateCloudflareApiToken(`re_${padded}xxxxx`)).toContain("Resend");
     expect(validateCloudflareApiToken(`GOCSPX-${padded}`)).toContain("Google");
     expect(
       validateCloudflareApiToken(

@@ -2,7 +2,8 @@
   import { api } from "@convex/api";
   import { useQuery } from "convex-svelte";
   import AccountExportButton from "#lib/components/account-export-button.svelte";
-  import { convexAuthReady } from "#lib/convex-clerk-ready.svelte.ts";
+  import AccountSettings from "#lib/components/account-settings.svelte";
+  import { convexAuthReady } from "#lib/convex-auth-ready.svelte.ts";
   import { useTranslation } from "#lib/i18n.ts";
 
   const { t } = useTranslation();
@@ -64,5 +65,8 @@
       </div>
     </section>
     <AccountExportButton />
+    {#if !isGuest}
+      <AccountSettings />
+    {/if}
   </div>
 {/if}

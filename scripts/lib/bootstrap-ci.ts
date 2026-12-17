@@ -2,7 +2,6 @@
 import { isPlaceholderE2eEmail } from "../../packages/config/e2e-auth";
 import { isPlaceholderEnvValue } from "../../packages/config/env-placeholders";
 import { resolveGitHubRepo } from "./apply-identity";
-import { ensureClerkConvexJwtTemplate } from "./clerk-jwt-template";
 import { resolveDevConvexDeployKey } from "./convex-deploy-key";
 import { isConvexLinked } from "./convex-link";
 import { readEnvFile } from "./env-file";
@@ -23,9 +22,10 @@ const WEB_ENV = "apps/web/.env.local";
 
 const REPO_ENV_SECRETS = [
   "PUBLIC_CONVEX_URL",
-  "PUBLIC_CLERK_PUBLISHABLE_KEY",
-  "CLERK_SECRET_KEY",
+  "PUBLIC_GOOGLE_CLIENT_ID",
   "E2E_USER_EMAIL",
+  "E2E_USER_PASSWORD",
+  "E2E_AUTH_PROVISION_SECRET",
 ] as const;
 
 type RepoEnvSecret = (typeof REPO_ENV_SECRETS)[number];
@@ -92,13 +92,13 @@ export async function bootstrapCiSecrets(
   logSetupStackSection(
     "development",
     "GitHub Actions",
-    "Repository secrets for PR CI, Playwright E2E, and merge-to-main staging (pk_test_ / Convex dev)",
+    "Repository secrets for PR CI, Playwright E2E, and merge-to-main staging (Convex dev)",
   );
   if (!firstSync && missingOnGitHub.length > 0) {
     console.log(`  Missing on GitHub: ${missingOnGitHub.join(", ")}`);
   }
   console.log(
-    "  Syncs dev **repository** secrets for PR CI and Playwright (development Convex + Clerk only).",
+    "  Syncs dev **repository** secrets for PR CI and Playwright (development Convex only).",
   );
   console.log(
     "  Automatic when you answer yes below and `gh auth login` is done — no manual paste in GitHub UI.",
@@ -147,22 +147,10 @@ export async function bootstrapCiSecrets(
   if (!isConvexLinked(root)) {
     requireManualAction(
       "Link Convex before syncing CI secrets",
-      ["Resume `bun run setup` — complete the Convex + Clerk step first"],
+      ["Resume `bun run setup` — complete the Convex + Better Auth step first"],
       options,
     );
     return;
-  }
-
-  const clerkSecret = webEnv.CLERK_SECRET_KEY?.trim();
-  if (clerkSecret?.startsWith("sk_test_")) {
-    const jwtTemplate = await ensureClerkConvexJwtTemplate(clerkSecret);
-    if (jwtTemplate.ok && jwtTemplate.created) {
-      console.log(
-        '✓ Created Clerk JWT template "convex" (Convex + Clerk auth)',
-      );
-    } else if (!jwtTemplate.ok) {
-      console.log(`○ Clerk JWT template "convex": ${jwtTemplate.message}`);
-    }
   }
 
   let allSecretsOk = true;

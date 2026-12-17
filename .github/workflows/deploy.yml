@@ -80,7 +80,7 @@ jobs:
         with:
           convex_deploy_key: ${{ secrets.CONVEX_DEPLOY_KEY }}
           public_convex_url: ${{ secrets.PUBLIC_CONVEX_URL }}
-          public_clerk_publishable_key: ${{ secrets.PUBLIC_CLERK_PUBLISHABLE_KEY }}
+          public_google_client_id: ${{ secrets.PUBLIC_GOOGLE_CLIENT_ID }}
           client_error_reporting: ${{ vars.PUBLIC_CLIENT_ERROR_REPORTING }}
           # Cloudflare Web Analytics site token (production only; off when unset).
           cf_analytics_token: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}

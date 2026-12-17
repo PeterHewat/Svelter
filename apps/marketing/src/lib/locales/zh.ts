@@ -3,7 +3,7 @@ import type { TranslationDictionary } from "@repo/utils";
 const zh: TranslationDictionary = {
   meta: {
     homeDescription:
-      "面向产品与营销网站的生产就绪型 monorepo 模板，基于 SvelteKit、Clerk、Convex 和 Tailwind。",
+      "面向产品与营销网站的生产就绪型 monorepo 模板，基于 SvelteKit、Better Auth、Convex 和 Tailwind。",
     pricingDescription:
       "对比 Free、Pro 和 Business 方案。透明模板限制，免费起步。",
   },

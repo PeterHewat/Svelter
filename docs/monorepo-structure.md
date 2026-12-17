@@ -1,6 +1,6 @@
 # Monorepo structure
 
-**Surfaces:** `apps/web` (SvelteKit SPA), `apps/marketing` (SvelteKit SSG), `convex/` (Convex + Clerk JWT). CI/deploy: [ci-cd.md](./ci-cd.md).
+**Surfaces:** `apps/web` (SvelteKit SPA), `apps/marketing` (SvelteKit SSG), `convex/` (Convex + Better Auth component). CI/deploy: [ci-cd.md](./ci-cd.md).
 
 ## Layout
 
@@ -53,7 +53,7 @@ Setup: [getting-started.md](./getting-started.md).
 | Source                  | File                  | Scope                                  |
 | ----------------------- | --------------------- | -------------------------------------- |
 | `apps/web/.env.example` | `apps/web/.env.local` | `PUBLIC_CONVEX_URL`, optional E2E vars |
-| Convex dashboard        | _(dashboard only)_    | `CLERK_JWT_ISSUER_DOMAIN`              |
+| Convex dashboard        | _(dashboard only)_    | `BETTER_AUTH_SECRET`, `SITE_URL`       |
 
 ## Path aliases
 
@@ -98,12 +98,12 @@ Staging: merge to `main`. Production tags: `release-2026-06-07-18-55-37` (one ta
 
 ## Generated code (not committed)
 
-| Output                                                                                                                            | Generator                     | Command                                                                                                                           |
-| --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| `convex/_generated/`                                                                                                              | Convex                        | `bun run dev:convex` or `bun scripts/generate-convex.ts`                                                                          |
-| `.agents/skills/convex*/`, `.agents/skills/clerk-*`, `.agents/skills/cloudflare/`, `.agents/skills/wrangler/`, `skills-lock.json` | `bun run setup` (best effort) | `bunx convex ai-files install`; Clerk/Cloudflare: see `clerkSkillsInstallCommand()` / `cloudflareSkillsInstallCommand()` in setup |
+| Output                                                                                                  | Generator                     | Command                                                                                     |
+| ------------------------------------------------------------------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------- |
+| `convex/_generated/`                                                                                    | Convex                        | `bun run dev:convex` or `bun scripts/generate-convex.ts`                                    |
+| `.agents/skills/convex*/`, `.agents/skills/cloudflare/`, `.agents/skills/wrangler/`, `skills-lock.json` | `bun run setup` (best effort) | `bunx convex ai-files install`; Cloudflare: see `cloudflareSkillsInstallCommand()` in setup |
 
-Repo-owned agent skills (e.g. `.agents/skills/pr-push/`) live under `.agents/skills/`. `.claude` is a symlink to `.agents` (committed) so Claude Code and Convex `ai-files` share the same tree; Convex `convex*` and Clerk `clerk-*` install targets are gitignored. `CLAUDE.md` is a symlink to `AGENTS.md`.
+Repo-owned agent skills (e.g. `.agents/skills/pr-push/`) live under `.agents/skills/`. `.claude` is a symlink to `.agents` (committed) so Claude Code and Convex `ai-files` share the same tree; Convex `convex*` and Cloudflare install targets are gitignored. `CLAUDE.md` is a symlink to `AGENTS.md`.
 
 Run **`bun run dev:convex`** or **`bun run codegen`** before the first `typecheck` / `test`. Use **`bun run check`** (or **`bun run verify`**) so codegen runs exactly once. There are **no committed** Convex stubs — missing `_generated` fails with remediation text.
 

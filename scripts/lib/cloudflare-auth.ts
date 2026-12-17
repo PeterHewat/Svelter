@@ -32,11 +32,8 @@ export function validateCloudflareApiToken(value: string): string | null {
   if (normalized.length > CLOUDFLARE_API_TOKEN_MAX_LENGTH) {
     return "Token looks too long for a Cloudflare API token";
   }
-  if (normalized.startsWith("pk_") || normalized.startsWith("sk_")) {
-    return "That looks like a Clerk key — paste your Cloudflare API token";
-  }
-  if (normalized.startsWith("whsec_")) {
-    return "That looks like a Clerk webhook signing secret — paste your Cloudflare API token";
+  if (normalized.startsWith("re_")) {
+    return "That looks like a Resend API key — paste your Cloudflare API token";
   }
   if (normalized.startsWith("GOCSPX-")) {
     return "That looks like a Google OAuth client secret — paste your Cloudflare API token";

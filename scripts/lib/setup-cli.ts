@@ -26,7 +26,6 @@ export type SetupCliContext = {
   gh: CliToolState;
   convex: CliToolState;
   wrangler: CliToolState;
-  clerk: CliToolState;
 };
 
 /**
@@ -102,10 +101,6 @@ export function parseCliVersion(stdout: string): string | undefined {
   if (wranglerMatch?.[1]) {
     return wranglerMatch[1];
   }
-  const clerkMatch = trimmed.match(/clerk(?: CLI)?\s+v?(\d+\.\S+)/i);
-  if (clerkMatch?.[1]) {
-    return clerkMatch[1];
-  }
   const convexMatch = trimmed.match(/convex(?: CLI)?\s+v?(\d+\.\S+)/i);
   if (convexMatch?.[1]) {
     return convexMatch[1];
@@ -139,7 +134,7 @@ async function probeVersion(
  * Probes a repo-pinned CLI invoked via `bunx` (devDependency in root `package.json`).
  *
  * @param root - Repository root
- * @param binary - CLI binary name (`convex`, `wrangler`, `clerk`)
+ * @param binary - CLI binary name (`convex`, `wrangler`)
  */
 async function probeBunxWorkspaceCli(
   root: string,
@@ -252,39 +247,6 @@ async function probeWrangler(root: string): Promise<CliToolState> {
 }
 
 /**
- * Returns Clerk CLI availability (repo `bunx clerk`) and auth status.
- *
- * @param root - Repository root
- */
-async function probeClerk(root: string): Promise<CliToolState> {
-  const resolved = await probeBunxWorkspaceCli(root, "clerk");
-  if (!resolved.installed) {
-    return {
-      installed: false,
-      authenticated: false,
-      installHint: bunWorkspaceCliInstallHint(
-        "clerk",
-        "https://clerk.com/docs/cli",
-      ),
-      command: resolved.command,
-    };
-  }
-  const whoami = await runCapture([...resolved.command, "whoami"], {
-    cwd: root,
-  });
-  return {
-    installed: true,
-    version: resolved.version,
-    authenticated: whoami.ok,
-    installHint: bunWorkspaceCliInstallHint(
-      "clerk",
-      "https://clerk.com/docs/cli",
-    ),
-    command: resolved.command,
-  };
-}
-
-/**
  * Whether setup can automate GitHub Actions secret sync via `gh`.
  *
  * @param authenticated - Whether the tool session is ready
@@ -342,15 +304,6 @@ export function canAutomateGh(ctx: SetupCliContext): boolean {
 }
 
 /**
- * Whether the Clerk CLI is installed and authenticated.
- *
- * @param ctx - CLI context from {@link runSetupCliPrerequisites}
- */
-export function canAutomateClerk(ctx: SetupCliContext): boolean {
-  return ctx.clerk.installed && ctx.clerk.authenticated;
-}
-
-/**
  * Logs in-progress status while a probe runs.
  *
  * @param label - Short status label
@@ -373,7 +326,7 @@ export async function runSetupCliPrerequisites(
 ): Promise<SetupCliContext> {
   console.log("CLI prerequisites");
   console.log(
-    "  Checking tools (`gh` global; Convex/Wrangler/Clerk via `bunx` from devDependencies)…\n",
+    "  Checking tools (`gh` global; Convex/Wrangler via `bunx` from devDependencies)…\n",
   );
 
   let gh = await probeWithProgress("GitHub CLI (gh)", () => probeGh());
@@ -381,7 +334,6 @@ export async function runSetupCliPrerequisites(
   let wrangler = await probeWithProgress("Wrangler CLI", () =>
     probeWrangler(root),
   );
-  let clerk = await probeWithProgress("Clerk CLI", () => probeClerk(root));
 
   const missing: string[] = [];
   if (!gh.installed) {
@@ -392,9 +344,6 @@ export async function runSetupCliPrerequisites(
   }
   if (!wrangler.installed) {
     missing.push("wrangler");
-  }
-  if (!clerk.installed) {
-    missing.push("clerk");
   }
 
   if (gh.installed && !gh.authenticated) {
@@ -438,25 +387,10 @@ export async function runSetupCliPrerequisites(
     }
   }
 
-  if (clerk.installed && !clerk.authenticated) {
-    const loggedIn = await ensureInteractiveLogin("Clerk CLI", [
-      ...clerk.command,
-      "auth",
-      "login",
-    ]);
-    if (loggedIn) {
-      const whoami = await runCapture([...clerk.command, "whoami"], {
-        cwd: root,
-      });
-      clerk = { ...clerk, authenticated: whoami.ok };
-    }
-  }
-
   console.log("");
   printToolLine("GitHub CLI (gh)", gh);
   printToolLine("Convex CLI", convex);
   printToolLine("Wrangler CLI", wrangler);
-  printToolLine("Clerk CLI", clerk);
 
   const gaps =
     missing.length > 0 ||
@@ -464,8 +398,7 @@ export async function runSetupCliPrerequisites(
     (convex.installed && !convex.authenticated) ||
     (wrangler.installed &&
       !wrangler.authenticated &&
-      !process.env.CLOUDFLARE_API_TOKEN?.trim()) ||
-    (clerk.installed && !clerk.authenticated);
+      !process.env.CLOUDFLARE_API_TOKEN?.trim());
 
   if (gaps) {
     if (missing.length > 0) {
@@ -490,9 +423,6 @@ export async function runSetupCliPrerequisites(
       ) {
         retry.push([...wrangler.command, "login"].join(" "));
       }
-      if (clerk.installed && !clerk.authenticated) {
-        retry.push([...clerk.command, "auth", "login"].join(" "));
-      }
       if (retry.length > 0) {
         console.log(`  Retry: ${retry.join(" · ")}`);
       }
@@ -510,9 +440,9 @@ export async function runSetupCliPrerequisites(
     console.log(
       "Continuing — automation will be skipped where tools are unavailable; dashboard URLs are printed instead.",
     );
-    return { manualMode: true, gh, convex, wrangler, clerk };
+    return { manualMode: true, gh, convex, wrangler };
   }
 
   console.log("\n✓ CLIs ready — setup will use them where possible.");
-  return { manualMode: false, gh, convex, wrangler, clerk };
+  return { manualMode: false, gh, convex, wrangler };
 }

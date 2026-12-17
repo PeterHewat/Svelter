@@ -44,29 +44,49 @@ const es: TranslationDictionary = {
     email: "Correo electrónico",
     password: "Contraseña",
     google: "Continuar con Google",
-    tabsLabel: "Iniciar sesión o registrarse",
-    signInTab: "Iniciar sesión",
-    signUpTab: "Registrarse",
     signInTitle: "Iniciar sesión",
     signUpTitle: "Crear cuenta",
     or: "o",
     noAccount: "¿No tienes cuenta?",
     hasAccount: "¿Ya tienes cuenta?",
+    name: "Nombre",
+    newPassword: "Nueva contraseña",
+    code: "Código",
+    verifyTitle: "Revisa tu correo",
+    verifyBody: "Introduce el código que enviamos a {{email}}.",
+    verifySubmit: "Verificar correo",
+    resendCode: "Enviar un código nuevo",
+    codeSent: "Te hemos enviado un código nuevo.",
+    forgotPassword: "¿Has olvidado la contraseña?",
+    forgotTitle: "Restablecer contraseña",
+    forgotBody:
+      "Te enviaremos un código por correo para restablecer tu contraseña.",
+    sendCode: "Enviar código",
+    resetTitle: "Elige una contraseña nueva",
+    resetBody:
+      "Introduce el código que enviamos a {{email}} y una contraseña nueva.",
+    resetSubmit: "Restablecer contraseña",
+    backToSignIn: "Volver a iniciar sesión",
+    passwordHint: "Al menos 8 caracteres.",
+    pending: "Espera…",
+    account: "Cuenta",
+    accountMenu: "Menú de la cuenta",
     errors: {
+      invalidCode: "El código es incorrecto o ha caducado.",
+      tooManyRequests:
+        "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
+      weakPassword: "Usa al menos 8 caracteres.",
       invalidCredentials: "Correo o contraseña incorrectos.",
-      accountNotFound: "No hay cuenta con este correo. Prueba a registrarte.",
       accountExists:
         "Ya existe una cuenta con este correo. Prueba iniciar sesión.",
       generic: "Error al iniciar sesión. Inténtalo de nuevo.",
-      serverNotConfigured:
-        "Auth no está configurado. Ejecuta bun run setup para Clerk + Convex.",
     },
   },
   home: {
     title: PRODUCT_NAME,
     introBeforeSetup: "Esta es la app web del producto. Tras completar ",
     introAfterSetup:
-      ", Convex y Clerk deberían estar conectados. Úsala como ejemplo inicial y sustituye esta demo por tu propio proyecto.",
+      ", Convex y Better Auth deberían estar conectados. Úsala como ejemplo inicial y sustituye esta demo por tu propio proyecto.",
     tasksNote:
       " comprueba que el backend está conectado correctamente. Funciona sin iniciar sesión (límite invitado: 3 tareas). Inicia sesión para fusionar las tareas invitado en tu cuenta.",
     userNote: " muestra tu perfil de Convex.",
@@ -75,11 +95,11 @@ const es: TranslationDictionary = {
   backend: {
     setupTitle: "Completar configuración en la nube",
     setupBody:
-      "Vincula Convex y configura Clerk para la demo de tareas. Sigue los pasos y luego inicia bun run dev:convex y bun run dev:web en terminales separadas.",
+      "Vincula Convex y configura Better Auth para la demo de tareas. Sigue los pasos y luego inicia bun run dev:convex y bun run dev:web en terminales separadas.",
     stepConvex:
       "Ejecuta bun run setup para vincular Convex y sincronizar PUBLIC_CONVEX_URL",
     stepAuth:
-      "Ejecuta bun run setup para configurar Clerk (clave pública + issuer en Convex)",
+      "Ejecuta bun run setup para configurar Better Auth (secreto, URL del sitio y correo)",
     stepEnv: "Ver docs/getting-started.md en este repositorio",
     setupGuide: "Guía completa: docs/getting-started.md en este repositorio",
     backHome: "Volver al inicio",
@@ -109,6 +129,20 @@ const es: TranslationDictionary = {
     exportDataHint: "Guarda tu perfil y tus tareas en un archivo JSON.",
     exportDataPending: "Preparando tus datos…",
     exportDataFailed: "No se pudieron exportar tus datos. Inténtalo de nuevo.",
+    profileTitle: "Perfil",
+    saved: "Guardado.",
+    currentPassword: "Contraseña actual",
+    changePassword: "Cambiar contraseña",
+    passwordChanged:
+      "Contraseña cambiada. Se cerró la sesión en los demás dispositivos.",
+    sessionTitle: "Sesión",
+    deleteTitle: "Eliminar cuenta",
+    deleteHint: "Elimina tu cuenta y todas tus tareas. No se puede deshacer.",
+    deleteButton: "Eliminar cuenta…",
+    deleteConfirm: "Sí, eliminar mi cuenta",
+    deleteFailed:
+      "No se pudo eliminar tu cuenta. Cierra sesión, vuelve a entrar e inténtalo de nuevo.",
+    actionFailed: "Algo salió mal. Inténtalo de nuevo.",
   },
   footer: {
     copyright: "© {{year}} {{name}}",

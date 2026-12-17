@@ -1,7 +1,7 @@
 {
   "name": "svelter-monorepo",
   "version": "0.1.0",
-  "description": "Monorepo: Web SPA, Marketing SSG (SvelteKit + Convex + Clerk + Tailwind + Bun)",
+  "description": "Monorepo: Web SPA, Marketing SSG (SvelteKit + Convex + Better Auth + Tailwind + Bun)",
   "author": "Peter Hewat <peter.hewat@gmail.com>",
   "license": "MIT",
   "private": true,
@@ -23,11 +23,13 @@
     "packages/env-core"
   ],
   "catalog": {
+    "@convex-dev/better-auth": "^0.13.1",
     "@playwright/test": "^1.66.0",
     "@sveltejs/adapter-static": "^4.0.1",
     "@sveltejs/kit": "^3.5.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
+    "better-auth": "~1.7.27",
     "convex": "^1.51.2",
     "convex-svelte": "^0.14.0",
     "esbuild": "^0.28.2",
@@ -75,7 +77,6 @@
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^4.1.12",
-    "clerk": "^1.5.0",
     "convex": "catalog:",
     "esbuild": "catalog:",
     "happy-dom": "^21.0.4",

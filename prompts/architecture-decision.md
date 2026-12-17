@@ -16,7 +16,7 @@ Consider our tech stack constraints:
 
 - Svelte 5 / SvelteKit ecosystem and patterns
 - Convex backend limitations and capabilities
-- Clerk + Convex JWT integration
+- Better Auth on Convex (`@convex-dev/better-auth`) + Convex JWT integration
 - Tailwind design system
 - Monorepo structure with Vitest/Playwright testing
 

@@ -3,7 +3,7 @@ import type { TranslationDictionary } from "@repo/utils";
 const ko: TranslationDictionary = {
   meta: {
     homeDescription:
-      "SvelteKit, Clerk, Convex, Tailwind로 제품 및 마케팅 사이트를 위한 프로덕션 준비 모노레포 템플릿.",
+      "SvelteKit, Better Auth, Convex, Tailwind로 제품 및 마케팅 사이트를 위한 프로덕션 준비 모노레포 템플릿.",
     pricingDescription:
       "Free, Pro, Business 요금제를 비교하세요. 투명한 템플릿 한도로 무료로 시작하세요.",
   },

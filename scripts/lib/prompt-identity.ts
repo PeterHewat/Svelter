@@ -67,7 +67,7 @@ function printApexDnsPathNote(apex: string): void {
   console.log("\n  Apex DNS (Cloudflare-first):");
   console.log(`  • Dashboard → Domains → Add a domain → ${apex}`);
   console.log(
-    "  • Clerk production CNAMEs live in Cloudflare DNS — setup syncs from Clerk API (`.svelter/clerk-{apex}.zone` fallback)",
+    "  • Pages CNAMEs live in Cloudflare DNS — setup creates them; add Resend's sending-domain records there too",
   );
   console.log(
     "  • Registrar: custom nameservers pointing at Cloudflare only (setup prints steps later)",
@@ -158,7 +158,7 @@ async function persistIdentityConfig(
     printApexDnsPathNote(config.apexDomain!);
   } else {
     console.log(
-      "  Cloudflare custom domains deferred — Clerk Production still needs a domain you own (can defer in the Production step)",
+      "  Cloudflare custom domains deferred — production sign-in runs on `*.pages.dev`; Resend still needs a sending domain you own",
     );
   }
 }

@@ -1,19 +1,13 @@
-import { isPlaceholderE2eEmail } from "@repo/config/e2e-auth";
+import {
+  E2E_MIN_PASSWORD_LENGTH,
+  isE2eProvisionerEmail,
+  isPlaceholderE2eEmail,
+} from "@repo/config/e2e-auth";
 import { isPlaceholderEnvValue } from "@repo/config/env-placeholders";
 
 /** Error message when authenticated tasks E2E env is incomplete. */
 export const tasksE2EEnvMessage =
-  "Set CLERK_SECRET_KEY, E2E_USER_EMAIL, PUBLIC_CONVEX_URL, and PUBLIC_CLERK_PUBLISHABLE_KEY in apps/web/.env.local — see docs/development.md#e2e-tests-playwright";
-
-/**
- * Clerk publishable key for `@clerk/testing` (maps from PUBLIC_* in CI/local).
- */
-export function clerkPublishableKeyForE2E(): string | undefined {
-  return (
-    process.env.CLERK_PUBLISHABLE_KEY ??
-    process.env.PUBLIC_CLERK_PUBLISHABLE_KEY
-  );
-}
+  "Set PUBLIC_CONVEX_URL, E2E_USER_EMAIL, E2E_USER_PASSWORD and E2E_AUTH_PROVISION_SECRET in apps/web/.env.local (bun run setup writes them) — see docs/development.md#e2e-tests-playwright";
 
 /**
  * Returns human-readable issues when tasks E2E env is missing or misconfigured.
@@ -24,28 +18,10 @@ export function getTasksE2EConfigIssues(): string[] {
   }
 
   const issues: string[] = [];
-  const publishableKey = clerkPublishableKeyForE2E();
   const convexUrl = process.env.PUBLIC_CONVEX_URL?.trim();
   const email = process.env.E2E_USER_EMAIL?.trim();
-  const secret = process.env.CLERK_SECRET_KEY?.trim();
-
-  if (!publishableKey || isPlaceholderEnvValue(publishableKey)) {
-    issues.push(
-      "PUBLIC_CLERK_PUBLISHABLE_KEY is missing or still a placeholder",
-    );
-  } else if (!publishableKey.startsWith("pk_test_")) {
-    issues.push(
-      "PUBLIC_CLERK_PUBLISHABLE_KEY must be a development key (pk_test_…) — production keys cannot run Playwright auth",
-    );
-  }
-
-  if (!secret || isPlaceholderEnvValue(secret)) {
-    issues.push("CLERK_SECRET_KEY is missing or still a placeholder");
-  } else if (!secret.startsWith("sk_test_")) {
-    issues.push(
-      "CLERK_SECRET_KEY must be a development key (sk_test_…) — the Clerk testing token API rejects production keys",
-    );
-  }
+  const password = process.env.E2E_USER_PASSWORD?.trim() ?? "";
+  const secret = process.env.E2E_AUTH_PROVISION_SECRET?.trim();
 
   if (!convexUrl || isPlaceholderEnvValue(convexUrl)) {
     issues.push("PUBLIC_CONVEX_URL is missing or still a placeholder");
@@ -53,20 +29,34 @@ export function getTasksE2EConfigIssues(): string[] {
 
   if (!email || isPlaceholderE2eEmail(email)) {
     issues.push("E2E_USER_EMAIL is missing or still a placeholder");
+  } else if (!isE2eProvisionerEmail(email)) {
+    issues.push(
+      "E2E_USER_EMAIL must be an e2e.test@… address (the dev deployment only resets that account)",
+    );
+  }
+
+  if (password.length < E2E_MIN_PASSWORD_LENGTH) {
+    issues.push(
+      `E2E_USER_PASSWORD is missing or shorter than ${E2E_MIN_PASSWORD_LENGTH} characters`,
+    );
+  }
+
+  if (!secret || isPlaceholderEnvValue(secret)) {
+    issues.push("E2E_AUTH_PROVISION_SECRET is missing or still a placeholder");
   }
 
   return issues;
 }
 
 /**
- * Returns true when Clerk + Convex env is set for authenticated tasks E2E.
+ * Returns true when Convex and E2E account env is set for authenticated tasks E2E.
  */
 export function isTasksE2EConfigured(): boolean {
   return getTasksE2EConfigIssues().length === 0;
 }
 
 /**
- * When true, Playwright runs only `home` / `routing` specs (no Clerk tasks).
+ * When true, Playwright runs only the signed-out specs (no tasks suite).
  */
 export function isPlaywrightUiOnly(): boolean {
   if (process.env.PLAYWRIGHT_UI_ONLY === "1") return true;
@@ -135,3 +125,9 @@ export async function verifyConvexDeploymentForTasksE2E(): Promise<void> {
     );
   }
 }
+
+/** Saved browser state of the signed-in E2E account (gitignored). */
+export const E2E_AUTH_STATE = new URL(
+  "../../playwright/.auth/user.json",
+  import.meta.url,
+).pathname;

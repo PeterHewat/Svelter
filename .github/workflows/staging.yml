@@ -43,7 +43,7 @@ jobs:
         with:
           convex_deploy_key: ${{ secrets.CONVEX_DEPLOY_KEY }}
           public_convex_url: ${{ secrets.PUBLIC_CONVEX_URL }}
-          public_clerk_publishable_key: ${{ secrets.PUBLIC_CLERK_PUBLISHABLE_KEY }}
+          public_google_client_id: ${{ secrets.PUBLIC_GOOGLE_CLIENT_ID }}
           client_error_reporting: ${{ vars.PUBLIC_CLIENT_ERROR_REPORTING }}
           cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           cloudflare_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

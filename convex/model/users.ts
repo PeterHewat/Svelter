@@ -52,7 +52,7 @@ export async function getUserByToken(
 }
 
 /**
- * Extracts profile fields from a Clerk Convex JWT (`convex` template claims).
+ * Extracts profile fields from a Better Auth Convex JWT.
  *
  * @param identity - Validated JWT identity
  */
@@ -62,12 +62,12 @@ export function profileFromIdentity(identity: UserIdentity): UserProfile {
     familyName?: string;
     given_name?: string;
     family_name?: string;
-    /** Clerk `name` claim when given/family names are absent */
+    /** Better Auth `name` claim when given/family names are absent */
     name?: string;
     email?: string;
     /** OIDC `picture` claim when present on the raw JWT */
     picture?: string;
-    /** Convex maps Clerk/OIDC `picture` to `pictureUrl` on `getUserIdentity()` */
+    /** Convex maps the OIDC `picture` claim to `pictureUrl` on `getUserIdentity()` */
     pictureUrl?: string;
   };
 
@@ -76,10 +76,8 @@ export function profileFromIdentity(identity: UserIdentity): UserProfile {
   let lastName =
     claims.familyName?.trim() || claims.family_name?.trim() || undefined;
 
-  if (!firstName && !lastName && claims.name?.trim()) {
-    const parts = claims.name.trim().split(/\s+/);
-    firstName = parts[0];
-    lastName = parts.slice(1).join(" ") || undefined;
+  if (!firstName && !lastName) {
+    ({ firstName, lastName } = splitDisplayName(claims.name));
   }
 
   const imageUrl =
@@ -93,25 +91,39 @@ export function profileFromIdentity(identity: UserIdentity): UserProfile {
   };
 }
 
-type ClerkWebhookUser = {
-  first_name?: string | null;
-  last_name?: string | null;
-  email_addresses?: Array<{ email_address: string }>;
-  image_url?: string | null;
-  profile_image_url?: string | null;
-};
+/**
+ * Splits a Better Auth `name` into first and last name.
+ *
+ * @param name - Full display name
+ * @returns First word as first name, the rest as last name
+ * @example splitDisplayName("Ada King Lovelace") // { firstName: "Ada", lastName: "King Lovelace" }
+ */
+export function splitDisplayName(name: string | undefined): {
+  firstName?: string;
+  lastName?: string;
+} {
+  const parts = name?.trim().split(/\s+/).filter(Boolean) ?? [];
+  if (parts.length === 0) return {};
+  return {
+    firstName: parts[0],
+    lastName: parts.slice(1).join(" ") || undefined,
+  };
+}
 
 /**
- * Extracts profile fields from a Clerk webhook user payload.
+ * Profile fields from a Better Auth user row.
  *
- * @param data - Clerk `user.*` event body
+ * @param user - Better Auth `name`, `email` and `image`
  */
-export function profileFromClerkWebhook(data: ClerkWebhookUser): UserProfile {
+export function profileFromAuthUser(user: {
+  name?: string;
+  email?: string;
+  image?: string;
+}): UserProfile {
   return {
-    firstName: data.first_name?.trim() || undefined,
-    lastName: data.last_name?.trim() || undefined,
-    email: data.email_addresses?.[0]?.email_address,
-    imageUrl: data.image_url ?? data.profile_image_url ?? undefined,
+    ...splitDisplayName(user.name),
+    email: user.email?.trim() || undefined,
+    imageUrl: user.image?.trim() || undefined,
   };
 }
 
@@ -129,7 +141,7 @@ function resolveProfileField<T>(
  * @param ctx - Mutation context
  * @param userId - Target user
  * @param profile - Profile fields to apply
- * @param mode - `fillMissing` keeps existing values; `overwrite` replaces from Clerk
+ * @param mode - `fillMissing` keeps existing values; `overwrite` replaces from Better Auth
  */
 export async function applyUserProfile(
   ctx: MutationCtx,
@@ -190,41 +202,6 @@ export async function getOrCreateUserFromIdentity(
     throw new ConvexError("Failed to create user");
   }
   return created;
-}
-
-/**
- * Upserts a Clerk account row from webhook data (authoritative profile sync).
- *
- * @param ctx - Mutation context
- * @param clerkSubject - Clerk user id (JWT `sub` / `tokenIdentifier`)
- * @param profile - Profile from webhook payload
- */
-export async function upsertClerkUserFromWebhook(
-  ctx: MutationCtx,
-  clerkSubject: string,
-  profile: UserProfile,
-): Promise<Id<"users">> {
-  const tokenIdentifier = clerkSubject;
-  const now = Date.now();
-  const existing = await getUserByToken(ctx, tokenIdentifier);
-
-  if (existing) {
-    await ctx.db.patch(existing._id, {
-      updatedAt: now,
-    });
-    await applyUserProfile(ctx, existing._id, profile, "overwrite");
-    return existing._id;
-  }
-
-  return await ctx.db.insert("users", {
-    tokenIdentifier,
-    firstName: profile.firstName,
-    lastName: profile.lastName,
-    email: profile.email,
-    imageUrl: profile.imageUrl,
-    createdAt: now,
-    updatedAt: now,
-  });
 }
 
 /**
