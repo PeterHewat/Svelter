@@ -106,6 +106,10 @@ const ru: TranslationDictionary = {
   },
   user: {
     title: "Пользователь",
+    exportData: "Скачать мои данные",
+    exportDataHint: "Сохраняет ваш профиль и задачи в один файл JSON.",
+    exportDataPending: "Подготовка данных…",
+    exportDataFailed: "Не удалось экспортировать данные. Попробуйте ещё раз.",
   },
   footer: {
     copyright: "© {{year}} {{name}}",

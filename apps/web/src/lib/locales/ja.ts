@@ -106,6 +106,11 @@ const ja: TranslationDictionary = {
   },
   user: {
     title: "ユーザー",
+    exportData: "データをダウンロード",
+    exportDataHint: "プロフィールとタスクを1つのJSONファイルに保存します。",
+    exportDataPending: "データを準備しています…",
+    exportDataFailed:
+      "データをエクスポートできませんでした。もう一度お試しください。",
   },
   footer: {
     copyright: "© {{year}} {{name}}",

@@ -107,6 +107,11 @@ const de: TranslationDictionary = {
   },
   user: {
     title: "Benutzer",
+    exportData: "Meine Daten herunterladen",
+    exportDataHint:
+      "Speichert dein Profil und deine Aufgaben als eine JSON-Datei.",
+    exportDataPending: "Daten werden vorbereitet…",
+    exportDataFailed: "Export fehlgeschlagen. Bitte erneut versuchen.",
   },
   footer: {
     copyright: "© {{year}} {{name}}",

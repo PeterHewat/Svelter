@@ -35,7 +35,7 @@ export type LegalDocument = {
 };
 
 /** Date of the last change to any legal text below. */
-export const LEGAL_LAST_UPDATED = "2026-12-16";
+export const LEGAL_LAST_UPDATED = "2026-12-17";
 
 /** Privacy policy (GDPR-oriented template). */
 export const privacyPolicy: LegalDocument = {
@@ -90,6 +90,7 @@ export const privacyPolicy: LegalDocument = {
     {
       heading: "7. Your rights",
       blocks: [
+        `You can download a copy of the data ${SITE_NAME} stores for your account (profile and tasks) as a JSON file from your User page in the app.`,
         "You can ask for access to, correction or deletion of your personal data, restriction of or objection to its processing, and a copy in a portable format. Write to [Contact email]. You also have the right to complain to a data protection authority, in particular the one where you live.",
       ],
     },
