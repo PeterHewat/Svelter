@@ -2,7 +2,11 @@ import { ConvexError, v } from "convex/values";
 import { internalMutation, mutation, query } from "./_generated/server";
 import { isAnonymousIdentity } from "./lib/anon_auth";
 import { requireIdentity, requireUser } from "./lib/auth";
-import { ANONYMOUS_TASK_LIMIT, SIGNED_IN_TASK_LIMIT } from "./lib/constants";
+import {
+  ANONYMOUS_TASK_LIMIT,
+  GUEST_SEEN_REFRESH_MS,
+  SIGNED_IN_TASK_LIMIT,
+} from "./lib/constants";
 import {
   applyUserProfile,
   formatUserDisplayName,
@@ -185,6 +189,7 @@ export const createAnonymousUser = internalMutation({
       tokenIdentifier: args.tokenIdentifier,
       createdAt: now,
       updatedAt: now,
+      guestLastSeenAt: now,
     });
   },
 });
@@ -200,6 +205,10 @@ export const validateAnonymousUser = internalMutation({
     const user = await getUserByToken(ctx, args.tokenIdentifier);
     if (!user || !isGuestUser(user)) {
       throw new ConvexError("Invalid guest user");
+    }
+    const now = Date.now();
+    if ((user.guestLastSeenAt ?? 0) < now - GUEST_SEEN_REFRESH_MS) {
+      await ctx.db.patch(user._id, { guestLastSeenAt: now });
     }
     return user._id;
   },

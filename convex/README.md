@@ -34,6 +34,17 @@ Env (Convex dashboard, per deployment — dev and production each need their own
 | `ANON_AUTH_JWKS`               | Base64 data URI JWKS for the guest key pair         |
 | `ANON_AUTH_PRIVATE_KEY`        | PEM RS256 private key (HTTP action signing only)    |
 
+## Scheduled cleanup
+
+`crons.ts` runs two daily jobs. Each deletes in bounded batches that reschedule themselves, and each reads only expired rows through an index range:
+
+| Job                            | Deletes                                                              |
+| ------------------------------ | -------------------------------------------------------------------- |
+| `maintenance.purgeStaleGuests` | Guests whose `guestLastSeenAt` is over 30 days old, with their tasks |
+| `clientErrors.purgeExpired`    | Browser error groups older than 30 days                              |
+
+`guestLastSeenAt` is set when a guest token is minted and refreshed at most once a day. Guests created before the field existed get it on their next visit; guests who never return keep their row.
+
 ## Schema changes
 
 `schema.ts` is a starter — extend it for your domain. Convex applies schema updates on deploy; existing production data is not rolled back when you redeploy an older `release-*` tag ([Deploy rollback limits](../docs/ci-cd.md#deploy)).

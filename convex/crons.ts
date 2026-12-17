@@ -18,4 +18,11 @@ crons.daily(
   {},
 );
 
+crons.daily(
+  "purge stale guests",
+  { hourUTC: 4, minuteUTC: 15 },
+  internal.maintenance.purgeStaleGuests,
+  {},
+);
+
 export default crons;

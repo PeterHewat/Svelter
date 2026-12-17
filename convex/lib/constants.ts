@@ -7,6 +7,15 @@ export const SIGNED_IN_TASK_LIMIT = 10;
 /** JWT audience for anonymous and Clerk Convex tokens. */
 export const CONVEX_JWT_AUDIENCE = "convex";
 
+/** Guests idle this long are deleted with their tasks by the daily purge. */
+export const GUEST_STALE_MS = 30 * 24 * 60 * 60 * 1000;
+
+/** A guest's `guestLastSeenAt` is rewritten at most this often. */
+export const GUEST_SEEN_REFRESH_MS = 24 * 60 * 60 * 1000;
+
+/** Guests deleted in one purge mutation before it reschedules itself. */
+export const GUEST_PURGE_PAGE_SIZE = 50;
+
 /** Prefix for anonymous user ids stored as JWT `sub` / `tasks.userId`. */
 export const ANON_USER_ID_PREFIX = "anon_";
 
