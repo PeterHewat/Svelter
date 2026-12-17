@@ -11,9 +11,9 @@ test.describe("Tasks (Better Auth + Convex)", () => {
     const title = `E2E task ${Date.now()}`;
 
     await page.goto("/tasks");
-    await expect(
-      page.getByRole("button", { name: "Account menu" }),
-    ).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByLabel("Account menu", { exact: true })).toBeVisible({
+      timeout: 15_000,
+    });
     await tasks.waitForReady();
 
     await tasks.createTask(title);

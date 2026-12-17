@@ -4,6 +4,7 @@ import { webDevOrigin } from "../../packages/config/dev-ports";
 import {
   defaultE2eEmail,
   E2E_MIN_PASSWORD_LENGTH,
+  isE2eProvisionerEmail,
   isPlaceholderE2eEmail,
 } from "../../packages/config/e2e-auth";
 import { isPlaceholderEnvValue } from "../../packages/config/env-placeholders";
@@ -213,7 +214,8 @@ export async function syncE2EAuthEnv(
   let changed = false;
 
   const email = webEnv.E2E_USER_EMAIL?.trim();
-  if (!email || isPlaceholderE2eEmail(email)) {
+  // The provisioning route only accepts `e2e.test@…` (Clerk-era addresses differ).
+  if (!email || isPlaceholderE2eEmail(email) || !isE2eProvisionerEmail(email)) {
     updates.E2E_USER_EMAIL = defaultE2eEmail(apexDomain);
   }
   const password = webEnv.E2E_USER_PASSWORD?.trim() ?? "";

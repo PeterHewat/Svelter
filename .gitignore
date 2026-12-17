@@ -91,7 +91,7 @@ skills-lock.json
 test-results/
 coverage/
 playwright-report/
-playwright/.auth/
+**/playwright/.auth/
 .vitest-reports/
 
 # SSL certificates

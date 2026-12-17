@@ -120,7 +120,7 @@ export async function signInThroughDialog(
   await dialog.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(dialog).toBeHidden({ timeout: 15_000 });
   await expect(page).toHaveURL("/tasks");
-  await expect(page.getByRole("button", { name: "Account menu" })).toBeVisible({
+  await expect(page.getByLabel("Account menu", { exact: true })).toBeVisible({
     timeout: 15_000,
   });
 }
