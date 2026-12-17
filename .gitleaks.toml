@@ -5,6 +5,13 @@
 useDefault = true
 
 [[allowlists]]
+description = "Sequential fake 32-hex token (0123…cdef) in unit tests, e.g. the Web Analytics site token"
+condition = "AND"
+paths = ['''\.test\.ts$''']
+regexTarget = "secret"
+regexes = ['''^0123456789abcdef0123456789abcdef$''']
+
+[[allowlists]]
 description = "Fake auth/Convex credentials in unit and E2E test fixtures"
 condition = "AND"
 paths = [

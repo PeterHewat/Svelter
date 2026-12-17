@@ -37,15 +37,18 @@ export function writePagesEdgeFiles(root: string, surface: Surface): void {
   const spec = SURFACES[surface];
   const outDir = resolve(root, spec.buildDir);
   mkdirSync(outDir, { recursive: true });
+  const analyticsToken =
+    (process.env.PUBLIC_CF_ANALYTICS_TOKEN ?? "").trim() || null;
   const clerkFapiOrigin = clerkFapiOriginFromPublishableKey(
     process.env.PUBLIC_CLERK_PUBLISHABLE_KEY ?? "",
   );
   writeFileSync(
     resolve(outDir, "_headers"),
     surface === "web"
-      ? webPagesHeadersFile({ clerkFapiOrigin })
+      ? webPagesHeadersFile({ clerkFapiOrigin, analyticsToken })
       : marketingPagesHeadersFile({
           scriptHashes: inlineScriptCspHashesFromBuildDir(outDir),
+          analyticsToken,
         }),
   );
 }

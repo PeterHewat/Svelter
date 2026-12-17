@@ -6,11 +6,20 @@
   import { MARKETING_LOCALES, type Locale } from "#lib/i18n.ts";
   import { switchLocalePath } from "#lib/locale-path.ts";
   import { productAppOriginMetaContent } from "#lib/product-links.ts";
+  import {
+    CF_ANALYTICS_SCRIPT_URL,
+    cloudflareAnalyticsToken,
+    cloudflareBeaconConfig,
+  } from "@repo/config/web-analytics";
 
   let { data, children } = $props();
 
   const lang = $derived(data.lang as Locale);
   const bakedProductOrigin = productAppOriginMetaContent();
+  /** Cloudflare Web Analytics (cookieless page views) when the build sets a token. */
+  const analyticsToken = cloudflareAnalyticsToken(
+    import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN,
+  );
 </script>
 
 <svelte:head>
@@ -33,6 +42,13 @@
     hreflang="x-default"
     href="{data.origin}{switchLocalePath(data.pathname, 'en')}"
   />
+  {#if analyticsToken}
+    <script
+      defer
+      src={CF_ANALYTICS_SCRIPT_URL}
+      data-cf-beacon={cloudflareBeaconConfig(analyticsToken)}
+    ></script>
+  {/if}
 </svelte:head>
 
 <MarketingLocaleProvider {lang}>

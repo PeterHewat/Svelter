@@ -19,6 +19,10 @@ inputs:
     description: Apex domain for production SEO and no-JS CTAs (e.g. foobar.com)
     required: false
     default: ""
+  cf_analytics_token:
+    description: PUBLIC_CF_ANALYTICS_TOKEN — Cloudflare Web Analytics site token; analytics and their CSP entries stay off when empty
+    required: false
+    default: ""
 
 runs:
   using: composite
@@ -31,6 +35,7 @@ runs:
         CF_PAGES_PROJECT_MARKETING: ${{ inputs.pages_project_name }}
         DEPLOY_BRANCH: ${{ inputs.deploy_branch }}
         APEX_DOMAIN: ${{ inputs.apex_domain }}
+        PUBLIC_CF_ANALYTICS_TOKEN: ${{ inputs.cf_analytics_token }}
       run: |
         set -euo pipefail
         bun run --filter @repo/marketing build

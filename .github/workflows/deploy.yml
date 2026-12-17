@@ -82,6 +82,8 @@ jobs:
           public_convex_url: ${{ secrets.PUBLIC_CONVEX_URL }}
           public_clerk_publishable_key: ${{ secrets.PUBLIC_CLERK_PUBLISHABLE_KEY }}
           client_error_reporting: ${{ vars.PUBLIC_CLIENT_ERROR_REPORTING }}
+          # Cloudflare Web Analytics site token (production only; off when unset).
+          cf_analytics_token: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
           cloudflare_api_token: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           cloudflare_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           pages_project_name: ${{ secrets.CF_PAGES_PROJECT_WEB }}
@@ -108,6 +110,7 @@ jobs:
           cloudflare_account_id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           pages_project_name: ${{ secrets.CF_PAGES_PROJECT_MARKETING }}
           apex_domain: ${{ secrets.APEX_DOMAIN }}
+          cf_analytics_token: ${{ vars.PUBLIC_CF_ANALYTICS_TOKEN }}
       - name: Upload build artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
