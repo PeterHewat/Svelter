@@ -11,6 +11,10 @@ inputs:
   public_clerk_publishable_key:
     description: PUBLIC_CLERK_PUBLISHABLE_KEY for the web build
     required: true
+  client_error_reporting:
+    description: PUBLIC_CLIENT_ERROR_REPORTING — "true" sends scrubbed browser errors to Convex clientErrors (off by default)
+    required: false
+    default: ""
   cloudflare_api_token:
     description: Cloudflare API token (Pages Edit)
     required: true
@@ -34,6 +38,7 @@ runs:
         CONVEX_DEPLOY_KEY: ${{ inputs.convex_deploy_key }}
         PUBLIC_CONVEX_URL: ${{ inputs.public_convex_url }}
         PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ inputs.public_clerk_publishable_key }}
+        PUBLIC_CLIENT_ERROR_REPORTING: ${{ inputs.client_error_reporting }}
         CLOUDFLARE_API_TOKEN: ${{ inputs.cloudflare_api_token }}
         CLOUDFLARE_ACCOUNT_ID: ${{ inputs.cloudflare_account_id }}
         CF_PAGES_PROJECT_WEB: ${{ inputs.pages_project_name }}

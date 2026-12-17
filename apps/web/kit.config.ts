@@ -11,4 +11,8 @@ export const kitConfig: Config = {
     fallback: "index.html",
     strict: false,
   }),
+  // `$app/env` `version`: the commit in CI, so error reports name the release.
+  version: {
+    name: process.env.GITHUB_SHA?.slice(0, 12) || Date.now().toString(),
+  },
 };

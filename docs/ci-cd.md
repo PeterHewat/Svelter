@@ -121,6 +121,8 @@ Configure in **Settings → Environments → production → Environment secrets*
 | `CF_PAGES_PROJECT_WEB`         | Web project name   | Same as repository (e.g. `{slug}-web`)                                                   |
 | `CF_PAGES_PROJECT_MARKETING`   | Marketing project  | Same as repository                                                                       |
 
+**Optional error reporting:** set the repository or `production` environment **variable** `PUBLIC_CLIENT_ERROR_REPORTING=true` to have the web app send uncaught browser errors to the Convex `clientErrors` table. Messages, stacks and routes are scrubbed in the browser first (`apps/web/src/lib/errors/scrub-client-error.ts`: quoted text, numbers, emails, URLs and ids are masked; only chunk paths stay in stacks), no user id is stored, reports group by fingerprint per UTC day, the deployment accepts at most 200 per hour and 2,000 per day, and a daily cron deletes groups older than 30 days. Read them in the Convex dashboard → Data → `clientErrors`.
+
 Domains, DNS, and Pages hostname assignment: [environments.md](./environments.md#domains-and-dns).
 
 ### Cloudflare Pages (web + marketing)

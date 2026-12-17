@@ -1,4 +1,5 @@
 import { cronJobs } from "convex/server";
+import { internal } from "./_generated/api";
 
 /**
  * Scheduled jobs for your deployment.
@@ -10,7 +11,11 @@ import { cronJobs } from "convex/server";
  */
 const crons = cronJobs();
 
-// Starter template: add cron jobs when you have internal mutations to run on a schedule.
-// crons.daily("example", { hourUTC: 3, minuteUTC: 0 }, internal.example.runDaily);
+crons.daily(
+  "purge expired client errors",
+  { hourUTC: 4, minuteUTC: 45 },
+  internal.clientErrors.purgeExpired,
+  {},
+);
 
 export default crons;
