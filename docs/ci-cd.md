@@ -18,7 +18,7 @@
 
 **CI vs staging vs release:** [ci.yml](../.github/workflows/ci.yml) runs on **pull requests only**. [staging.yml](../.github/workflows/staging.yml) runs on **merge to `main`**. [Release](../.github/workflows/release.yml) verifies PR CI and Staging (Pages + E2E) before tagging.
 
-**Production Pages build:** [deploy.yml](../.github/workflows/deploy.yml) runs `bun scripts/generate-convex.ts` and `bun run --filter @repo/web build` with GitHub **`production`** environment secrets (`PUBLIC_CONVEX_URL`, `PUBLIC_CLERK_PUBLISHABLE_KEY`).
+**Production Pages build:** [deploy.yml](../.github/workflows/deploy.yml) runs `bun scripts/generate-convex.ts` and `bun run --filter @repo/web build` with GitHub **`production`** environment secrets (`PUBLIC_CONVEX_URL`, optional `PUBLIC_GOOGLE_CLIENT_ID`).
 
 **No Turborepo/Nx:** Every PR runs every job, with cached installs via [setup-bun](../.github/actions/setup-bun/action.yml) (`bun install --ignore-scripts` in CI; lifecycle scripts run only where needed). See [ADR-003](./adr/003-bun-native-monorepo-tasks-and-ci.md).
 
@@ -26,9 +26,9 @@
 
 | Lane            | Convex / Auth | Web domain (example)                             | Marketing (example)                            | When                                                    |
 | --------------- | ------------- | ------------------------------------------------ | ---------------------------------------------- | ------------------------------------------------------- |
-| **Local + E2E** | Dev / Clerk   | `localhost:3000`                                 | `localhost:3001`                               | Dev, Playwright                                         |
-| **Staging**     | Dev / Clerk   | `staging.{slug}-web.pages.dev`                   | `staging.{slug}-marketing.pages.dev`           | Merge to `main` (Staging CI + Pages `--branch=staging`) |
-| **Production**  | Prod / Clerk  | `{slug}-web.pages.dev` (+ `example.com` if apex) | `{slug}-marketing.pages.dev` (+ `www` if apex) | Release → `release-*` tag                               |
+| **Local + E2E** | Dev           | `localhost:3000`                                 | `localhost:3001`                               | Dev, Playwright                                         |
+| **Staging**     | Dev           | `staging.{slug}-web.pages.dev`                   | `staging.{slug}-marketing.pages.dev`           | Merge to `main` (Staging CI + Pages `--branch=staging`) |
+| **Production**  | Prod          | `{slug}-web.pages.dev` (+ `example.com` if apex) | `{slug}-marketing.pages.dev` (+ `www` if apex) | Release → `release-*` tag                               |
 
 Platform setup and DNS: **[environments.md](./environments.md)**.
 
@@ -87,7 +87,7 @@ Playwright does **not** run on pull requests. It runs on every **merge to `main`
 - **Manual:** Actions → **E2E** → **Run workflow** ([e2e.yml](../.github/workflows/e2e.yml)).
 - **Release:** verifies a successful **Staging** run on the same commit (no E2E re-run).
 
-The **E2E** workflow runs **UI-only** (`home`, `routing`) when Clerk E2E secrets are missing; Staging requires the full suite. **E2E targets dev:** `tasks.e2e.ts` uses `PUBLIC_CONVEX_URL` (Convex **dev** deployment) and `@clerk/testing` email sign-in — never production.
+The **E2E** workflow runs **UI-only** (`home`, `routing`) when E2E secrets are missing; Staging requires the full suite. **E2E targets dev:** `tasks.e2e.ts` uses `PUBLIC_CONVEX_URL` (Convex **dev** deployment) and an email + password account created through the dev-only provisioning route — never production.
 
 ## Repository secrets
 
@@ -95,31 +95,32 @@ Configure in **Settings → Secrets and variables → Actions**. Used by PR CI, 
 
 `bun run setup` can set these via `gh secret set` when you confirm after readiness (see [getting-started.md](./getting-started.md)).
 
-| Secret                         | Purpose                                | Setup / source                                                                       |
-| ------------------------------ | -------------------------------------- | ------------------------------------------------------------------------------------ |
-| `CONVEX_DEPLOY_KEY`            | CI/E2E codegen + Staging Convex deploy | Setup mints via `npx convex deployment token create github-ci`                       |
-| `PUBLIC_CONVEX_URL`            | E2E + web staging/prod builds          | From `apps/web/.env.local` / `bun run dev:convex`                                    |
-| `PUBLIC_CLERK_PUBLISHABLE_KEY` | Web staging/prod builds                | From `apps/web/.env.local` / setup                                                   |
-| `E2E_USER_EMAIL`               | Playwright Clerk sign-in               | [development.md](./development.md#e2e-tests-playwright)                              |
-| `CLERK_SECRET_KEY`             | `@clerk/testing` Playwright helpers    | From Clerk dashboard; also in `apps/web/.env.local` for local E2E                    |
-| `CLOUDFLARE_API_TOKEN`         | Wrangler Pages deploy                  | Setup Cloudflare step — [API tokens](https://dash.cloudflare.com/profile/api-tokens) |
-| `CLOUDFLARE_ACCOUNT_ID`        | Account scope for Wrangler             | Setup Cloudflare step or dashboard URL                                               |
-| `CF_PAGES_PROJECT_WEB`         | `apps/web` project name                | Setup Cloudflare step (e.g. `{slug}-web`)                                            |
-| `CF_PAGES_PROJECT_MARKETING`   | `apps/marketing` project name          | Setup Cloudflare step (e.g. `{slug}-marketing`)                                      |
+| Secret                       | Purpose                                | Setup / source                                                                       |
+| ---------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------ |
+| `CONVEX_DEPLOY_KEY`          | CI/E2E codegen + Staging Convex deploy | Setup mints via `npx convex deployment token create github-ci`                       |
+| `PUBLIC_CONVEX_URL`          | E2E + web staging/prod builds          | From `apps/web/.env.local` / `bun run dev:convex`                                    |
+| `PUBLIC_GOOGLE_CLIENT_ID`    | Optional: Google sign-in in web builds | From `apps/web/.env.local` / setup                                                   |
+| `E2E_USER_EMAIL`             | Playwright account (`e2e.test@…`)      | [development.md](./development.md#e2e-tests-playwright)                              |
+| `E2E_USER_PASSWORD`          | Playwright account password            | Generated by setup; also in `apps/web/.env.local`                                    |
+| `E2E_AUTH_PROVISION_SECRET`  | Dev-only account provisioning route    | Generated by setup; same value as Convex dev `E2E_AUTH_PROVISION_SECRET`             |
+| `CLOUDFLARE_API_TOKEN`       | Wrangler Pages deploy                  | Setup Cloudflare step — [API tokens](https://dash.cloudflare.com/profile/api-tokens) |
+| `CLOUDFLARE_ACCOUNT_ID`      | Account scope for Wrangler             | Setup Cloudflare step or dashboard URL                                               |
+| `CF_PAGES_PROJECT_WEB`       | `apps/web` project name                | Setup Cloudflare step (e.g. `{slug}-web`)                                            |
+| `CF_PAGES_PROJECT_MARKETING` | `apps/marketing` project name          | Setup Cloudflare step (e.g. `{slug}-marketing`)                                      |
 
 ### `production` environment secrets
 
 Configure in **Settings → Environments → production → Environment secrets**. Used for `release-*` tags. Same secret **names**, **production** values. **`bun run setup`** can populate these when you confirm the **Production** step (after dev + Cloudflare); manual fallback:
 
-| Secret                         | Purpose            | Where to find it                                                                         |
-| ------------------------------ | ------------------ | ---------------------------------------------------------------------------------------- |
-| `CONVEX_DEPLOY_KEY`            | Convex prod deploy | [Convex](https://dashboard.convex.dev) → Production → Settings → Deploy Key              |
-| `PUBLIC_CONVEX_URL`            | Web prod build     | Convex Production deployment URL                                                         |
-| `PUBLIC_CLERK_PUBLISHABLE_KEY` | Web prod build     | Clerk Production → API keys (`pk_live_…`)                                                |
-| `CLOUDFLARE_API_TOKEN`         | Prod Pages deploy  | [dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens) |
-| `CLOUDFLARE_ACCOUNT_ID`        | Account scope      | Same as repository or `.svelter/setup.json` → `cloudflare.accountId`                     |
-| `CF_PAGES_PROJECT_WEB`         | Web project name   | Same as repository (e.g. `{slug}-web`)                                                   |
-| `CF_PAGES_PROJECT_MARKETING`   | Marketing project  | Same as repository                                                                       |
+| Secret                       | Purpose            | Where to find it                                                                         |
+| ---------------------------- | ------------------ | ---------------------------------------------------------------------------------------- |
+| `CONVEX_DEPLOY_KEY`          | Convex prod deploy | [Convex](https://dashboard.convex.dev) → Production → Settings → Deploy Key              |
+| `PUBLIC_CONVEX_URL`          | Web prod build     | Convex Production deployment URL                                                         |
+| `PUBLIC_GOOGLE_CLIENT_ID`    | Optional           | Production Google OAuth client id                                                        |
+| `CLOUDFLARE_API_TOKEN`       | Prod Pages deploy  | [dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens) |
+| `CLOUDFLARE_ACCOUNT_ID`      | Account scope      | Same as repository or `.svelter/setup.json` → `cloudflare.accountId`                     |
+| `CF_PAGES_PROJECT_WEB`       | Web project name   | Same as repository (e.g. `{slug}-web`)                                                   |
+| `CF_PAGES_PROJECT_MARKETING` | Marketing project  | Same as repository                                                                       |
 
 **Optional error reporting:** set the repository or `production` environment **variable** `PUBLIC_CLIENT_ERROR_REPORTING=true` to have the web app send uncaught browser errors to the Convex `clientErrors` table. Messages, stacks and routes are scrubbed in the browser first (`apps/web/src/lib/errors/scrub-client-error.ts`: quoted text, numbers, emails, URLs and ids are masked; only chunk paths stay in stacks), no user id is stored, reports group by fingerprint per UTC day, the deployment accepts at most 200 per hour and 2,000 per day, and a daily cron deletes groups older than 30 days. Read them in the Convex dashboard → Data → `clientErrors`.
 
@@ -131,7 +132,7 @@ Domains, DNS, and Pages hostname assignment: [environments.md](./environments.md
 
 Two direct-upload projects from this monorepo (`apps/web`, `apps/marketing`). Prefer **`bun run setup`** (Cloudflare step) or follow [environments.md](./environments.md#cloudflare-pages-web--marketing).
 
-**Web build:** `PUBLIC_CONVEX_URL` and `PUBLIC_CLERK_PUBLISHABLE_KEY` are set in GitHub Actions during `bun run --filter @repo/web build` (repository secrets for staging; `production` environment for releases).
+**Web build:** `PUBLIC_CONVEX_URL` and optional `PUBLIC_GOOGLE_CLIENT_ID` are set in GitHub Actions during `bun run --filter @repo/web build` (repository secrets for staging; `production` environment for releases).
 
 **Release deploys:** [release.yml](../.github/workflows/release.yml) — verify Staging, then Convex → web + marketing in parallel.
 
@@ -173,7 +174,7 @@ Verifies PR CI + successful Staging on the commit, creates `release-2026-06-07-1
 | ----- | ----------------------------------------------- |
 | `tag` | e.g. `release-2026-06-07-18-55-37` (full stack) |
 
-**Rollback limits:** Deploy checks out the chosen `release-*` tag and redeploys **Convex functions** plus **web** and **marketing** static assets from that snapshot. It does **not** revert Convex **database rows** or undo schema migrations already applied in production. Clerk user data is unchanged. Pick an older tag when the **code** at that release is what you want live; for breaking schema changes, plan forward migrations (see [convex/README.md](../convex/README.md#schema-changes)).
+**Rollback limits:** Deploy checks out the chosen `release-*` tag and redeploys **Convex functions** plus **web** and **marketing** static assets from that snapshot. It does **not** revert Convex **database rows** or undo schema migrations already applied in production. Accounts and sessions are Convex rows too, so they are not reverted either. Pick an older tag when the **code** at that release is what you want live; for breaking schema changes, plan forward migrations (see [convex/README.md](../convex/README.md#schema-changes)).
 
 ### E2E (Playwright)
 

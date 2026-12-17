@@ -48,7 +48,7 @@ describe("subprocessors", () => {
 
   it("includes every service the template sends personal data to", () => {
     const names = rows.map((row) => row.name);
-    for (const vendor of ["Clerk", "Convex", "Cloudflare"]) {
+    for (const vendor of ["Resend", "Convex", "Cloudflare"]) {
       expect(names).toContain(vendor);
     }
   });

@@ -14,7 +14,7 @@
 
 - Implemented in `apps/web/src/routes/tasks/+page.svelte` with `convex-svelte` `useQuery` / `useConvexClient().mutation`.
 - Open to guests — anonymous Convex JWT issued on first visit; sign-up CTA when guest limit is reached.
-- Shows loading while Convex auth (guest or Clerk) is not ready.
+- Shows loading while Convex auth (guest or Better Auth) is not ready.
 - Empty state when no tasks.
 - Form uses `SubmitButton` for pending state.
 - When `PUBLIC_CONVEX_URL` is missing, home shows backend setup instructions (no Convex hooks on `/tasks`).
@@ -28,8 +28,8 @@
 | `tasks.update`                       | mutation | yes           |
 | `tasks.remove`                       | mutation | yes           |
 | `users.accountStatus`                | query    | yes           |
-| `users.syncCurrentUser`              | mutation | Clerk only    |
-| `users.mergeGuestSessionIntoAccount` | mutation | Clerk only    |
+| `users.syncCurrentUser`              | mutation | Signed in     |
+| `users.mergeGuestSessionIntoAccount` | mutation | Signed in     |
 
 ## Edge cases
 

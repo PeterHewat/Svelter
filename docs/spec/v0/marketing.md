@@ -16,7 +16,7 @@ Marketing site for **product-led growth**: self-serve signup, public pricing, an
 
 ## Principles (template defaults)
 
-- **Product entry:** Nav **Dashboard** → product app root (freemium; auth and billing in-app via Clerk). No duplicate CTAs in hero or pricing for v0.
+- **Product entry:** Nav **Dashboard** → product app root (freemium; auth and billing in-app). No duplicate CTAs in hero or pricing for v0.
 - **Pricing is public** — free tier visually prominent with **example** limits.
 - **Product UI in hero** — placeholder screenshot in `ProductFrame`; adopter swaps image in v1.
 - **FAQ** includes free-plan objection handling (template copy).
@@ -73,11 +73,11 @@ Curated for B2B SaaS. v0 implements **patterns**; v1 fills **copy and assets**.
 
 `packages/config/product.ts` (adopters change in v1):
 
-| Export                      | Purpose                                                                      | Example (template)      |
-| --------------------------- | ---------------------------------------------------------------------------- | ----------------------- |
-| `resolveProductAppOrigin()` | Product SPA origin for marketing CTAs (`PUBLIC_PRODUCT_APP_URL`)             | `http://localhost:3000` |
-| `resolveMarketingOrigin()`  | Marketing origin for product footer home link (`PUBLIC_MARKETING_ORIGIN`)    | `http://localhost:3001` |
-| `PRODUCT_SIGNUP_PATH`       | Clerk sign-up route in the **product app only** (not used by marketing CTAs) | `/sign-up`              |
+| Export                      | Purpose                                                                   | Example (template)      |
+| --------------------------- | ------------------------------------------------------------------------- | ----------------------- |
+| `resolveProductAppOrigin()` | Product SPA origin for marketing CTAs (`PUBLIC_PRODUCT_APP_URL`)          | `http://localhost:3000` |
+| `resolveMarketingOrigin()`  | Marketing origin for product footer home link (`PUBLIC_MARKETING_ORIGIN`) | `http://localhost:3001` |
+| `PRODUCT_SIGNUP_PATH`       | Sign-up route in the **product app only** (not used by marketing CTAs)    | `/sign-up`              |
 
 Documentation: `src/content/docs/` → `/[lang]/docs`. GitHub: `GITHUB_REPO_URL` in marketing site config.
 
@@ -211,7 +211,7 @@ One pipeline: `src/content/blog/`. No separate changelog route.
 ## Technical constraints
 
 - `adapter-static`, `csr: false`
-- No Convex or Clerk on marketing routes
+- No Convex or auth on marketing routes
 - `@repo/tokens`, theme via `/init.js`
 - Locale routes under `/[lang]/`
 - Stub routes use `entries()` in `+page.ts` for prerender when not linked from nav

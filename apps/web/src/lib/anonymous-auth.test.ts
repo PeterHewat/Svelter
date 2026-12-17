@@ -1,60 +1,36 @@
 import { expect, test, vi } from "vitest";
 import {
   clearAnonymousTokenCache,
-  convexAuthModeFromClerk,
+  convexAuthModeFromSession,
   resolveAnonymousConvexToken,
 } from "./anonymous-auth";
 
-test("convexAuthModeFromClerk returns guest when Clerk is loaded but signed out", () => {
+test("convexAuthModeFromSession waits while the session loads", () => {
   expect(
-    convexAuthModeFromClerk({
-      isLoaded: true,
-      userId: null,
-      hasSession: false,
-    }),
-  ).toBe("guest");
-});
-
-test("convexAuthModeFromClerk returns idle when session cookies suggest Clerk is hydrating", () => {
-  expect(
-    convexAuthModeFromClerk({
-      isLoaded: true,
-      userId: null,
-      hasSession: true,
-      clerkSessionHydrating: true,
-    }),
+    convexAuthModeFromSession({ isPending: true, hasSession: false }),
   ).toBe("idle");
 });
 
-test("convexAuthModeFromClerk returns guest when stale uat would not block sign-out", () => {
+test("convexAuthModeFromSession uses guest auth when signed out", () => {
   expect(
-    convexAuthModeFromClerk({
-      isLoaded: true,
-      userId: null,
-      hasSession: false,
-      clerkSessionHydrating: false,
-    }),
+    convexAuthModeFromSession({ isPending: false, hasSession: false }),
   ).toBe("guest");
 });
 
-test("convexAuthModeFromClerk returns clerk when userId is set before session object", () => {
-  expect(
-    convexAuthModeFromClerk({
-      isLoaded: true,
-      userId: "user_123",
-      hasSession: false,
-    }),
-  ).toBe("clerk");
+test("convexAuthModeFromSession signs in when a session exists", () => {
+  expect(convexAuthModeFromSession({ isPending: true, hasSession: true })).toBe(
+    "signedIn",
+  );
 });
 
-test("convexAuthModeFromClerk returns clerk when a session exists", () => {
+test("convexAuthModeFromSession waits for an OAuth return", () => {
   expect(
-    convexAuthModeFromClerk({
-      isLoaded: true,
-      userId: "user_123",
-      hasSession: true,
+    convexAuthModeFromSession({
+      isPending: false,
+      hasSession: false,
+      oauthReturnPending: true,
     }),
-  ).toBe("clerk");
+  ).toBe("idle");
 });
 
 test("clearAnonymousTokenCache is safe to call repeatedly", () => {

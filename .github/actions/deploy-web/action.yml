@@ -8,9 +8,10 @@ inputs:
   public_convex_url:
     description: PUBLIC_CONVEX_URL for the web build
     required: true
-  public_clerk_publishable_key:
-    description: PUBLIC_CLERK_PUBLISHABLE_KEY for the web build
-    required: true
+  public_google_client_id:
+    description: PUBLIC_GOOGLE_CLIENT_ID — Google OAuth client id for One Tap; Google sign-in stays off in the UI when empty
+    required: false
+    default: ""
   client_error_reporting:
     description: PUBLIC_CLIENT_ERROR_REPORTING — "true" sends scrubbed browser errors to Convex clientErrors (off by default)
     required: false
@@ -41,7 +42,7 @@ runs:
       env:
         CONVEX_DEPLOY_KEY: ${{ inputs.convex_deploy_key }}
         PUBLIC_CONVEX_URL: ${{ inputs.public_convex_url }}
-        PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ inputs.public_clerk_publishable_key }}
+        PUBLIC_GOOGLE_CLIENT_ID: ${{ inputs.public_google_client_id }}
         PUBLIC_CLIENT_ERROR_REPORTING: ${{ inputs.client_error_reporting }}
         PUBLIC_CF_ANALYTICS_TOKEN: ${{ inputs.cf_analytics_token }}
         CLOUDFLARE_API_TOKEN: ${{ inputs.cloudflare_api_token }}
@@ -52,10 +53,6 @@ runs:
         set -euo pipefail
         if [ -z "${PUBLIC_CONVEX_URL:-}" ]; then
           echo "::error::Web deploy needs PUBLIC_CONVEX_URL."
-          exit 1
-        fi
-        if [ -z "${PUBLIC_CLERK_PUBLISHABLE_KEY:-}" ]; then
-          echo "::error::Web deploy needs PUBLIC_CLERK_PUBLISHABLE_KEY."
           exit 1
         fi
         if [ -z "${CONVEX_DEPLOY_KEY:-}" ]; then

@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 /* eslint-disable no-console -- CLI usage message */
 /**
- * Writes Cloudflare Pages `_headers` into app build output. Marketing's CSP
- * allows inline scripts only by the SHA-256 hashes found in the built HTML.
+ * Writes Cloudflare Pages `_headers` into app build output. Both CSPs allow
+ * inline scripts only by the SHA-256 hashes found in the built HTML.
  *
  * Web SPA routing uses `index.html` fallback + Cloudflare Pages built-in SPA
  * mode (no `_redirects` — `/* /200.html 200` loops on Pages).
@@ -13,7 +13,6 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { clerkFapiOriginFromPublishableKey } from "../packages/config/clerk-csp";
 import { inlineScriptCspHashesFromBuildDir } from "../packages/config/csp-hashes";
 import {
   marketingPagesHeadersFile,
@@ -39,17 +38,12 @@ export function writePagesEdgeFiles(root: string, surface: Surface): void {
   mkdirSync(outDir, { recursive: true });
   const analyticsToken =
     (process.env.PUBLIC_CF_ANALYTICS_TOKEN ?? "").trim() || null;
-  const clerkFapiOrigin = clerkFapiOriginFromPublishableKey(
-    process.env.PUBLIC_CLERK_PUBLISHABLE_KEY ?? "",
-  );
+  const scriptHashes = inlineScriptCspHashesFromBuildDir(outDir);
   writeFileSync(
     resolve(outDir, "_headers"),
     surface === "web"
-      ? webPagesHeadersFile({ clerkFapiOrigin, analyticsToken })
-      : marketingPagesHeadersFile({
-          scriptHashes: inlineScriptCspHashesFromBuildDir(outDir),
-          analyticsToken,
-        }),
+      ? webPagesHeadersFile({ scriptHashes, analyticsToken })
+      : marketingPagesHeadersFile({ scriptHashes, analyticsToken }),
   );
 }
 

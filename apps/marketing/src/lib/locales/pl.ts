@@ -3,7 +3,7 @@ import type { TranslationDictionary } from "@repo/utils";
 const pl: TranslationDictionary = {
   meta: {
     homeDescription:
-      "Gotowy szablon monorepo do produktu i marketingu z SvelteKit, Clerk, Convex i Tailwind.",
+      "Gotowy szablon monorepo do produktu i marketingu z SvelteKit, Better Auth, Convex i Tailwind.",
     pricingDescription:
       "Porównaj plany Free, Pro i Business. Zacznij za darmo z przejrzystymi limitami.",
   },

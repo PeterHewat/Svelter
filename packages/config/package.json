@@ -15,7 +15,7 @@
     "./github-repo": "./github-repo.ts",
     "./github-labels": "./github-labels.ts",
     "./e2e-auth": "./e2e-auth.ts",
-    "./clerk-csp": "./clerk-csp.ts",
+    "./web-csp": "./web-csp.ts",
     "./web-analytics": "./web-analytics.ts"
   },
   "scripts": {

@@ -100,7 +100,6 @@ bun run setup          # interactive wizard + readiness (re-run anytime; Enter k
 | [GitHub CLI](https://cli.github.com/)                               | `gh`            | **Global** — not on npm; `brew install gh` (macOS) or [install guide](https://cli.github.com/manual/gh_installation). Used for `gh secret set` and repo API. |
 | [Convex CLI](https://docs.convex.dev/cli)                           | `bunx convex`   | Root `devDependency` — `bun install`                                                                                                                         |
 | [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/) | `bunx wrangler` | Root `devDependency` — `bun install`                                                                                                                         |
-| [Clerk CLI](https://clerk.com/docs/cli)                             | `bunx clerk`    | Root `devDependency` — `bun install`                                                                                                                         |
 
 Repo-pinned CLIs use the versions in root `package.json`. **`gh` is the exception** — GitHub ships it as a standalone binary (not a supported npm/bun devDependency), so install it once per machine.
 
@@ -108,7 +107,8 @@ Repo-pinned CLIs use the versions in root `package.json`. **`gh` is the exceptio
 
 - [GitHub](https://github.com/) — template repo + `gh auth login`
 - [Convex](https://convex.dev/) — browser login during the Convex setup step
-- [Clerk](https://dashboard.clerk.com/sign-up) — application created during setup (CLI or dashboard)
+- [Resend](https://resend.com/signup) — sends sign-up and password-reset codes (optional in development, needed for production)
+- [Google Cloud](https://console.cloud.google.com/apis/credentials) — optional OAuth client for Google sign-in
 - [Cloudflare](https://dash.cloudflare.com/sign-up) — account before the Cloudflare Pages step (`bunx wrangler login` or API token)
 - **Apex domain** (optional at first) — when set, setup adds the zone on Cloudflare and pauses for DNS confirmation
 
@@ -161,7 +161,7 @@ const env = loadEnv({
 
 Sample schema and handlers: `convex/schema.ts`, `convex/tasks.ts`, `convex/model/tasks.ts`. Auth: `convex/lib/auth.ts`. Env and deployment: [getting-started.md](./getting-started.md) · [convex/README.md](../convex/README.md).
 
-**Client:** `useQuery` / `useConvexClient().mutation` for data; `useClerkContext()` / `useAppAuth()` for auth — not `fetch` + `$effect` polling.
+**Client:** `useQuery` / `useConvexClient().mutation` for data; `useAppAuth()` / `authClient` (`$lib/auth-client`) for auth — not `fetch` + `$effect` polling.
 
 **Unit tests** (`convex-test`, `withIdentity`):
 
@@ -185,7 +185,7 @@ CI: [ci-cd.md](./ci-cd.md#e2e-tests-playwright).
 
 Web specs: `apps/web/tests/*.e2e.ts` via `playwright.config.ts`. Env vars: comments in [apps/web/.env.example](../apps/web/.env.example); base setup in [getting-started.md](./getting-started.md).
 
-1. Set `E2E_USER_EMAIL` and `CLERK_SECRET_KEY` in `apps/web/.env.local`. Run `bun run setup` to provision the Clerk test user and sync repository secrets via `gh`.
+1. Run `bun run setup`. It writes `E2E_USER_EMAIL` (an `e2e.test@…` address), `E2E_USER_PASSWORD` and `E2E_AUTH_PROVISION_SECRET` to `apps/web/.env.local`, enables the dev-only provisioning route on the dev Convex deployment, and syncs repository secrets via `gh`.
 2. Run:
 
 ```bash
@@ -193,7 +193,7 @@ bun run e2e:install
 bun run --filter @repo/web e2e
 ```
 
-`tasks.e2e.ts` signs in via `@clerk/testing` against your **dev** Convex deployment (`PUBLIC_CONVEX_URL` from `bun run dev:convex` — never production). It runs only when E2E env is set; otherwise Playwright runs **UI-only** (`home.e2e.ts`, `routing.e2e.ts`, `accessibility.e2e.ts`). Signed-out suites run in Chromium and Firefox.
+The `auth setup` project creates the test account through the dev-only `/auth/e2e/provision` route, signs in through the dialog and saves the session; `tasks.e2e.ts` reuses it against your **dev** Convex deployment (`PUBLIC_CONVEX_URL` from `bun run dev:convex` — never production). It runs only when E2E env is set; otherwise Playwright runs **UI-only** (`home.e2e.ts`, `routing.e2e.ts`, `accessibility.e2e.ts`). Signed-out suites run in Chromium and Firefox.
 
 **Accessibility:** `accessibility.e2e.ts` in each app runs [axe](https://github.com/dequelabs/axe-core) (WCAG 2.1 A/AA) on the main pages in light and dark themes and fails on any violation. Marketing runs with reduced motion so scroll-reveal sections are scanned in their final colors.
 
@@ -203,7 +203,7 @@ PR CI runs `test:coverage` for every workspace on every pull request (`@repo/web
 
 Re-run `bun run setup` when local setup is complete ([getting-started.md](./getting-started.md)).
 
-CSP on deploys: `packages/config/pages-edge.ts` → `apps/{web,marketing}/build/_headers` — [prompts/security-review.md](../prompts/security-review.md). Marketing allows inline scripts only by the SHA-256 hashes `packages/config/csp-hashes.ts` finds in the built HTML; JSON-LD blocks are data and need none. Web keeps `'unsafe-inline'` while Clerk is the auth provider.
+CSP on deploys: `packages/config/pages-edge.ts` → `apps/{web,marketing}/build/_headers` — [prompts/security-review.md](../prompts/security-review.md). Marketing allows inline scripts only by the SHA-256 hashes `packages/config/csp-hashes.ts` finds in the built HTML; JSON-LD blocks are data and need none. Web does the same for its inline bootstrap script and allows Google Identity Services for One Tap.
 
 ### Visual regression
 

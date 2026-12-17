@@ -1,10 +1,10 @@
 # Getting started
 
-Starter for a product web app (SvelteKit SPA), marketing site (SvelteKit SSG), and Convex backend with Clerk authentication. Shipping and CI are in [ci-cd.md](./ci-cd.md).
+Starter for a product web app (SvelteKit SPA), marketing site (SvelteKit SSG), and Convex backend with Better Auth (running on Convex) for sign-in. Shipping and CI are in [ci-cd.md](./ci-cd.md).
 
-The template includes a todo list (`/tasks`) with **guest and signed-in** access — anonymous Convex JWTs, Clerk upgrade, and CRUD — to prove the full auth stack. Use it as your setup check; extend it via [v1 specs](./spec/v1/README.md) when you build your product.
+The template includes a todo list (`/tasks`) with **guest and signed-in** access — anonymous Convex JWTs, upgrade to a Better Auth account, and CRUD — to prove the full auth stack. Use it as your setup check; extend it via [v1 specs](./spec/v1/README.md) when you build your product.
 
-[Prerequisites](./development.md#prerequisites): Git, Bun, Node, `gh`, plus GitHub, Convex, Clerk, and Cloudflare accounts. An apex domain is optional at first — add one when you are ready for custom hostnames.
+[Prerequisites](./development.md#prerequisites): Git, Bun, Node, `gh`, plus GitHub, Convex, and Cloudflare accounts. Resend (emailed codes) and a Google OAuth client (Google sign-in) are optional in development. An apex domain is optional at first — add one when you are ready for custom hostnames.
 
 ## Local development
 
@@ -28,7 +28,7 @@ Safe to **re-run anytime** (resume after interruptions). Each run re-asks questi
 | **Codegen**    | Convex `_generated/` + optional Convex agent skills + readiness report (**exit 0** = ready for PRs)                                                                                                                                                                      |
 | **GitHub**     | Sync dev CI secrets via `gh` (default **yes** first time) — `PUBLIC_CONVEX_URL`, E2E vars, `CONVEX_DEPLOY_KEY`; one-time labels (`github.syncedLabels`), merge settings (`github.syncedMergeSettings`), and branch ruleset (`github.syncedBranchRules`) on adopted repos |
 | **Cloudflare** | Pages projects, zone, production custom domains, `CLOUDFLARE_*` → `gh`; **registrar nameserver pause** (explicit confirm). Staging on `staging.*.pages.dev` via CI only.                                                                                                 |
-| **Production** | GitHub **`production`** environment — prod Convex + Cloudflare (`release-*`); Clerk Production needs a domain you own (defer in setup if needed).                                                                                                                        |
+| **Production** | GitHub **`production`** environment — prod Convex + Cloudflare (`release-*`); Better Auth on Convex prod; Resend needs a verified sending domain before production sign-ups work.                                                                                        |
 
 Dashboard URLs are printed as clickable links in setup steps — open them directly in your terminal or browser.
 
@@ -44,17 +44,16 @@ Before the Cloudflare Pages step in setup:
 
 Registrar nameserver delegation is the only Cloudflare step that still pauses for explicit confirmation when an apex domain is set.
 
-### 4. Clerk + Convex
+### 4. Better Auth + Convex
 
-After Convex is linked, interactive setup walks through Clerk:
+Better Auth runs inside your Convex deployment (`convex/auth.ts`); there is no separate auth service. After Convex is linked, setup:
 
-1. Create a Clerk application at [dashboard.clerk.com](https://dashboard.clerk.com).
-2. Enable the [Convex integration](https://dashboard.clerk.com/apps/setup/convex) in Clerk.
-3. Setup uploads `CLERK_JWT_ISSUER_DOMAIN` to Convex and Clerk keys to `apps/web/.env.local`.
-4. Enable sign-in methods in the Clerk dashboard — setup automates **Google OAuth + One Tap** credentials when `clerk link` is active (see [setup-automation.md](./setup-automation.md#google-oauth-and-one-tap)); email/password may still need a dashboard toggle for E2E.
-5. With `CLERK_SECRET_KEY` set, setup prints the Convex webhook URL, then prompts for the signing secret (or reads it from `apps/web/.env.local`) and syncs to Convex — [setup-automation.md](./setup-automation.md#clerk-webhook-to-convex-profile-sync).
+1. Sets `SITE_URL` (`http://localhost:3000`) and a generated `BETTER_AUTH_SECRET` on the dev deployment.
+2. Asks for a [Resend](https://resend.com/api-keys) API key and sender (`RESEND_API_KEY`, `EMAIL_FROM`). Optional in development: without them, sign-up codes are not sent (only the E2E account can sign up).
+3. Asks for an optional Google OAuth client (`GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` on Convex, `PUBLIC_GOOGLE_CLIENT_ID` in `apps/web/.env.local`). The redirect URI is `https://<deployment>.convex.site/api/auth/callback/google` — see [setup-automation.md](./setup-automation.md#google-sign-in-and-one-tap).
+4. Creates the guest-session key pair (`ANON_AUTH_*`).
 
-For Playwright tasks E2E: run `bun run setup` to create a Clerk test user and write `E2E_USER_EMAIL` to `apps/web/.env.local`, plus `CLERK_SECRET_KEY` for the testing helper.
+For Playwright tasks E2E, setup also writes `E2E_USER_EMAIL`, `E2E_USER_PASSWORD` and `E2E_AUTH_PROVISION_SECRET` to `apps/web/.env.local` and enables the dev-only provisioning route on Convex.
 
 ### 5. Run and verify the sample app
 
@@ -83,6 +82,6 @@ Resume `bun run setup`, or see [setup-automation.md](./setup-automation.md) for 
 
 ## Next
 
-- [Platform setup (domains, DNS, Clerk)](./environments.md)
+- [Platform setup (domains, DNS, auth)](./environments.md)
 - [Releases](./ci-cd.md#manual-workflows)
-- [Guest auth and tasks (v0)](./spec/v0/cross-cutting.md) — anonymous sessions, env vars, Clerk merge
+- [Guest auth and tasks (v0)](./spec/v0/cross-cutting.md) — anonymous sessions, env vars, guest merge on sign-in

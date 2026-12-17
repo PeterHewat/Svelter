@@ -1,9 +1,9 @@
 /** Shared security headers for Cloudflare Pages `_headers`. */
 
-import { buildWebContentSecurityPolicy } from "./clerk-csp";
 import { cloudflareAnalyticsCspSources } from "./web-analytics";
+import { buildWebContentSecurityPolicy } from "./web-csp";
 
-/** Default web CSP (staging/dev Clerk hosts via `*.clerk.accounts.dev` wildcards). */
+/** Web CSP without inline-script hashes (tests and docs; builds pass hashes). */
 export const WEB_CONTENT_SECURITY_POLICY = buildWebContentSecurityPolicy();
 
 const BASE_SECURITY_HEADERS = [
@@ -23,11 +23,11 @@ export const MARKETING_INIT_CACHE_CONTROL =
 /**
  * Cloudflare Pages `_headers` body for the product web SPA.
  *
- * @param options.clerkFapiOrigin - Clerk Frontend API origin for production custom domains
+ * @param options.scriptHashes - Inline script SHA-256 sources from the build output
  * @param options.analyticsToken - Cloudflare Web Analytics token, when enabled
  */
 export function webPagesHeadersFile(options?: {
-  clerkFapiOrigin?: string | null;
+  scriptHashes?: readonly string[];
   analyticsToken?: string | null;
 }): string {
   const csp = buildWebContentSecurityPolicy(options);

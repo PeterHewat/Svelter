@@ -8,7 +8,7 @@ import {
  * One-line note that setup automates Cloudflare DNS (not manual CNAMEs at registrar).
  */
 export function cloudflareDnsAutomationNote(): string {
-  return "Setup creates Pages and Clerk DNS records in Cloudflare automatically — do not add CNAMEs at your registrar; only point nameservers to Cloudflare when prompted";
+  return "Setup creates the Pages DNS records in Cloudflare automatically — do not add CNAMEs at your registrar; only point nameservers to Cloudflare when prompted";
 }
 
 /**

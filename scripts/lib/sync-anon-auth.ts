@@ -34,7 +34,6 @@ export function convexSiteUrlFromCloudUrl(convexCloudUrl: string): string {
  * Generates RS256 key material and JWKS data URI for anonymous Convex auth.
  */
 export async function generateAnonymousAuthMaterial(): Promise<{
-  issuer: string;
   privateKeyPem: string;
   jwksDataUri: string;
 }> {
@@ -51,7 +50,6 @@ export async function generateAnonymousAuthMaterial(): Promise<{
   const privateKeyPem = await exportPKCS8(privateKey);
 
   return {
-    issuer: "",
     privateKeyPem,
     jwksDataUri,
   };
@@ -80,8 +78,7 @@ export async function syncAnonymousAuthEnv(
     return unchanged;
   }
 
-  const issuer = convexSiteUrlFromCloudUrl(convexUrl);
-  const existingIssuer = await getConvexEnvVar(root, "ANON_AUTH_ISSUER", prod);
+  // The issuer is derived from CONVEX_SITE_URL in `convex/lib/anon_issuer.ts`.
   const existingJwks = await getConvexEnvVar(root, "ANON_AUTH_JWKS", prod);
   const existingPrivateKey = await getConvexEnvVar(
     root,
@@ -89,40 +86,18 @@ export async function syncAnonymousAuthEnv(
     prod,
   );
 
-  if (existingIssuer === issuer && existingJwks && existingPrivateKey) {
+  if (existingJwks && existingPrivateKey) {
     return { configured: true, changed: false };
   }
 
+  // Both halves come from one key pair, so replace them together.
   const material = await generateAnonymousAuthMaterial();
   let changed = false;
-
-  if (existingIssuer !== issuer) {
-    const { ok } = await setConvexEnvVar(
-      root,
-      "ANON_AUTH_ISSUER",
-      issuer,
-      prod,
-    );
-    changed = changed || ok;
-  }
-
-  if (!existingJwks) {
-    const { ok } = await setConvexEnvVar(
-      root,
-      "ANON_AUTH_JWKS",
-      material.jwksDataUri,
-      prod,
-    );
-    changed = changed || ok;
-  }
-
-  if (!existingPrivateKey) {
-    const { ok } = await setConvexEnvVar(
-      root,
-      "ANON_AUTH_PRIVATE_KEY",
-      material.privateKeyPem,
-      prod,
-    );
+  for (const [name, value] of [
+    ["ANON_AUTH_JWKS", material.jwksDataUri],
+    ["ANON_AUTH_PRIVATE_KEY", material.privateKeyPem],
+  ] as const) {
+    const { ok } = await setConvexEnvVar(root, name, value, prod);
     changed = changed || ok;
   }
 

@@ -158,7 +158,7 @@ export const marketingContent = {
       },
       {
         title: "Connect your stack",
-        body: "Wire Clerk auth, Convex backend, and your product routes using the included template.",
+        body: "Wire Better Auth, the Convex backend, and your product routes using the included template.",
       },
       {
         title: "Ship to production",
@@ -176,10 +176,10 @@ export const marketingContent = {
     {
       slug: "auth-and-data",
       title: "Auth and realtime data",
-      body: "The template wires Clerk and Convex so your product app gets authentication, org switching, and realtime data without a custom API layer. Marketing pages stay static — only the product SPA talks to Convex.",
+      body: "The template wires Better Auth and Convex so your product app gets authentication and realtime data without a custom API layer or a separate auth vendor. Marketing pages stay static — only the product SPA talks to Convex.",
       imageLabel: "Auth and tasks demo",
       bullets: [
-        "Clerk sign-up, sign-in, and organization switcher",
+        "Email and password, emailed codes, and Google sign-in, stored in Convex",
         "Convex queries and mutations with end-to-end types",
         "Marketing site remains prerendered with no backend runtime",
       ],
@@ -303,7 +303,7 @@ export const marketingContent = {
     {
       question: "Do I need a credit card to start?",
       answer:
-        "No. Marketing links open the product app. Sign-up, billing, and upgrades happen in-app via Clerk when users choose.",
+        "No. Marketing links open the product app. Sign-up, billing, and upgrades happen in-app when users choose.",
     },
     {
       question: "Can I use my own domain?",
@@ -385,9 +385,9 @@ export const marketingContent = {
         "Security and compliance copy for your buyers. Replace the subprocessors table and policies before launch.",
       subprocessors: [
         {
-          name: "Clerk",
-          purpose: "Authentication",
-          location: "Europe",
+          name: "Resend",
+          purpose: "Sign-in and password-reset emails",
+          location: "United States",
         },
         {
           name: "Convex",

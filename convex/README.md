@@ -5,34 +5,45 @@ Backend for the web app. Setup: [docs/getting-started.md](../docs/getting-starte
 ```text
 convex/
   schema.ts        # users + tasks tables (starter — extend for your domain)
-  auth.config.ts   # Clerk JWT + optional anonymous (customJwt) providers
-  http.ts          # HTTP actions: /auth/anonymous, /clerk-webhook
-  crons.ts         # Scheduled jobs (empty starter)
+  convex.config.ts # components: betterAuth, rateLimiter
+  auth.ts          # Better Auth: email + password, emailed codes, Google, JWT for Convex
+  auth.config.ts   # Better Auth JWT + optional anonymous (customJwt) providers
+  emails.ts        # Resend delivery for verification / password-reset codes
+  http.ts          # HTTP actions: Better Auth routes (/api/auth/*), /auth/anonymous, dev-only E2E provisioning
+  crons.ts         # Scheduled jobs
   tasks.ts         # sample — list/create/update/remove (delete with the tasks slice)
-  users.ts         # accountStatus, Clerk sync, anonymous + guest-merge mutations
+  users.ts         # accountStatus, profile sync from Better Auth, anonymous + guest-merge mutations
+  e2e_auth.ts      # dev-only helpers for the Playwright account
   lib/
-    auth.ts            # requireIdentity / requireUser / requireGuestStatus
+    auth.ts            # requireIdentity / requireUser / requireGuestStatus (re-checks the Better Auth session)
     anon_auth.ts       # anonymous JWT subject / issuer helpers
+    anon_issuer.ts     # guest JWT issuer (`<CONVEX_SITE_URL>/anonymous`)
     anonymous_session.ts # mints guest JWTs (RS256 via jose) for the HTTP action
-    env.ts             # requireEnv — dashboard env (CLERK_JWT_ISSUER_DOMAIN, ANON_AUTH_*)
+    better_auth_rate_limit.ts # Better Auth rate-limit rules (stored in Convex)
+    trusted_origins.ts # browser origins Better Auth accepts (from SITE_URL)
+    env.ts             # requireEnv — dashboard env
     validation.ts       # task title/description length limits
     constants.ts       # task quotas, JWT audience, anon id prefix
   model/
     tasks.ts          # owned-task loading, build/patch, completion filter
-    users.ts          # user lookup/create, Clerk profile sync, guest detection
+    users.ts          # user lookup/create, profile mapping from Better Auth, guest detection
+    user_deletion.ts  # deletes a user's rows when the account is deleted
   _test.setup.ts      # convex-test module glob (excludes tests + _generated)
   *.test.ts           # convex-test suites (vitest)
 ```
 
-Env (Convex dashboard, per deployment — dev and production each need their own `ANON_AUTH_*` values; `bun run setup` syncs both):
+Env (Convex dashboard, per deployment — dev and production each need their own values; `bun run setup` syncs both):
 
-| Variable                       | Purpose                                             |
-| ------------------------------ | --------------------------------------------------- |
-| `CLERK_JWT_ISSUER_DOMAIN`      | Clerk Frontend API URL (JWT issuer)                 |
-| `CLERK_WEBHOOK_SIGNING_SECRET` | Clerk webhook → `user.*` profile sync               |
-| `ANON_AUTH_ISSUER`             | Deployment `.convex.site` origin (guest JWT issuer) |
-| `ANON_AUTH_JWKS`               | Base64 data URI JWKS for the guest key pair         |
-| `ANON_AUTH_PRIVATE_KEY`        | PEM RS256 private key (HTTP action signing only)    |
+| Variable                                                  | Purpose                                                                                    |
+| --------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `SITE_URL`                                                | Web app origin (`http://localhost:3000` on dev); Better Auth trusts it and redirects to it |
+| `BETTER_AUTH_SECRET`                                      | Signs Better Auth sessions and tokens (random, 32 bytes)                                   |
+| `RESEND_API_KEY`, `EMAIL_FROM`                            | Sends verification and password-reset codes (required on production)                       |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`                | Optional Google sign-in                                                                    |
+| `PAGES_WEB_PROJECT`                                       | Dev only: trusts the staging Pages origin                                                  |
+| `E2E_AUTH_PROVISION_ENABLED`, `E2E_AUTH_PROVISION_SECRET` | Dev only: lets Playwright create its verified test account                                 |
+| `ANON_AUTH_JWKS`                                          | Base64 data URI JWKS for the guest key pair                                                |
+| `ANON_AUTH_PRIVATE_KEY`                                   | PEM RS256 private key (HTTP action signing only)                                           |
 
 ## Scheduled cleanup
 
@@ -51,4 +62,4 @@ Env (Convex dashboard, per deployment — dev and production each need their own
 
 For breaking changes, use a widen → migrate → narrow rollout ([Convex schema guide](https://docs.convex.dev/database/schemas)). After `bun run setup`, the **convex-migration-helper** agent skill (under `.agents/skills/`) documents zero-downtime patterns with `@convex-dev/migrations`.
 
-[Convex docs](https://docs.convex.dev/) · [Clerk + Convex](https://docs.convex.dev/auth/clerk)
+[Convex docs](https://docs.convex.dev/) · [Better Auth + Convex](https://labs.convex.dev/better-auth)

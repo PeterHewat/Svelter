@@ -77,8 +77,6 @@ apps/marketing/static/init.js
 # Setup-local metadata (template repo ignores setup.json; adopted repos un-ignore via setup)
 .svelter/setup.json
 .svelter/*.env
-.svelter/clerk-*.zone
-clerk-*.zone
 
 # Agent skills installed by setup (Convex: `bunx convex ai-files install`)
 .agents/skills/convex*
@@ -93,6 +91,7 @@ skills-lock.json
 test-results/
 coverage/
 playwright-report/
+playwright/.auth/
 .vitest-reports/
 
 # SSL certificates

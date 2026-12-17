@@ -1,5 +1,4 @@
 /* eslint-disable no-console -- CLI output */
-import { CLERK_DASHBOARD } from "./platform-urls";
 import type { SetupConfig } from "./setup-config";
 import { assessSetupFollowUps } from "./setup-pipeline-status";
 
@@ -50,12 +49,12 @@ export type SetupStackSummaryInput = {
 export function printSetupStackSummary(input: SetupStackSummaryInput): void {
   console.log("\nSetup stack summary");
   console.log(
-    "  Development — Clerk pk_test_ + Convex dev in apps/web/.env.local; repo GitHub secrets for PR CI and staging",
+    "  Development — Convex dev + Better Auth in apps/web/.env.local; repo GitHub secrets for PR CI and staging",
   );
 
   if (input.productionSecretsSynced) {
     console.log(
-      "  Production — GitHub `production` environment has Convex prod URL, deploy key, and Clerk pk_live_",
+      "  Production — GitHub `production` environment has Convex prod URL and deploy key; Better Auth set on Convex prod",
     );
     if (
       input.hasApex &&
@@ -77,21 +76,11 @@ export function printSetupStackSummary(input: SetupStackSummaryInput): void {
     return;
   }
 
-  if (input.hasApex) {
-    console.log(
-      "  Production — incomplete (setup paused or Clerk/Cloudflare step not finished); re-run `bun run setup`",
-    );
-    console.log(
-      "  Release web sign-in needs pk_live_ synced — staging on main still uses Development keys",
-    );
-    return;
-  }
-
   console.log(
-    "  Production — partial: Convex prod + Pages may be synced; Clerk Production deferred (no apex domain)",
+    "  Production — incomplete (setup paused, or Better Auth / Cloudflare step not finished); re-run `bun run setup`",
   );
   console.log(
-    "  Add an apex domain in setup for pk_live_ and custom production sign-in",
+    "  Release sign-in needs Better Auth (and Resend) on Convex prod — staging on main uses the dev deployment",
   );
 }
 
@@ -113,14 +102,4 @@ export function printSetupFollowUps(config: SetupConfig | null): void {
       console.log(`  • ${step}`);
     }
   }
-}
-
-/**
- * Prefix for Clerk dashboard manual steps so Development vs Production is explicit.
- *
- * @param stack - Clerk instance to use in the dashboard
- */
-export function clerkDashboardInstanceStep(stack: SetupStack): string {
-  const instance = stack === "development" ? "Development" : "Production";
-  return `Clerk dashboard (${CLERK_DASHBOARD}) — select **${instance}** in the instance switcher (top bar)`;
 }

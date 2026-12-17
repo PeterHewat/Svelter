@@ -11,7 +11,7 @@
   } from "@repo/utils/cross-app-prefs";
   import { initializeTheme, useThemeStore } from "@repo/utils/theme";
   import { onMount } from "svelte";
-  import ClerkDeferredLayout from "#lib/components/clerk-deferred-layout.svelte";
+  import AuthDeferredLayout from "#lib/components/auth-deferred-layout.svelte";
   import AppHeader from "#lib/components/app-header.svelte";
   import { isAuthEnabled } from "#lib/backend.ts";
   import {
@@ -72,14 +72,10 @@
   <title>{PRODUCT_NAME}</title>
 </svelte:head>
 
-{#if isAuthEnabled() && env.clerkPublishableKey}
-  <ClerkDeferredLayout
-    publishableKey={env.clerkPublishableKey}
-    {copyright}
-    marketingHomeHref={marketingHomeUrl}
-  >
+{#if isAuthEnabled()}
+  <AuthDeferredLayout {copyright} marketingHomeHref={marketingHomeUrl}>
     {@render children()}
-  </ClerkDeferredLayout>
+  </AuthDeferredLayout>
 {:else}
   <div class="flex min-h-screen flex-col">
     <AppHeader mode="anonymous" />

@@ -56,7 +56,7 @@ async function runConvexDevOnce(
  * Whether `convex dev --once` linked a deployment even when the command exited non-zero.
  *
  * On first link, Convex often provisions the dev deployment and writes `.env.local`
- * before failing the push because `CLERK_JWT_ISSUER_DOMAIN` is not set yet.
+ * before failing the push because an auth variable is not set yet.
  *
  * @param root - Repository root
  */
@@ -72,7 +72,7 @@ export function convexLinkedAfterDevOnce(root: string): boolean {
 function logDeferredConvexPush(exitCode: number): void {
   if (exitCode !== 0) {
     console.log(
-      "○ Convex deployment linked — Clerk issuer sync and function push continue in setup",
+      "○ Convex deployment linked — auth env sync and function push continue in setup",
     );
   }
 }
@@ -144,7 +144,7 @@ export type EnsureConvexLinkedOptions = {
 
 export type EnsureConvexLinkedResult = {
   linked: boolean;
-  /** Function push failed during link (e.g. missing `CLERK_JWT_ISSUER_DOMAIN`) but deployment exists. */
+  /** Function push failed during link (e.g. a missing auth variable) but deployment exists. */
   pushDeferred: boolean;
 };
 
@@ -244,7 +244,7 @@ export async function ensureConvexLinkedInteractive(
 }
 
 /**
- * Pushes Convex functions after dashboard env vars change (e.g. CLERK_JWT_ISSUER_DOMAIN).
+ * Pushes Convex functions after dashboard env vars change (e.g. BETTER_AUTH_SECRET).
  *
  * @param root - Repository root
  */

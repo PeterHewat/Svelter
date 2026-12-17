@@ -21,7 +21,7 @@ test.describe("Routing", () => {
     await page.goto("/login");
     await expect(page).toHaveURL("/");
     const dialog = page.getByRole("dialog");
-    // Clerk loads lazily after /login redirects home.
+    // The auth shell loads lazily after /login redirects home.
     await expect(dialog).toBeVisible({ timeout: 15_000 });
     await expect(
       dialog.getByRole("heading", { name: /sign in/i }),

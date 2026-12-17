@@ -6,7 +6,7 @@ Accepted — 2026-06-17
 
 ## Context
 
-Svelter serves two static surfaces: a **product web SPA shell** (`apps/web`, `adapter-static` + `index.html` fallback) and a **marketing SSG** (`apps/marketing`, full prerender). **Convex** and **Clerk** run outside the host. The template needs:
+Svelter serves two static surfaces: a **product web SPA shell** (`apps/web`, `adapter-static` + `index.html` fallback) and a **marketing SSG** (`apps/marketing`, full prerender). **Convex** (with Better Auth on it) runs outside the host. The template needs:
 
 - **Staging** on `staging.{project}.pages.dev` when `main` merges
 - **Production** on apex + `www` when a `release-*` tag ships

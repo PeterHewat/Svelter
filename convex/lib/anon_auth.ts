@@ -1,12 +1,19 @@
 import type { UserIdentity } from "convex/server";
+import { anonAuthIssuer } from "./anon_issuer";
 import { ANON_USER_ID_PREFIX } from "./constants";
 import { requireEnv } from "./env";
 
 /**
- * Issuer URL for anonymous JWTs (the deployment `.convex.site` origin).
+ * Issuer URL for anonymous JWTs (`{CONVEX_SITE_URL}/anonymous`).
+ *
+ * @throws Error outside a Convex deployment
  */
 export function getAnonAuthIssuer(): string {
-  return requireEnv("ANON_AUTH_ISSUER");
+  const issuer = anonAuthIssuer();
+  if (!issuer) {
+    throw new Error("CONVEX_SITE_URL is not set");
+  }
+  return issuer;
 }
 
 /**
@@ -33,10 +40,10 @@ export function isAnonymousSubject(subject: string): boolean {
 
 /**
  * @param identity - Validated Convex user identity
- * @returns True when the caller is an anonymous guest (not Clerk)
+ * @returns True when the caller is an anonymous guest (not Better Auth)
  */
 export function isAnonymousIdentity(identity: UserIdentity): boolean {
-  const anonIssuer = process.env.ANON_AUTH_ISSUER?.trim();
+  const anonIssuer = anonAuthIssuer();
   if (anonIssuer && identity.issuer === anonIssuer) {
     return true;
   }

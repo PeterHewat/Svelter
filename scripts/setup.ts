@@ -12,16 +12,14 @@ import { resolve } from "node:path";
 import { hasApexDomain } from "../packages/config/validate-domain";
 import { ensureAgentLinks } from "./lib/agent-links";
 import {
-  clerkSkillsInstallCommand,
   cloudflareSkillsInstallCommand,
-  runClerkAgentSkillsIfNeeded,
   runCloudflareAgentSkillsIfNeeded,
   runConvexAgentSkillsIfNeeded,
 } from "./lib/agent-skills";
 import { applyIdentity, resolveGitHubRepo } from "./lib/apply-identity";
 import { bootstrapCiSecrets } from "./lib/bootstrap-ci";
 import { bootstrapCloudflare } from "./lib/bootstrap-cloudflare";
-import { bootstrapConvexClerk } from "./lib/bootstrap-convex-clerk";
+import { bootstrapConvexAuth } from "./lib/bootstrap-convex-auth";
 import { bootstrapGithubLabels } from "./lib/bootstrap-github-labels";
 import { bootstrapGithubRepoPolicy } from "./lib/bootstrap-github-repo-policy";
 import { bootstrapProduction } from "./lib/bootstrap-production";
@@ -220,7 +218,7 @@ async function main(): Promise<void> {
   }
 
   if (setupConfig) {
-    await bootstrapConvexClerk(root, setupConfig, interactive, cliContext);
+    await bootstrapConvexAuth(root, setupConfig, interactive, cliContext);
   }
 
   const generateCode = await runGenerate();
@@ -235,13 +233,6 @@ async function main(): Promise<void> {
   if (convexSkillsCode !== 0) {
     console.warn(
       "○ Convex agent skills install/update failed (optional). Retry: bunx convex ai-files update",
-    );
-  }
-
-  const clerkSkillsCode = await runClerkAgentSkillsIfNeeded(root);
-  if (clerkSkillsCode !== 0) {
-    console.warn(
-      `○ Clerk agent skills not installed (optional). Retry: ${clerkSkillsInstallCommand()}`,
     );
   }
 

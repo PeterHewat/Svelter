@@ -13,10 +13,11 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@convex-dev/better-auth": "catalog:",
     "@convex-dev/rate-limiter": "^0.4.3",
+    "better-auth": "catalog:",
     "convex": "catalog:",
-    "jose": "catalog:",
-    "standardwebhooks": "^1.4.2"
+    "jose": "catalog:"
   },
   "devDependencies": {
     "@edge-runtime/vm": "^5.0.0",

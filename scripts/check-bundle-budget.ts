@@ -11,12 +11,12 @@ import {
 
 /**
  * Gzip JavaScript budgets per app, about 10% above what the build measured
- * when they were set (2026-12-16: web 66.3 KiB initial, 654.2 KiB total with
- * the lazy Clerk chunks; marketing 6.2 KiB, all of it initial). Raise one only
+ * when they were set (2026-12-17: web 67.8 KiB initial, 144.1 KiB total with
+ * the lazy Better Auth shell; marketing 6.2 KiB, all of it initial). Raise one only
  * in the PR that needs it, with a note here saying what the new bytes are for.
  */
 const budgets = {
-  web: { initialGzipKiB: 75, totalGzipKiB: 720 },
+  web: { initialGzipKiB: 75, totalGzipKiB: 160 },
   marketing: { initialGzipKiB: 7, totalGzipKiB: 7 },
 } satisfies Record<string, JsBudget>;
 const app = Bun.argv[2];

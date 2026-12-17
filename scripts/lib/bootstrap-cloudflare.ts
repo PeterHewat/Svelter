@@ -1,7 +1,6 @@
 /* eslint-disable no-console -- CLI wizard */
 import { deriveProductionHostnames } from "../../packages/config/hostnames";
 import { hasApexDomain } from "../../packages/config/validate-domain";
-import { readClerkProductionSecretKey } from "./clerk-web-env";
 import {
   syncApexDnsForHosting,
   trySyncApexDnsToCloudflare,
@@ -273,7 +272,6 @@ async function configureApexHosting(
     zone.name,
     webProject,
     marketingProject,
-    readClerkProductionSecretKey(root),
   );
 
   let ok = dnsOk;

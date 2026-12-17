@@ -12,9 +12,7 @@
     }
 
     const redirect = page.url.searchParams.get("redirect");
-    openAuthModal(redirect && redirect.startsWith("/") ? redirect : undefined, {
-      skipOneTap: true,
-    });
+    openAuthModal(redirect ?? undefined);
     void goto("/", { replace: true });
   });
 </script>

@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { buildWebContentSecurityPolicy } from "./clerk-csp";
 import { buildMarketingContentSecurityPolicy } from "./pages-edge";
 import {
   cloudflareAnalyticsToken,
   cloudflareBeaconConfig,
 } from "./web-analytics";
+import { buildWebContentSecurityPolicy } from "./web-csp";
 
 const token = "0123456789abcdef0123456789abcdef";
 

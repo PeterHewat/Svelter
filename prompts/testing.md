@@ -8,7 +8,7 @@ Create comprehensive tests for this code covering:
 - **Edge Cases**: Error conditions, boundary values, and failure scenarios
 - **User Interactions**: Form submissions, clicks, navigation, and state changes
 - **API Interactions**: Mock Convex queries/mutations and test data handling
-- **Authentication**: Test auth flows with Clerk (sign-in, protected routes, sign-out)
+- **Authentication**: Test auth flows with Better Auth (sign-up, email verification, sign-in, protected routes, sign-out)
 - **Responsive Design**: Test UI across different screen sizes
 - **Accessibility**: Test keyboard navigation and screen reader compatibility
 - **Performance**: Test loading states and performance characteristics

@@ -1,4 +1,3 @@
-import { webDevOrigin } from "./dev-ports";
 import { normalizeApexDomainInput } from "./validate-domain";
 
 /** Wrangler `--branch` label for staging preview deployments. */
@@ -86,31 +85,4 @@ export function pagesOrigin(
       ? pagesStagingHostname(projectName, branch)
       : pagesProductionHostname(projectName);
   return `https://${hostname}`;
-}
-
-/**
- * Clerk Production `allowed_origins` for `*.pages.dev` and optional apex web domain.
- *
- * @param webProject - Web Pages project name
- * @param apexDomain - Optional apex for custom production domain
- */
-export function clerkProductionOrigins(
-  webProject: string,
-  apexDomain?: string,
-): string[] {
-  const origins = [`https://${pagesProductionHostname(webProject)}`];
-  if (apexDomain?.trim()) {
-    const { webProduction } = deriveProductionHostnames(apexDomain);
-    origins.push(`https://${webProduction}`);
-  }
-  return origins;
-}
-
-/**
- * Clerk Development `allowed_origins` for local dev and deployed staging web.
- *
- * @param webProject - Web Pages project name
- */
-export function clerkDevelopmentOrigins(webProject: string): string[] {
-  return [webDevOrigin, `https://${pagesStagingHostname(webProject)}`];
 }

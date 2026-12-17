@@ -10,12 +10,9 @@ export function isBackendEnabled(): boolean {
 }
 
 /**
- * Whether Clerk + Convex are configured for sign-in.
+ * Whether sign-in is available. Better Auth runs on the Convex deployment, so
+ * this is true whenever Convex is configured.
  */
 export function isAuthEnabled(): boolean {
-  const { convexUrl, clerkPublishableKey } = loadWebEnv();
-  return (
-    Boolean(convexUrl && !isPlaceholderEnvValue(convexUrl)) &&
-    Boolean(clerkPublishableKey && !isPlaceholderEnvValue(clerkPublishableKey))
-  );
+  return isBackendEnabled();
 }

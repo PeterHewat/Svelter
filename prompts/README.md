@@ -48,7 +48,7 @@ Use these prompts to establish consistent development standards across your team
 
 - **Svelte 5** runes and component patterns
 - **Convex** data fetching with `convex-svelte` `useQuery` / mutations
-- **Clerk** via `svelte-clerk` + Convex JWT (`convex/auth.config.ts`)
+- **Better Auth** on Convex (`@convex-dev/better-auth`, `convex/auth.ts`) + Convex JWT (`convex/auth.config.ts`)
 - **TypeScript** strict typing and validation
 - **Tailwind** with `cn()` utility patterns
 - **Monorepo** structure and organization

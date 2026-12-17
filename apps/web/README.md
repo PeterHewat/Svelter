@@ -1,6 +1,6 @@
 # @repo/web
 
-SvelteKit **SPA** product app (`adapter-static`, `ssr: false`, `index.html` fallback). Convex and Clerk run in the browser; the static shell is served from CDN. Locales load on demand via `@repo/utils/i18n`. Auth is optional until `PUBLIC_CONVEX_URL` and `PUBLIC_CLERK_PUBLISHABLE_KEY` are set (`apps/web/.env.local`).
+SvelteKit **SPA** product app (`adapter-static`, `ssr: false`, `index.html` fallback). Convex and the Better Auth client run in the browser; Better Auth itself runs on Convex. The static shell is served from CDN. Locales load on demand via `@repo/utils/i18n`. Auth is optional until `PUBLIC_CONVEX_URL` is set (`apps/web/.env.local`); `PUBLIC_GOOGLE_CLIENT_ID` adds Google sign-in and One Tap.
 
 ## Dev
 

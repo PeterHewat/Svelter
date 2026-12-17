@@ -6,7 +6,7 @@ Implement this feature following these guidelines:
 - **Component Design**: Create reusable, composable components using our design system
 - **Data Flow**: Use `convex-svelte` `useQuery` / `useConvexClient().mutation` — not `fetch` / `useEffect` for server state
 - **State Management**: Use Convex for server state; local UI state with Svelte 5 runes (`$state`, `$derived`)
-- **Authentication**: Integrate with Clerk via `svelte-clerk`; protect routes with auth gates where needed
+- **Authentication**: Use `useAppAuth()` / `authClient` (Better Auth); protect routes with auth gates where needed
 - **Styling**: Use Tailwind with our `cn()` utility for class merging
 - **Type Safety**: Strict TypeScript, use Convex schema validation with `v.object({})`
 - **Error Handling**: Proper error states, loading states, and user feedback

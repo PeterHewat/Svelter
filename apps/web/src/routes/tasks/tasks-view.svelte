@@ -6,7 +6,7 @@
   import { focusRing } from "@repo/utils/focus";
   import { useConvexClient, useQuery } from "convex-svelte";
   import { openAuthModal } from "#lib/auth-ui.svelte.ts";
-  import { convexAuthReady } from "#lib/convex-clerk-ready.svelte.ts";
+  import { convexAuthReady } from "#lib/convex-auth-ready.svelte.ts";
   import { useTranslation } from "#lib/i18n.ts";
 
   const { t } = useTranslation();
@@ -49,7 +49,7 @@
   }
 
   function handleSignUp() {
-    openAuthModal("/tasks", { skipOneTap: true });
+    openAuthModal("/tasks", { view: "sign-up" });
   }
 
   const tasks = $derived(tasksQuery.data);

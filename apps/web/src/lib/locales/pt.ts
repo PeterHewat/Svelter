@@ -44,29 +44,47 @@ const pt: TranslationDictionary = {
     email: "E-mail",
     password: "Palavra-passe",
     google: "Continuar com Google",
-    tabsLabel: "Iniciar sessão ou registar",
-    signInTab: "Iniciar sessão",
-    signUpTab: "Registar",
     signInTitle: "Iniciar sessão",
     signUpTitle: "Criar conta",
     or: "ou",
     noAccount: "Não tem conta?",
     hasAccount: "Já tem conta?",
+    name: "Nome",
+    newPassword: "Nova senha",
+    code: "Código",
+    verifyTitle: "Verifique seu e-mail",
+    verifyBody: "Digite o código que enviamos para {{email}}.",
+    verifySubmit: "Verificar e-mail",
+    resendCode: "Enviar um novo código",
+    codeSent: "Um novo código está a caminho.",
+    forgotPassword: "Esqueceu a senha?",
+    forgotTitle: "Redefinir senha",
+    forgotBody: "Enviaremos um código por e-mail para redefinir sua senha.",
+    sendCode: "Enviar código",
+    resetTitle: "Escolha uma nova senha",
+    resetBody: "Digite o código enviado para {{email}} e uma nova senha.",
+    resetSubmit: "Redefinir senha",
+    backToSignIn: "Voltar para entrar",
+    passwordHint: "Pelo menos 8 caracteres.",
+    pending: "Aguarde…",
+    account: "Conta",
+    accountMenu: "Menu da conta",
     errors: {
+      invalidCode: "O código está incorreto ou expirou.",
+      tooManyRequests:
+        "Muitas tentativas. Aguarde um minuto e tente novamente.",
+      weakPassword: "Use pelo menos 8 caracteres.",
       invalidCredentials: "E-mail ou palavra-passe inválidos.",
-      accountNotFound: "Não existe conta com este e-mail. Tente registar-se.",
       accountExists:
         "Já existe uma conta com este e-mail. Tente iniciar sessão.",
       generic: "Falha ao iniciar sessão. Tente novamente.",
-      serverNotConfigured:
-        "A autenticação não está configurada. Execute bun run setup para Clerk + Convex.",
     },
   },
   home: {
     title: PRODUCT_NAME,
     introBeforeSetup: "Esta é a app web de produto. Após concluir ",
     introAfterSetup:
-      ", Convex e Clerk devem estar ligados. Use-a como exemplo inicial e substitua esta demo pelo seu próprio projeto.",
+      ", Convex e Better Auth devem estar ligados. Use-a como exemplo inicial e substitua esta demo pelo seu próprio projeto.",
     tasksNote:
       " permite verificar se o backend está ligado corretamente. Funciona sem sessão (limite convidado: 3 tarefas). Inicie sessão para fundir tarefas convidado na sua conta.",
     userNote: " mostra o seu perfil Convex.",
@@ -75,11 +93,11 @@ const pt: TranslationDictionary = {
   backend: {
     setupTitle: "Concluir configuração na nuvem",
     setupBody:
-      "Ligue o Convex e configure o Clerk para a demo de tarefas. Siga os passos abaixo e depois execute bun run dev:convex e bun run dev:web em terminais separados.",
+      "Ligue o Convex e configure o Better Auth para a demo de tarefas. Siga os passos abaixo e depois execute bun run dev:convex e bun run dev:web em terminais separados.",
     stepConvex:
       "Execute bun run setup para ligar o Convex e sincronizar PUBLIC_CONVEX_URL",
     stepAuth:
-      "Execute bun run setup para configurar o Clerk (chave pública + emissor Convex)",
+      "Execute bun run setup para configurar o Better Auth (segredo, URL do site e e-mail)",
     stepEnv: "Consulte docs/getting-started.md neste repositório",
     setupGuide: "Guia completo: docs/getting-started.md neste repositório",
     backHome: "Voltar ao início",
@@ -109,6 +127,21 @@ const pt: TranslationDictionary = {
     exportDataHint: "Salva seu perfil e suas tarefas em um arquivo JSON.",
     exportDataPending: "Preparando seus dados…",
     exportDataFailed: "Não foi possível exportar seus dados. Tente novamente.",
+    profileTitle: "Perfil",
+    saved: "Salvo.",
+    currentPassword: "Senha atual",
+    changePassword: "Alterar senha",
+    passwordChanged:
+      "Senha alterada. Os outros dispositivos foram desconectados.",
+    sessionTitle: "Sessão",
+    deleteTitle: "Excluir conta",
+    deleteHint:
+      "Exclui sua conta e todas as suas tarefas. Não é possível desfazer.",
+    deleteButton: "Excluir conta…",
+    deleteConfirm: "Sim, excluir minha conta",
+    deleteFailed:
+      "Não foi possível excluir sua conta. Saia, entre novamente e tente outra vez.",
+    actionFailed: "Algo deu errado. Tente novamente.",
   },
   footer: {
     copyright: "© {{year}} {{name}}",

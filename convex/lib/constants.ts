@@ -4,7 +4,7 @@ export const ANONYMOUS_TASK_LIMIT = 3;
 /** Maximum tasks a signed-in user may create in the demo. */
 export const SIGNED_IN_TASK_LIMIT = 10;
 
-/** JWT audience for anonymous and Clerk Convex tokens. */
+/** JWT audience for anonymous and Better Auth Convex tokens. */
 export const CONVEX_JWT_AUDIENCE = "convex";
 
 /** Guests idle this long are deleted with their tasks by the daily purge. */

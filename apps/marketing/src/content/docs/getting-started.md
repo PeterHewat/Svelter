@@ -10,7 +10,7 @@ Welcome to the template. This guide walks through a local setup with Bun.
 
 - [Bun](https://bun.sh) installed
 - A [Convex](https://convex.dev) account (for the product app backend)
-- A [Clerk](https://clerk.com) application (for authentication)
+- A [Resend](https://resend.com) account (for sign-in and password-reset emails; optional for local development)
 
 ## Install
 
@@ -31,7 +31,7 @@ bun run dev:web       # product app — http://localhost:3000
 bun run dev:marketing # marketing site — http://localhost:3001
 ```
 
-Sign up through the product app to verify Clerk and Convex are wired correctly.
+Sign up through the product app to verify sign-in and Convex are wired correctly.
 
 ## Next steps
 

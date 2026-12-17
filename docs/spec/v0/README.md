@@ -15,7 +15,7 @@ Read [cross-cutting.md](./cross-cutting.md) first for auth, env, and data model.
 ### Product app
 
 - [x] `/tasks` CRUD with auth and ownership checks
-- [x] `/login` with Clerk (`SignIn` modal)
+- [x] `/login` with Better Auth (sign-in dialog)
 - [x] Degraded mode without env (home + setup instructions)
 - [x] Vitest + Playwright coverage for shell UI
 - [x] Theme + EN i18n shell at demo level — [shell.md](./shell.md)
@@ -28,7 +28,7 @@ Read [cross-cutting.md](./cross-cutting.md) first for auth, env, and data model.
 
 | Epic               | Spec                           | Matrix status | Notes                                                 |
 | ------------------ | ------------------------------ | ------------- | ----------------------------------------------------- |
-| Sample tasks       | [tasks.md](./tasks.md)         | Shipped       | Vertical slice for Clerk + Convex                     |
+| Sample tasks       | [tasks.md](./tasks.md)         | Shipped       | Vertical slice for Better Auth + Convex               |
 | Theme + i18n shell | [shell.md](./shell.md)         | Demo          | Terminal for v0 — extend in fork if needed            |
 | Marketing site     | [marketing.md](./marketing.md) | Shipped       | Self-serve signup, public pricing, product UI in hero |
 

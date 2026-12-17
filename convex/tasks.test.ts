@@ -86,7 +86,7 @@ test("list does not return another user's tasks", async () => {
   expect(bTasks[0]!.title).toBe("User B task");
 });
 
-test("list returns tasks for the same Clerk user across sessions", async () => {
+test("list returns tasks for the same signed-in user across sessions", async () => {
   const t = convexTest(schema, modules);
 
   const id = await t
