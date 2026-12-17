@@ -10,6 +10,7 @@ export const modules = import.meta.glob([
   "./tasks.ts",
   "./users.ts",
   "./maintenance.ts",
+  "./accountExport.ts",
   "./crons.ts",
   "./clientErrors.ts",
   "./_generated/**/*.js",

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { api } from "@convex/api";
   import { useQuery } from "convex-svelte";
+  import AccountExportButton from "#lib/components/account-export-button.svelte";
   import { convexAuthReady } from "#lib/convex-clerk-ready.svelte.ts";
   import { useTranslation } from "#lib/i18n.ts";
 
@@ -62,5 +63,6 @@
         </p>
       </div>
     </section>
+    <AccountExportButton />
   </div>
 {/if}

@@ -107,6 +107,10 @@ const nl: TranslationDictionary = {
   },
   user: {
     title: "Gebruiker",
+    exportData: "Mijn gegevens downloaden",
+    exportDataHint: "Slaat je profiel en taken op als één JSON-bestand.",
+    exportDataPending: "Gegevens worden voorbereid…",
+    exportDataFailed: "Exporteren mislukt. Probeer het opnieuw.",
   },
   footer: {
     copyright: "© {{year}} {{name}}",

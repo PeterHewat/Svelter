@@ -102,6 +102,10 @@ const zh: TranslationDictionary = {
   },
   user: {
     title: "用户",
+    exportData: "下载我的数据",
+    exportDataHint: "将您的个人资料和任务保存为一个 JSON 文件。",
+    exportDataPending: "正在准备数据…",
+    exportDataFailed: "无法导出数据，请重试。",
   },
   footer: {
     copyright: "© {{year}} {{name}}",

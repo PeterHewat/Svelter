@@ -105,6 +105,10 @@ const ko: TranslationDictionary = {
   },
   user: {
     title: "사용자",
+    exportData: "내 데이터 다운로드",
+    exportDataHint: "프로필과 작업을 하나의 JSON 파일로 저장합니다.",
+    exportDataPending: "데이터를 준비하는 중…",
+    exportDataFailed: "데이터를 내보내지 못했습니다. 다시 시도하세요.",
   },
   footer: {
     copyright: "© {{year}} {{name}}",

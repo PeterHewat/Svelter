@@ -108,6 +108,10 @@ const en = {
   },
   user: {
     title: "User",
+    exportData: "Download my data",
+    exportDataHint: "Saves your profile and tasks as one JSON file.",
+    exportDataPending: "Preparing your data…",
+    exportDataFailed: "Could not export your data. Try again.",
   },
   footer: {
     copyright: "© {{year}} {{name}}",
