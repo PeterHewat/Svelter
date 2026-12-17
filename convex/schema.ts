@@ -27,4 +27,25 @@ export default defineSchema({
   })
     .index("by_user", ["userId"])
     .index("by_completed", ["completed"]),
+  /**
+   * Browser errors, one document per fingerprint and UTC day with a counter.
+   * The web app scrubs messages, stacks and routes before sending
+   * (`apps/web/src/lib/errors/`); no user id is stored.
+   */
+  clientErrors: defineTable({
+    /** UTC day, e.g. `2026-11-24`. */
+    day: v.string(),
+    fingerprint: v.string(),
+    message: v.string(),
+    stack: v.string(),
+    route: v.string(),
+    release: v.string(),
+    count: v.number(),
+    /** No earlier day had this fingerprint when it was first seen today. */
+    isNew: v.boolean(),
+    firstSeenAt: v.number(),
+    lastSeenAt: v.number(),
+  })
+    .index("by_day_and_fingerprint", ["day", "fingerprint"])
+    .index("by_fingerprint", ["fingerprint"]),
 });

@@ -1,4 +1,4 @@
-import { asString, loadEnv } from "@repo/utils/env";
+import { asBoolean, asString, loadEnv } from "@repo/utils/env";
 
 const webEnvSchema = {
   convexUrl: { key: "PUBLIC_CONVEX_URL", parse: asString },
@@ -19,11 +19,19 @@ export function loadWebEnv() {
         ...webEnvSchema.clerkPublishableKey,
         optional: true,
       },
+      /** Send scrubbed browser errors to Convex `clientErrors`; off when unset. */
+      clientErrorReporting: {
+        key: "PUBLIC_CLIENT_ERROR_REPORTING",
+        parse: asBoolean,
+        optional: true,
+      },
     },
     {
       PUBLIC_CONVEX_URL: import.meta.env.PUBLIC_CONVEX_URL,
       PUBLIC_CLERK_PUBLISHABLE_KEY: import.meta.env
         .PUBLIC_CLERK_PUBLISHABLE_KEY,
+      PUBLIC_CLIENT_ERROR_REPORTING: import.meta.env
+        .PUBLIC_CLIENT_ERROR_REPORTING,
     },
   );
 }

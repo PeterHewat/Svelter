@@ -14,7 +14,12 @@
   import ClerkDeferredLayout from "#lib/components/clerk-deferred-layout.svelte";
   import AppHeader from "#lib/components/app-header.svelte";
   import { isAuthEnabled } from "#lib/backend.ts";
+  import {
+    convexErrorReportSender,
+    installClientErrorReporting,
+  } from "#lib/errors/client-error-report.ts";
   import { loadWebEnv } from "#lib/web-env.ts";
+  import { version } from "$app/env";
   import { useTranslation } from "#lib/i18n.ts";
   import { marketingHomeHref } from "#lib/marketing-link.ts";
   import "#lib/i18n.ts";
@@ -39,6 +44,14 @@
   const marketingHomeUrl = $derived(
     marketingHomeHref(i18n.locale, { theme: linkTheme }),
   );
+
+  onMount(() => {
+    if (!env.clientErrorReporting || !env.convexUrl) return;
+    return installClientErrorReporting({
+      release: version,
+      send: convexErrorReportSender(env.convexUrl),
+    });
+  });
 
   onMount(() => {
     applyCrossAppPrefsFromUrl(page.url.searchParams);

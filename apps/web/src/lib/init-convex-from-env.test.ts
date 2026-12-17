@@ -36,6 +36,7 @@ describe("initConvexFromEnv", () => {
     vi.mocked(loadWebEnv).mockReturnValue({
       convexUrl: "https://example.convex.cloud",
       clerkPublishableKey: "pk_test",
+      clientErrorReporting: false,
     });
 
     initConvexFromEnv();
