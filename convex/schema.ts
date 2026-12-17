@@ -16,7 +16,14 @@ export default defineSchema({
     tokenIdentifier: v.string(),
     createdAt: v.number(),
     updatedAt: v.number(),
-  }).index("by_token", ["tokenIdentifier"]),
+    /**
+     * Guests only: last token mint or refresh, at most a day stale. Unset on
+     * signed-in users, so the guest purge index never reads them.
+     */
+    guestLastSeenAt: v.optional(v.number()),
+  })
+    .index("by_token", ["tokenIdentifier"])
+    .index("by_guestLastSeenAt", ["guestLastSeenAt"]),
   tasks: defineTable({
     title: v.string(),
     completed: v.boolean(),
