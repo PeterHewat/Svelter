@@ -203,7 +203,7 @@ PR CI runs `test:coverage` for every workspace on every pull request (`@repo/web
 
 Re-run `bun run setup` when local setup is complete ([getting-started.md](./getting-started.md)).
 
-CSP on deploys: `packages/config/pages-edge.ts` → `apps/web/build/_headers` — [prompts/security-review.md](../prompts/security-review.md).
+CSP on deploys: `packages/config/pages-edge.ts` → `apps/{web,marketing}/build/_headers` — [prompts/security-review.md](../prompts/security-review.md). Marketing allows inline scripts only by the SHA-256 hashes `packages/config/csp-hashes.ts` finds in the built HTML; JSON-LD blocks are data and need none. Web keeps `'unsafe-inline'` while Clerk is the auth provider.
 
 ### Visual regression
 
