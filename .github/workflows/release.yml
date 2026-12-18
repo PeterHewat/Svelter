@@ -111,14 +111,20 @@ jobs:
           set -euo pipefail
           SHA="${{ github.sha }}"
 
-          if gh run list --commit "$SHA" --workflow staging.yml --json conclusion \
-            | jq -e 'any(.[]; .conclusion == "success")' >/dev/null; then
+          RUNS=$(gh run list --commit "$SHA" --workflow staging.yml --json status,conclusion)
+          if jq -e 'any(.[]; .conclusion == "success")' <<< "$RUNS" >/dev/null; then
             echo "✅ Staging (Convex dev + Cloudflare Pages + E2E) succeeded for commit ${SHA}"
             exit 0
           fi
 
-          echo "❌ No successful staging.yml run for commit ${SHA}."
-          echo "   Merge to main must complete Staging (Convex + Pages + E2E) before releasing."
+          # Say why, without waiting: no run, a run still going, or a run that failed.
+          if jq -e 'length == 0' <<< "$RUNS" >/dev/null; then
+            echo "❌ No Staging run for commit ${SHA}. Staging runs on every push to main."
+          elif jq -e 'any(.[]; .status != "completed")' <<< "$RUNS" >/dev/null; then
+            echo "❌ Staging is still running for commit ${SHA}. Run Release again once it passes."
+          else
+            echo "❌ Staging did not pass for commit ${SHA} ($(jq -r '.[0].conclusion' <<< "$RUNS")). Fix main, then release the next green commit."
+          fi
           gh run list --commit "$SHA" --workflow staging.yml --limit 5 || true
           exit 1
 

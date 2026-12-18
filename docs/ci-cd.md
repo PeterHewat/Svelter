@@ -198,6 +198,6 @@ Release notes group **merged PRs** by label ([.github/release.yml](../.github/re
 | `test`, `chore`, `ignore-for-release`                                                | Excluded from release notes                   |
 | `duplicate`, `invalid`, `wontfix`, `question`                                        | Issue triage                                  |
 
-There is no Dependabot: its PRs get no repository secrets, so their CI always failed. Dependencies, including the commit-pinned GitHub Actions, are updated by hand in a monthly `dependencies` PR (`bun outdated -r`, `bun update -r`, then [dependency-overrides.md](dependency-overrides.md) for held versions). CI's `bun run audit` fails on high-severity advisories.
+There is no Dependabot: its PRs get no repository secrets, so their CI always failed. Dependencies, including the commit-pinned GitHub Actions, are updated by hand in a monthly `dependencies` PR (`bun outdated -r`, `bun update -r`, then [dependency-overrides.md](dependency-overrides.md) for held versions). CI's `bun run audit` fails on high-severity advisories, and the weekly [Audit](../.github/workflows/audit.yml) workflow runs the same check every Monday so a new advisory shows up even when nothing is merged.
 
 `bun run setup` syncs labels to GitHub once per adopted repo (`github.syncedLabels` in `.svelter/setup.json`). Definitions live in [`packages/config/github-labels.ts`](../packages/config/github-labels.ts) — keep aligned with [.github/release.yml](../.github/release.yml). Use `chore` for CI and workflow changes.
