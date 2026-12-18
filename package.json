@@ -59,7 +59,7 @@
     "test:web": "bun run --filter @repo/web test && bun run --filter @repo/ui-svelte test && bun run --filter @repo/utils test",
     "test:packages": "bun run --filter @repo/config test && bun run --filter @repo/env-core test",
     "test:integration": "bun run --filter @repo/utils test:integration",
-    "e2e:install": "bunx playwright install chromium firefox",
+    "e2e:install": "bun run --filter @repo/web e2e:install chromium firefox",
     "outdated": "bun outdated -r",
     "update": "bun update -r",
     "audit": "bun audit --audit-level=high",
