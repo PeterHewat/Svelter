@@ -1,0 +1,26 @@
+# Checks dependencies for known vulnerabilities every Monday, so an advisory
+# published while nothing is merged still turns up. CI runs the same check on
+# every pull request.
+
+name: Audit
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Audit dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-bun
+      # High or critical advisories fail the run, and GitHub emails the owner.
+      - run: bun run audit
