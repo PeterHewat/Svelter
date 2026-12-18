@@ -11,6 +11,10 @@ runs:
         path: ~/.cache/ms-playwright
         key: playwright-chromium-firefox-${{ runner.os }}-${{ hashFiles('bun.lock') }}
 
+    # Use the workspace's Playwright (both apps share the catalog version). At
+    # the repo root `bunx playwright` has no local binary and fetches the
+    # newest release, whose browser builds the locked test runner cannot find.
     - name: Install Playwright browsers
       shell: bash
-      run: bunx playwright install --with-deps chromium firefox
+      working-directory: apps/web
+      run: bun x playwright install --with-deps chromium firefox
