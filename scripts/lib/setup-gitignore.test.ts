@@ -13,9 +13,9 @@ const upstream: GitHubRepo = {
 };
 
 const adopted: GitHubRepo = {
-  org: "PeterHewat",
-  repo: "Extractora",
-  repoUrl: "https://github.com/PeterHewat/Extractora",
+  org: "example-org",
+  repo: "acme-app",
+  repoUrl: "https://github.com/example-org/acme-app",
 };
 
 describe("isAdoptedTemplateRepo", () => {
@@ -28,7 +28,7 @@ describe("isAdoptedTemplateRepo", () => {
   });
 
   test("is true when product name diverges from template default", () => {
-    expect(isAdoptedTemplateRepo({ productName: "Extractora" })).toBe(true);
+    expect(isAdoptedTemplateRepo({ productName: "Acme" })).toBe(true);
   });
 
   test("is false when only the template product name is set", () => {
