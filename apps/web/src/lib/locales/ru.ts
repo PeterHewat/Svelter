@@ -44,6 +44,7 @@ const ru: TranslationDictionary = {
     email: "Электронная почта",
     password: "Пароль",
     google: "Продолжить с Google",
+    passkey: "Войти с ключом доступа",
     signInTitle: "Войти",
     signUpTitle: "Создать аккаунт",
     or: "или",
@@ -139,6 +140,30 @@ const ru: TranslationDictionary = {
     deleteFailed:
       "Не удалось удалить аккаунт. Выйдите, войдите снова и повторите попытку.",
     actionFailed: "Что-то пошло не так. Попробуйте ещё раз.",
+    passkeysTitle: "Ключи доступа",
+    passkeysHint:
+      "Входите по отпечатку пальца, лицу или PIN-коду устройства вместо пароля.",
+    passkeyName: "Ключ доступа",
+    passkeyAdded: "Добавлен {{date}}",
+    addPasskey: "Добавить ключ доступа",
+    removePasskey: "Удалить",
+    passkeyFailed: "Не удалось сохранить ключ доступа. Попробуйте ещё раз.",
+    historyTitle: "История безопасности",
+    historyHint: "Недавние входы и выходы из вашего аккаунта.",
+    historyEmpty: "Пока нет активности.",
+    historyUnknownDevice: "Неизвестное устройство",
+    historyEvents: {
+      sign_in: "Вход",
+      sign_out: "Выход",
+      session_revoke: "Сеанс завершён",
+      session_revoke_others: "Выход на других устройствах",
+    },
+    historyMethods: {
+      password: "по паролю",
+      email_otp: "по коду из письма",
+      google: "через Google",
+      passkey: "с ключом доступа",
+    },
   },
   footer: {
     copyright: "© {{year}} {{name}}",

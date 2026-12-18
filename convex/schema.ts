@@ -1,5 +1,9 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+import {
+  SECURITY_HISTORY_AUTH_METHODS,
+  SECURITY_HISTORY_EVENT_TYPES,
+} from "./lib/security_history";
 
 /**
  * Starter schema — extend or replace tables for your domain.
@@ -34,6 +38,25 @@ export default defineSchema({
   })
     .index("by_user", ["userId"])
     .index("by_completed", ["completed"]),
+  /**
+   * Sign-ins, sign-outs and session revocations per account, written by
+   * Better Auth session hooks (`auth.ts`) and shown on the account page.
+   * Capped per account and pruned on each write.
+   */
+  securityHistory: defineTable({
+    /** Better Auth user id (the account's JWT `sub`). */
+    tokenIdentifier: v.string(),
+    eventType: v.union(
+      ...SECURITY_HISTORY_EVENT_TYPES.map((type) => v.literal(type)),
+    ),
+    authMethod: v.optional(
+      v.union(...SECURITY_HISTORY_AUTH_METHODS.map((m) => v.literal(m))),
+    ),
+    createdAt: v.number(),
+    ipAddress: v.optional(v.string()),
+    userAgent: v.optional(v.string()),
+    sessionId: v.optional(v.string()),
+  }).index("by_token_created", ["tokenIdentifier", "createdAt"]),
   /**
    * Browser errors, one document per fingerprint and UTC day with a counter.
    * The web app scrubs messages, stacks and routes before sending

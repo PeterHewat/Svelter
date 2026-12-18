@@ -4,9 +4,11 @@ Backend for the web app. Setup: [docs/getting-started.md](../docs/getting-starte
 
 ```text
 convex/
-  schema.ts        # users + tasks tables (starter — extend for your domain)
-  convex.config.ts # components: betterAuth, rateLimiter
-  auth.ts          # Better Auth: email + password, emailed codes, Google, JWT for Convex
+  schema.ts        # users, tasks, securityHistory, clientErrors tables (starter — extend for your domain)
+  convex.config.ts # components: betterAuth (local, ./betterAuth), rateLimiter
+  betterAuth/      # Better Auth component installed locally so its schema holds passkeys
+  auth.ts          # Better Auth: email + password, emailed codes, Google, passkeys, session history hooks, JWT for Convex
+  securityHistory.ts # sign-in / sign-out events per account (written by auth hooks, listed on /user)
   auth.config.ts   # Better Auth JWT + optional anonymous (customJwt) providers
   emails.ts        # Resend delivery for verification / password-reset codes
   http.ts          # HTTP actions: Better Auth routes (/api/auth/*), /auth/anonymous, dev-only E2E provisioning
@@ -21,6 +23,8 @@ convex/
     anonymous_session.ts # mints guest JWTs (RS256 via jose) for the HTTP action
     better_auth_rate_limit.ts # Better Auth rate-limit rules (stored in Convex)
     trusted_origins.ts # browser origins Better Auth accepts (from SITE_URL)
+    passkey_rp.ts      # WebAuthn rpID (SITE_URL host) and the origins that share it
+    security_history.ts # event / sign-in method mapping, pruning (50 events, 90 days)
     env.ts             # requireEnv — dashboard env
     validation.ts       # task title/description length limits
     constants.ts       # task quotas, JWT audience, anon id prefix

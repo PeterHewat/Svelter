@@ -44,6 +44,7 @@ const pl: TranslationDictionary = {
     email: "E-mail",
     password: "Hasło",
     google: "Kontynuuj z Google",
+    passkey: "Zaloguj się kluczem dostępu",
     signInTitle: "Zaloguj się",
     signUpTitle: "Utwórz konto",
     or: "lub",
@@ -140,6 +141,30 @@ const pl: TranslationDictionary = {
     deleteFailed:
       "Nie udało się usunąć konta. Wyloguj się, zaloguj ponownie i spróbuj jeszcze raz.",
     actionFailed: "Coś poszło nie tak. Spróbuj ponownie.",
+    passkeysTitle: "Klucze dostępu",
+    passkeysHint:
+      "Loguj się odciskiem palca, twarzą lub kodem PIN urządzenia zamiast hasłem.",
+    passkeyName: "Klucz dostępu",
+    passkeyAdded: "Dodano {{date}}",
+    addPasskey: "Dodaj klucz dostępu",
+    removePasskey: "Usuń",
+    passkeyFailed: "Nie udało się zapisać klucza dostępu. Spróbuj ponownie.",
+    historyTitle: "Historia bezpieczeństwa",
+    historyHint: "Ostatnie logowania i wylogowania na Twoim koncie.",
+    historyEmpty: "Brak aktywności.",
+    historyUnknownDevice: "Nieznane urządzenie",
+    historyEvents: {
+      sign_in: "Zalogowano",
+      sign_out: "Wylogowano",
+      session_revoke: "Sesja zakończona",
+      session_revoke_others: "Wylogowano inne urządzenia",
+    },
+    historyMethods: {
+      password: "hasłem",
+      email_otp: "kodem z e-maila",
+      google: "przez Google",
+      passkey: "kluczem dostępu",
+    },
   },
   footer: {
     copyright: "© {{year}} {{name}}",

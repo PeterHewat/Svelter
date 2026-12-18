@@ -5,13 +5,15 @@
   import { focusRing } from "@repo/utils/focus";
   import { onMount } from "svelte";
   import { authClient } from "#lib/auth-client.ts";
+  import AccountPasskeys from "#lib/components/account-passkeys.svelte";
+  import AccountSecurityHistory from "#lib/components/account-security-history.svelte";
   import { authErrorKey } from "#lib/auth-errors.ts";
   import { useAppAuth } from "#lib/use-app-auth.svelte.ts";
   import { useTranslation } from "#lib/i18n.ts";
 
   /**
-   * Account management for signed-in users: display name, password, sign-out
-   * and account deletion (Better Auth).
+   * Account management for signed-in users: display name, password, passkeys,
+   * security history, sign-out and account deletion (Better Auth).
    */
   const { t } = useTranslation();
   const auth = useAppAuth();
@@ -171,6 +173,10 @@
     </form>
   </section>
 {/if}
+
+<AccountPasskeys class={sectionClass} />
+
+<AccountSecurityHistory class={sectionClass} />
 
 <section class={sectionClass} aria-labelledby="account-session">
   <h2 id="account-session" class="mb-3 text-lg font-semibold">

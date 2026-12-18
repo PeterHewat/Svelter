@@ -18,6 +18,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@better-auth/passkey": "catalog:",
     "@convex-dev/better-auth": "catalog:",
     "@repo/config": "workspace:*",
     "@repo/tokens": "workspace:*",

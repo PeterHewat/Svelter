@@ -44,6 +44,7 @@ const ja: TranslationDictionary = {
     email: "メールアドレス",
     password: "パスワード",
     google: "Google で続行",
+    passkey: "パスキーでサインイン",
     signInTitle: "ログイン",
     signUpTitle: "アカウント作成",
     or: "または",
@@ -143,6 +144,30 @@ const ja: TranslationDictionary = {
     deleteFailed:
       "アカウントを削除できませんでした。サインアウトしてから再度サインインし、もう一度お試しください。",
     actionFailed: "問題が発生しました。もう一度お試しください。",
+    passkeysTitle: "パスキー",
+    passkeysHint:
+      "パスワードの代わりに、指紋・顔認証・デバイスの PIN でサインインできます。",
+    passkeyName: "パスキー",
+    passkeyAdded: "{{date}} に追加",
+    addPasskey: "パスキーを追加",
+    removePasskey: "削除",
+    passkeyFailed: "パスキーを保存できませんでした。もう一度お試しください。",
+    historyTitle: "セキュリティ履歴",
+    historyHint: "このアカウントの最近のサインインとサインアウト。",
+    historyEmpty: "まだアクティビティはありません。",
+    historyUnknownDevice: "不明なデバイス",
+    historyEvents: {
+      sign_in: "サインイン",
+      sign_out: "サインアウト",
+      session_revoke: "セッション終了",
+      session_revoke_others: "他のデバイスからサインアウト",
+    },
+    historyMethods: {
+      password: "（パスワード）",
+      email_otp: "（メールのコード）",
+      google: "（Google）",
+      passkey: "（パスキー）",
+    },
   },
   footer: {
     copyright: "© {{year}} {{name}}",

@@ -44,6 +44,7 @@ const nl: TranslationDictionary = {
     email: "E-mail",
     password: "Wachtwoord",
     google: "Doorgaan met Google",
+    passkey: "Inloggen met een toegangssleutel",
     signInTitle: "Inloggen",
     signUpTitle: "Account aanmaken",
     or: "of",
@@ -143,6 +144,30 @@ const nl: TranslationDictionary = {
     deleteFailed:
       "Account verwijderen mislukt. Log uit, log opnieuw in en probeer het nog eens.",
     actionFailed: "Er ging iets mis. Probeer het opnieuw.",
+    passkeysTitle: "Toegangssleutels",
+    passkeysHint:
+      "Log in met je vingerafdruk, gezicht of apparaatpincode in plaats van een wachtwoord.",
+    passkeyName: "Toegangssleutel",
+    passkeyAdded: "Toegevoegd op {{date}}",
+    addPasskey: "Toegangssleutel toevoegen",
+    removePasskey: "Verwijderen",
+    passkeyFailed: "Kan de toegangssleutel niet opslaan. Probeer het opnieuw.",
+    historyTitle: "Beveiligingsgeschiedenis",
+    historyHint: "Recente in- en uitlogmomenten van je account.",
+    historyEmpty: "Nog geen activiteit.",
+    historyUnknownDevice: "Onbekend apparaat",
+    historyEvents: {
+      sign_in: "Ingelogd",
+      sign_out: "Uitgelogd",
+      session_revoke: "Sessie beëindigd",
+      session_revoke_others: "Andere apparaten uitgelogd",
+    },
+    historyMethods: {
+      password: "met wachtwoord",
+      email_otp: "met een code per e-mail",
+      google: "met Google",
+      passkey: "met een toegangssleutel",
+    },
   },
   footer: {
     copyright: "© {{year}} {{name}}",

@@ -1,7 +1,13 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
   import { page } from "$app/state";
-  import { Button, GoogleIcon, Modal, SubmitButton } from "@repo/ui-svelte";
+  import {
+    Button,
+    FingerprintIcon,
+    GoogleIcon,
+    Modal,
+    SubmitButton,
+  } from "@repo/ui-svelte";
   import { cn } from "@repo/utils";
   import { focusRing } from "@repo/utils/focus";
   import { safeSessionGet, safeSessionSet } from "@repo/utils/storage";
@@ -9,6 +15,8 @@
     authClient,
     emailOtp,
     isGoogleAuthConfigured,
+    isPasskeyAvailable,
+    passkeys,
     promptGoogleOneTap,
     type AuthActionError,
   } from "#lib/auth-client.ts";
@@ -27,6 +35,7 @@
     openAuthModal,
   } from "#lib/auth-ui.svelte.ts";
   import { useTranslation } from "#lib/i18n.ts";
+  import { isPasskeyCeremonyCancelled } from "#lib/passkey.ts";
   import { safeRedirectPath } from "#lib/safe-redirect.ts";
   import { useAuthSession } from "#lib/use-auth-session.svelte.ts";
 
@@ -50,6 +59,8 @@
   let pending = $state(false);
   let errorKey = $state<AuthErrorKey | null>(null);
   let notice = $state<string | null>(null);
+  /** The passkey button shows once the server confirms passkeys work here. */
+  let passkeysHere = $state(false);
 
   const titles: Record<View, string> = $derived({
     "sign-in": t("auth.signInTitle"),
@@ -192,6 +203,22 @@
     });
   }
 
+  function onPasskey(): void {
+    void run(async () => {
+      const { error } = await passkeys.signIn();
+      if (!error) finishSignIn();
+      // Dismissing the system sheet is a choice, not a failure.
+      else if (!isPasskeyCeremonyCancelled(error.code)) fail(error);
+    });
+  }
+
+  $effect(() => {
+    if (!authModal.open || passkeysHere) return;
+    void isPasskeyAvailable().then((available) => {
+      passkeysHere = available;
+    });
+  });
+
   // `/login`, `?auth=login` and protected routes ask for the dialog.
   $effect(() => {
     if (!hasAuthLoginParam(page.url.searchParams)) return;
@@ -228,17 +255,33 @@
   onClose={closeAuthModal}
 >
   {#if view === "sign-in" || view === "sign-up"}
-    {#if isGoogleAuthConfigured}
-      <Button
-        type="button"
-        variant="secondary"
-        class="w-full gap-2"
-        disabled={pending}
-        onclick={onGoogle}
-      >
-        <GoogleIcon />
-        {t("auth.google")}
-      </Button>
+    {#if isGoogleAuthConfigured || (view === "sign-in" && passkeysHere)}
+      <div class="flex flex-col gap-2">
+        {#if isGoogleAuthConfigured}
+          <Button
+            type="button"
+            variant="secondary"
+            class="w-full gap-2"
+            disabled={pending}
+            onclick={onGoogle}
+          >
+            <GoogleIcon />
+            {t("auth.google")}
+          </Button>
+        {/if}
+        {#if view === "sign-in" && passkeysHere}
+          <Button
+            type="button"
+            variant="secondary"
+            class="w-full gap-2"
+            disabled={pending}
+            onclick={onPasskey}
+          >
+            <FingerprintIcon />
+            {t("auth.passkey")}
+          </Button>
+        {/if}
+      </div>
       <p
         class="text-muted-foreground my-4 text-center text-sm"
         aria-hidden="true"
