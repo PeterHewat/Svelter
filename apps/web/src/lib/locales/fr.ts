@@ -44,6 +44,7 @@ const fr: TranslationDictionary = {
     email: "E-mail",
     password: "Mot de passe",
     google: "Continuer avec Google",
+    passkey: "Se connecter avec une clé d’accès",
     signInTitle: "Connexion",
     signUpTitle: "Créer un compte",
     or: "ou",
@@ -145,6 +146,30 @@ const fr: TranslationDictionary = {
     deleteFailed:
       "Impossible de supprimer votre compte. Déconnectez-vous, reconnectez-vous puis réessayez.",
     actionFailed: "Une erreur s’est produite. Réessayez.",
+    passkeysTitle: "Clés d’accès",
+    passkeysHint:
+      "Connectez-vous avec votre empreinte, votre visage ou le code de l’appareil plutôt qu’avec un mot de passe.",
+    passkeyName: "Clé d’accès",
+    passkeyAdded: "Ajoutée le {{date}}",
+    addPasskey: "Ajouter une clé d’accès",
+    removePasskey: "Supprimer",
+    passkeyFailed: "Impossible d’enregistrer la clé d’accès. Réessayez.",
+    historyTitle: "Historique de sécurité",
+    historyHint: "Connexions et déconnexions récentes sur votre compte.",
+    historyEmpty: "Aucune activité pour l’instant.",
+    historyUnknownDevice: "Appareil inconnu",
+    historyEvents: {
+      sign_in: "Connexion",
+      sign_out: "Déconnexion",
+      session_revoke: "Session fermée",
+      session_revoke_others: "Autres appareils déconnectés",
+    },
+    historyMethods: {
+      password: "par mot de passe",
+      email_otp: "par code envoyé par e-mail",
+      google: "avec Google",
+      passkey: "avec une clé d’accès",
+    },
   },
   footer: {
     copyright: "© {{year}} {{name}}",

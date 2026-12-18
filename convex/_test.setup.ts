@@ -13,6 +13,7 @@ export const modules = import.meta.glob([
   "./accountExport.ts",
   "./crons.ts",
   "./clientErrors.ts",
+  "./securityHistory.ts",
   "./e2e_auth.ts",
   "./_generated/**/*.js",
 ]);

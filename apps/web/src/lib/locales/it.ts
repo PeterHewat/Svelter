@@ -44,6 +44,7 @@ const it: TranslationDictionary = {
     email: "Email",
     password: "Password",
     google: "Continua con Google",
+    passkey: "Accedi con una passkey",
     signInTitle: "Accedi",
     signUpTitle: "Crea account",
     or: "oppure",
@@ -141,6 +142,30 @@ const it: TranslationDictionary = {
     deleteFailed:
       "Impossibile eliminare l’account. Esci, accedi di nuovo e riprova.",
     actionFailed: "Qualcosa è andato storto. Riprova.",
+    passkeysTitle: "Passkey",
+    passkeysHint:
+      "Accedi con impronta, volto o PIN del dispositivo invece che con una password.",
+    passkeyName: "Passkey",
+    passkeyAdded: "Aggiunta il {{date}}",
+    addPasskey: "Aggiungi una passkey",
+    removePasskey: "Rimuovi",
+    passkeyFailed: "Impossibile salvare la passkey. Riprova.",
+    historyTitle: "Cronologia di sicurezza",
+    historyHint: "Accessi e uscite recenti sul tuo account.",
+    historyEmpty: "Ancora nessuna attività.",
+    historyUnknownDevice: "Dispositivo sconosciuto",
+    historyEvents: {
+      sign_in: "Accesso effettuato",
+      sign_out: "Uscita effettuata",
+      session_revoke: "Sessione terminata",
+      session_revoke_others: "Disconnessi gli altri dispositivi",
+    },
+    historyMethods: {
+      password: "con password",
+      email_otp: "con un codice via email",
+      google: "con Google",
+      passkey: "con una passkey",
+    },
   },
   footer: {
     copyright: "© {{year}} {{name}}",

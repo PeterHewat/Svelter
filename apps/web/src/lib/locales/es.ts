@@ -44,6 +44,7 @@ const es: TranslationDictionary = {
     email: "Correo electrónico",
     password: "Contraseña",
     google: "Continuar con Google",
+    passkey: "Iniciar sesión con una llave de acceso",
     signInTitle: "Iniciar sesión",
     signUpTitle: "Crear cuenta",
     or: "o",
@@ -143,6 +144,30 @@ const es: TranslationDictionary = {
     deleteFailed:
       "No se pudo eliminar tu cuenta. Cierra sesión, vuelve a entrar e inténtalo de nuevo.",
     actionFailed: "Algo salió mal. Inténtalo de nuevo.",
+    passkeysTitle: "Llaves de acceso",
+    passkeysHint:
+      "Inicia sesión con tu huella, tu cara o el PIN del dispositivo en lugar de una contraseña.",
+    passkeyName: "Llave de acceso",
+    passkeyAdded: "Añadida el {{date}}",
+    addPasskey: "Añadir una llave de acceso",
+    removePasskey: "Quitar",
+    passkeyFailed: "No se pudo guardar la llave de acceso. Inténtalo de nuevo.",
+    historyTitle: "Historial de seguridad",
+    historyHint: "Inicios y cierres de sesión recientes en tu cuenta.",
+    historyEmpty: "Todavía no hay actividad.",
+    historyUnknownDevice: "Dispositivo desconocido",
+    historyEvents: {
+      sign_in: "Sesión iniciada",
+      sign_out: "Sesión cerrada",
+      session_revoke: "Sesión finalizada",
+      session_revoke_others: "Sesión cerrada en otros dispositivos",
+    },
+    historyMethods: {
+      password: "con contraseña",
+      email_otp: "con un código por correo",
+      google: "con Google",
+      passkey: "con una llave de acceso",
+    },
   },
   footer: {
     copyright: "© {{year}} {{name}}",

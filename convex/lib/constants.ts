@@ -33,3 +33,15 @@ export const CLIENT_ERROR_STACK_MAX = 2000;
 
 /** Longest stored route or release string, in characters. */
 export const CLIENT_ERROR_FIELD_MAX = 200;
+
+/** Security-history events kept per account (newest first). */
+export const SECURITY_HISTORY_MAX_EVENTS = 50;
+
+/** Security-history events older than this are pruned. */
+export const SECURITY_HISTORY_RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
+
+/** Longest stored IP address in security history, in characters. */
+export const SECURITY_HISTORY_IP_MAX = 64;
+
+/** Longest stored user-agent in security history, in characters. */
+export const SECURITY_HISTORY_USER_AGENT_MAX = 256;

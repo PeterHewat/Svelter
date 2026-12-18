@@ -77,6 +77,8 @@ Keep domain registration at your registrar. Add the apex as a **Cloudflare zone*
 
 Marketing is static SSG — no auth on marketing hostnames.
 
+**Passkeys** bind to the host of `SITE_URL` (the WebAuthn `rpID`) and work on that host and its subdomains. On dev that is `localhost`, so the passkey buttons stay hidden on `staging.{slug}-web.pages.dev`; on production they work on the apex (or `{slug}-web.pages.dev` without one). Changing production `SITE_URL` to another host makes existing passkeys unusable, so pick the apex before users enroll them.
+
 ### Better Auth + Convex
 
 | Deployment context | Convex env vars                                                                                                     | Web env (`apps/web`)                                    |

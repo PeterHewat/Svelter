@@ -44,6 +44,7 @@ const de: TranslationDictionary = {
     email: "E-Mail",
     password: "Passwort",
     google: "Mit Google fortfahren",
+    passkey: "Mit Passkey anmelden",
     signInTitle: "Anmelden",
     signUpTitle: "Konto erstellen",
     or: "oder",
@@ -143,6 +144,31 @@ const de: TranslationDictionary = {
     deleteFailed:
       "Konto konnte nicht gelöscht werden. Melden Sie sich ab, wieder an und versuchen Sie es erneut.",
     actionFailed: "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+    passkeysTitle: "Passkeys",
+    passkeysHint:
+      "Melde dich mit Fingerabdruck, Gesicht oder Geräte-PIN statt mit einem Passwort an.",
+    passkeyName: "Passkey",
+    passkeyAdded: "Hinzugefügt am {{date}}",
+    addPasskey: "Passkey hinzufügen",
+    removePasskey: "Entfernen",
+    passkeyFailed:
+      "Der Passkey konnte nicht gespeichert werden. Bitte erneut versuchen.",
+    historyTitle: "Sicherheitsverlauf",
+    historyHint: "Letzte An- und Abmeldungen in deinem Konto.",
+    historyEmpty: "Noch keine Aktivität.",
+    historyUnknownDevice: "Unbekanntes Gerät",
+    historyEvents: {
+      sign_in: "Angemeldet",
+      sign_out: "Abgemeldet",
+      session_revoke: "Sitzung beendet",
+      session_revoke_others: "Andere Geräte abgemeldet",
+    },
+    historyMethods: {
+      password: "mit Passwort",
+      email_otp: "mit Code per E-Mail",
+      google: "mit Google",
+      passkey: "mit Passkey",
+    },
   },
   footer: {
     copyright: "© {{year}} {{name}}",

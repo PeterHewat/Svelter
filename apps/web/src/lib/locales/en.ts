@@ -47,6 +47,7 @@ const en = {
     email: "Email",
     password: "Password",
     google: "Continue with Google",
+    passkey: "Sign in with a passkey",
     signInTitle: "Sign in",
     signUpTitle: "Create account",
     or: "or",
@@ -142,6 +143,30 @@ const en = {
     deleteFailed:
       "Could not delete your account. Sign out, sign in again and retry.",
     actionFailed: "Something went wrong. Try again.",
+    passkeysTitle: "Passkeys",
+    passkeysHint:
+      "Sign in with your fingerprint, face or device PIN instead of a password.",
+    passkeyName: "Passkey",
+    passkeyAdded: "Added {{date}}",
+    addPasskey: "Add a passkey",
+    removePasskey: "Remove",
+    passkeyFailed: "Could not save the passkey. Try again.",
+    historyTitle: "Security history",
+    historyHint: "Recent sign-ins and sign-outs on your account.",
+    historyEmpty: "No activity yet.",
+    historyUnknownDevice: "Unknown device",
+    historyEvents: {
+      sign_in: "Signed in",
+      sign_out: "Signed out",
+      session_revoke: "Session ended",
+      session_revoke_others: "Other devices signed out",
+    },
+    historyMethods: {
+      password: "with password",
+      email_otp: "with an emailed code",
+      google: "with Google",
+      passkey: "with a passkey",
+    },
   },
   footer: {
     copyright: "© {{year}} {{name}}",

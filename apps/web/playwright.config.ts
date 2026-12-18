@@ -64,8 +64,8 @@ const playwrightProjects = [
     use: { ...devices["Desktop Chrome"] },
   },
   {
-    name: "tasks",
-    testMatch: /tasks\.e2e\.ts/,
+    name: "signed in",
+    testMatch: /(tasks|account)\.e2e\.ts/,
     use: { ...devices["Desktop Chrome"], storageState: E2E_AUTH_STATE },
     dependencies: ["auth setup"],
   },

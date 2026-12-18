@@ -1,3 +1,4 @@
+import { passkey } from "@better-auth/passkey";
 import { createClient, type GenericCtx } from "@convex-dev/better-auth";
 import { getAuthConfigProvider } from "@convex-dev/better-auth/auth-config";
 import { convex, crossDomain } from "@convex-dev/better-auth/plugins";
@@ -7,9 +8,18 @@ import type { AuthConfig } from "convex/server";
 import { components, internal } from "./_generated/api";
 import type { DataModel } from "./_generated/dataModel";
 import type { ActionCtx, MutationCtx } from "./_generated/server";
-import { sendOtpEmail } from "./emails";
+import authSchema from "./betterAuth/schema";
+import { parseEmailFromDisplayName, sendOtpEmail } from "./emails";
 import { betterAuthRateLimit } from "./lib/better_auth_rate_limit";
+import {
+  passkeyOriginsSharingRpId,
+  passkeyRpIdFromSiteUrl,
+} from "./lib/passkey_rp";
 import { consumeAuthEmailRecipientLimit } from "./lib/rate_limit";
+import {
+  resolveSecurityHistoryAuthMethod,
+  resolveSecurityHistoryDeleteEvent,
+} from "./lib/security_history";
 import { resolveAuthSiteUrl, trustedAppOrigins } from "./lib/trusted_origins";
 
 /**
@@ -21,9 +31,14 @@ const betterAuthConvexConfig = {
 } satisfies AuthConfig;
 
 /**
- * Better Auth component client: database adapter, HTTP routes and session helpers.
+ * Better Auth component client: database adapter, HTTP routes and session
+ * helpers. The component is installed locally (`convex/betterAuth/`) so its
+ * schema can hold passkeys.
  */
-export const authComponent = createClient<DataModel>(components.betterAuth);
+export const authComponent = createClient<DataModel, typeof authSchema>(
+  components.betterAuth,
+  { local: { schema: authSchema } },
+);
 
 type WritableCtx = ActionCtx | MutationCtx;
 
@@ -38,6 +53,73 @@ function writableCtx(ctx: GenericCtx<DataModel>): WritableCtx | null {
   return "runMutation" in ctx && typeof ctx.runMutation === "function"
     ? (ctx as WritableCtx)
     : null;
+}
+
+type SessionHookFields = {
+  id?: string;
+  userId?: string;
+  ipAddress?: string | null;
+  userAgent?: string | null;
+};
+
+type SessionHookContext = { path?: string; request?: Request } | null;
+
+/**
+ * Records a security-history event for a session hook. A failure is swallowed:
+ * the audit trail must never block signing in or out.
+ *
+ * @param ctx - Context given to {@link createAuthOptions}
+ * @param session - Session row being created or deleted
+ * @param context - Better Auth endpoint context, when the hook has one
+ * @param event - Event type, and sign-in method when known
+ */
+async function recordSessionEvent(
+  ctx: GenericCtx<DataModel>,
+  session: SessionHookFields,
+  context: SessionHookContext,
+  event: {
+    eventType:
+      "sign_in" | "sign_out" | "session_revoke" | "session_revoke_others";
+    authMethod?: ReturnType<typeof resolveSecurityHistoryAuthMethod>;
+  },
+): Promise<void> {
+  const writable = writableCtx(ctx);
+  const userId = session.userId?.trim();
+  if (!writable || !userId) return;
+  const headers = context?.request?.headers;
+  try {
+    await writable.runMutation(internal.securityHistory.recordEvent, {
+      tokenIdentifier: userId,
+      ...event,
+      ipAddress:
+        headers?.get("cf-connecting-ip")?.trim() ||
+        session.ipAddress?.trim() ||
+        undefined,
+      userAgent:
+        headers?.get("user-agent")?.trim() ||
+        session.userAgent?.trim() ||
+        undefined,
+      sessionId: session.id,
+    });
+  } catch {
+    // Audit only.
+  }
+}
+
+/**
+ * Rejects a passkey ceremony in which the authenticator did not verify the
+ * person (Face ID, fingerprint or PIN). `userVerification: "required"` already
+ * asks for it; this holds even if that option changes.
+ *
+ * @param userVerified - From the SimpleWebAuthn verification result
+ * @throws When the authenticator reported no user verification
+ */
+function requireUserVerification(userVerified: boolean): void {
+  if (!userVerified) {
+    throw new Error(
+      "Passkey rejected: the authenticator did not verify the user.",
+    );
+  }
 }
 
 type BetterAuthUserFields = {
@@ -66,6 +148,7 @@ export function createAuthOptions(
     googleClientId && googleClientSecret
       ? { clientId: googleClientId, clientSecret: googleClientSecret }
       : null;
+  const siteUrl = resolveAuthSiteUrl();
 
   return {
     baseURL: process.env.CONVEX_SITE_URL,
@@ -110,6 +193,25 @@ export function createAuthOptions(
       },
     },
     databaseHooks: {
+      session: {
+        create: {
+          after: async (session, context) => {
+            const hook = context as SessionHookContext;
+            await recordSessionEvent(ctx, session, hook, {
+              eventType: "sign_in",
+              authMethod: resolveSecurityHistoryAuthMethod(hook?.path),
+            });
+          },
+        },
+        delete: {
+          after: async (session, context) => {
+            const hook = context as SessionHookContext;
+            const eventType = resolveSecurityHistoryDeleteEvent(hook?.path);
+            if (!eventType) return;
+            await recordSessionEvent(ctx, session, hook, { eventType });
+          },
+        },
+      },
       user: {
         update: {
           after: async (user) => {
@@ -128,7 +230,7 @@ export function createAuthOptions(
     },
     socialProviders: google ? { google } : {},
     plugins: [
-      crossDomain({ siteUrl: resolveAuthSiteUrl() }),
+      crossDomain({ siteUrl }),
       convex({
         authConfig: betterAuthConvexConfig,
         jwt: {
@@ -140,6 +242,32 @@ export function createAuthOptions(
             emailVerified: user.emailVerified,
             ...(user.image ? { picture: user.image } : {}),
           }),
+        },
+      }),
+      passkey({
+        rpID: passkeyRpIdFromSiteUrl(siteUrl),
+        rpName:
+          parseEmailFromDisplayName(process.env.EMAIL_FROM ?? "") ??
+          passkeyRpIdFromSiteUrl(siteUrl),
+        origin: passkeyOriginsSharingRpId(siteUrl, trustedAppOrigins()),
+        authenticatorSelection: {
+          // Discoverable credentials: sign-in starts without an email address.
+          residentKey: "required",
+          userVerification: "required",
+        },
+        registration: {
+          afterVerification: ({ verification }) => {
+            requireUserVerification(
+              verification.registrationInfo?.userVerified ?? false,
+            );
+          },
+        },
+        authentication: {
+          afterVerification: ({ verification }) => {
+            requireUserVerification(
+              verification.authenticationInfo.userVerified,
+            );
+          },
         },
       }),
       ...(google ? [oneTap({ clientId: google.clientId })] : []),
