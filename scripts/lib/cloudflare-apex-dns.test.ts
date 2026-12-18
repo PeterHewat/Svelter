@@ -16,8 +16,6 @@ describe("resolvePagesSubdomain", () => {
   });
 
   test("falls back to project name", () => {
-    expect(resolvePagesSubdomain("extractora-web")).toBe(
-      "extractora-web.pages.dev",
-    );
+    expect(resolvePagesSubdomain("acme-web")).toBe("acme-web.pages.dev");
   });
 });
