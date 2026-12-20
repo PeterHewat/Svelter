@@ -51,12 +51,14 @@ function isStorageLike(value: unknown): value is StorageLike {
   );
 }
 
+/**
+ * Browser (or DOM test environment) `localStorage` only. Node's own global
+ * `localStorage` is never read: without `--localstorage-file` merely touching
+ * it prints an ExperimentalWarning, e.g. during the marketing prerender.
+ */
 function getNativeLocalStorage(): StorageLike | null {
   if (typeof window !== "undefined" && isStorageLike(window.localStorage)) {
     return window.localStorage;
-  }
-  if (isStorageLike(globalThis.localStorage)) {
-    return globalThis.localStorage as StorageLike;
   }
   return null;
 }

@@ -136,14 +136,14 @@ Stop on failure.
 
 Otherwise run **`bun run check`** first, then the matching test commands from [development.md](../../../docs/development.md#verify-gate-full) (run all that apply):
 
-| Changed paths                                | Test command(s)                                                                                         |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `convex/**`                                  | `bun run --filter @repo/convex test`                                                                    |
-| `apps/web/**`                                | `bun run --filter @repo/web test`; add `@repo/ui-svelte` / `@repo/utils` tests when those paths changed |
-| `apps/marketing/**`                          | `bun run --filter @repo/marketing test`                                                                 |
-| `packages/utils/**`                          | `bun run --filter @repo/utils test`                                                                     |
-| `packages/ui-svelte/**`                      | `bun run --filter @repo/ui-svelte test`                                                                 |
-| `packages/config/**`, `packages/env-core/**` | `bun run test:packages`                                                                                 |
+| Changed paths                                | Test command(s)                                                                     |
+| -------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `convex/**`                                  | `bun run --filter @repo/convex test`                                                |
+| `apps/web/**`                                | `bun run --filter @repo/web test`; add `@repo/utils` tests when those paths changed |
+| `apps/marketing/**`                          | `bun run --filter @repo/marketing test`                                             |
+| `packages/utils/**`                          | `bun run --filter @repo/utils test`                                                 |
+| `packages/ui-svelte/**`                      | None: no unit tests (`bun run check` runs svelte-check on it)                       |
+| `packages/config/**`, `packages/env-core/**` | `bun run test:packages`                                                             |
 
 Stop on failure.
 
@@ -151,11 +151,11 @@ Stop on failure.
 
 After the verify commands above succeed, run the same build/coverage steps as [ci.yml](../../../.github/workflows/ci.yml) for paths that job would run (stop on first failure):
 
-| Changed paths                                                                            | CI parity commands                                                                                                                                                                                                                                                                                                           |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/web/**` or shared packages that fan out to web                                     | `bun scripts/generate-convex.ts` (when Convex is linked or `CONVEX_DEPLOY_KEY` is set), then `bun run --filter @repo/web build`, `bun run --filter @repo/web test:coverage`, `bun run --filter @repo/ui-svelte test:coverage`, `bun run --filter @repo/utils test:coverage`, `bun run --filter @repo/utils test:integration` |
-| `apps/marketing/**`                                                                      | `bun run --filter @repo/marketing build`, `bun run --filter @repo/marketing test:coverage`                                                                                                                                                                                                                                   |
-| `packages/config/**`, `packages/env-core/**` (without full verify already covering them) | `bun run --filter @repo/config test:coverage`, `bun run --filter @repo/env-core test:coverage`                                                                                                                                                                                                                               |
+| Changed paths                                                                            | CI parity commands                                                                                                                                                                                                                                                         |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/web/**` or shared packages that fan out to web                                     | `bun scripts/generate-convex.ts` (when Convex is linked or `CONVEX_DEPLOY_KEY` is set), then `bun run --filter @repo/web build`, `bun run --filter @repo/web test:coverage`, `bun run --filter @repo/utils test:coverage`, `bun run --filter @repo/utils test:integration` |
+| `apps/marketing/**`                                                                      | `bun run --filter @repo/marketing build`, `bun run --filter @repo/marketing test:coverage`                                                                                                                                                                                 |
+| `packages/config/**`, `packages/env-core/**` (without full verify already covering them) | `bun run --filter @repo/config test:coverage`, `bun run --filter @repo/env-core test:coverage`                                                                                                                                                                             |
 
 Skip web Convex codegen/build when `CONVEX_DEPLOY_KEY` is unset and `convex/_generated/` is missing — note the gap and continue; CI will still gate the PR.
 

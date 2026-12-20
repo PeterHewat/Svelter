@@ -29,7 +29,7 @@
   </a>
   <ul class="space-y-1" role="list">
     {#each docs as doc (doc.slug)}
-      {@const href = localizedPath(lang, `docs/${doc.slug}`)}
+      {const href = $derived(localizedPath(lang, `docs/${doc.slug}`))}
       <li>
         <a
           {href}

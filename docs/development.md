@@ -12,14 +12,14 @@ Extended rules for Cursor, Claude Code, and Copilot (trimmed summary in [AGENTS.
 
 Path-scoped tests after `bun run check` (summary in [AGENTS.md](../AGENTS.md#verify-gate)):
 
-| Touched paths                                        | Command                                                                           |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `convex/**`                                          | `bun run --filter @repo/convex test`                                              |
-| `apps/web/**`                                        | `bun run --filter @repo/web test` (+ `@repo/ui-svelte` / `@repo/utils` if edited) |
-| `apps/marketing/**`                                  | `bun run --filter @repo/marketing test`                                           |
-| `packages/utils/**`, `packages/ui-svelte/**`         | matching `--filter`                                                               |
-| `packages/config/**`, `packages/env-core/**`         | `bun run test:packages`                                                           |
-| Multiple packages, root tooling, or finishing a task | `bun run verify`                                                                  |
+| Touched paths                                        | Command                                                       |
+| ---------------------------------------------------- | ------------------------------------------------------------- |
+| `convex/**`                                          | `bun run --filter @repo/convex test`                          |
+| `apps/web/**`                                        | `bun run --filter @repo/web test` (+ `@repo/utils` if edited) |
+| `apps/marketing/**`                                  | `bun run --filter @repo/marketing test`                       |
+| `packages/utils/**`                                  | `bun run --filter @repo/utils test`                           |
+| `packages/config/**`, `packages/env-core/**`         | `bun run test:packages`                                       |
+| Multiple packages, root tooling, or finishing a task | `bun run verify`                                              |
 
 ### Code review tooling
 
@@ -58,7 +58,7 @@ bun run typecheck             # scripts/ + every workspace's typecheck (artifact
 
 # Test
 bun run test                  # all workspaces with a test script
-bun run test:web              # @repo/web + ui-svelte + utils
+bun run test:web              # @repo/web + utils
 bun run test:packages         # @repo/config + env-core
 bun run test:integration      # @repo/utils integration tests only
 bun run --filter @repo/web test     # scoped (mirror CI path detection)

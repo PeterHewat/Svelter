@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 
 import { installWebAnalytics } from "./web-analytics";
 
@@ -6,6 +6,14 @@ const token = "0123456789abcdef0123456789abcdef";
 const beacons = () => document.head.querySelectorAll("script[data-cf-beacon]");
 
 describe("installWebAnalytics", () => {
+  beforeAll(() => {
+    // happy-dom refuses to fetch the beacon; treat that as a load, not an error.
+    const { happyDOM } = window as unknown as {
+      happyDOM: { settings: { handleDisabledFileLoadingAsSuccess: boolean } };
+    };
+    happyDOM.settings.handleDisabledFileLoadingAsSuccess = true;
+  });
+
   afterEach(() => {
     for (const script of beacons()) script.remove();
   });

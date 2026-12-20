@@ -22,6 +22,6 @@
 <Hero />
 
 {#each homepageSections as section (section.key)}
-  {@const SectionComponent = section.component}
+  {const SectionComponent = $derived(section.component)}
   <SectionComponent {...section.props ?? {}} />
 {/each}

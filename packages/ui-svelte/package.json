@@ -13,9 +13,7 @@
     }
   },
   "scripts": {
-    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
-    "test": "bun test --isolate --pass-with-no-tests",
-    "test:coverage": "bun test --isolate --coverage --pass-with-no-tests"
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
     "@repo/tokens": "workspace:*",

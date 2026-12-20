@@ -58,7 +58,7 @@
     "verify": "bun scripts/verify.ts",
     "test": "bun run --filter '*' test && bun run test:scripts",
     "test:scripts": "bun test scripts/lib/",
-    "test:web": "bun run --filter @repo/web test && bun run --filter @repo/ui-svelte test && bun run --filter @repo/utils test",
+    "test:web": "bun run --filter @repo/web test && bun run --filter @repo/utils test",
     "test:packages": "bun run --filter @repo/config test && bun run --filter @repo/env-core test",
     "test:integration": "bun run --filter @repo/utils test:integration",
     "e2e:install": "bun run --filter @repo/web e2e:install chromium firefox",

@@ -31,6 +31,7 @@
   "ignorePatterns": [
     "**/_generated/**",
     ".agents/skills/**",
+    ".claude/skills/**",
     "apps/marketing/static/init.js",
     "**/.svelte-kit/**",
     "**/build/**",
