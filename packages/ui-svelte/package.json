@@ -27,6 +27,7 @@
   "devDependencies": {
     "@repo/config": "workspace:*",
     "@repo/test-utils": "workspace:*",
+    "@sveltejs/ts-content-mapper": "catalog:",
     "svelte": "catalog:",
     "svelte-check": "catalog:"
   }

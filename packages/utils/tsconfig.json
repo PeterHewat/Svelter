@@ -2,13 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "types": ["node", "bun-types/vitest"],
-    "composite": true,
-    "declaration": true,
-    "emitDeclarationOnly": true,
-    "noEmit": false,
-    "outDir": "dist"
+    "noEmit": true
   },
-  "include": ["src/**/*.ts", "setupTests.ts"],
-  "exclude": ["dist"],
-  "references": [{ "path": "../env-core" }, { "path": "../test-utils" }]
+  "include": ["src/**/*.ts", "setupTests.ts"]
 }

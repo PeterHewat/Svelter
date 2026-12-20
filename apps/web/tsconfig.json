@@ -1,7 +1,6 @@
 {
   "extends": ["$app/tsconfig", "../../tsconfig.paths.json"],
   "compilerOptions": {
-    "composite": true,
     "noEmit": true,
     "skipLibCheck": true,
     "allowImportingTsExtensions": true
@@ -14,10 +13,9 @@
     "*.ts"
   ],
   "exclude": ["src/service-worker"],
-  "references": [
-    { "path": "../../convex" },
-    { "path": "../../packages/config" },
-    { "path": "../../packages/utils" },
-    { "path": "../../packages/ui-svelte" }
+  "contentMappers": [
+    {
+      "package": "@sveltejs/ts-content-mapper"
+    }
   ]
 }

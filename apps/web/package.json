@@ -33,13 +33,14 @@
     "@repo/test-utils": "workspace:*",
     "@sveltejs/adapter-static": "catalog:",
     "@sveltejs/kit": "catalog:",
+    "@sveltejs/ts-content-mapper": "catalog:",
     "@sveltejs/vite-plugin-svelte": "catalog:",
     "@tailwindcss/vite": "catalog:",
     "rollup-plugin-visualizer": "^7.3.0",
     "svelte": "catalog:",
     "svelte-check": "catalog:",
     "tailwindcss": "catalog:",
-    "typescript": "~6.0.3",
+    "typescript": "catalog:",
     "vite": "catalog:"
   },
   "imports": {

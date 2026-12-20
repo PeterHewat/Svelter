@@ -10,7 +10,7 @@ This repository is a **small Bun workspace monorepo** (two apps, several package
 
 - Root and workspace `package.json` scripts
 - `bun run --filter <workspace> <script>`
-- TypeScript project references, followed by `bun check` (solution `typecheck`)
+- Per-workspace `typecheck` scripts (`bun check`, or `svelte-check` where there are `.svelte` files) listed in the root `typecheck`
 - GitHub Actions running **every job on every PR**, each with a cached `bun install --frozen-lockfile`
 
 Teams scaling monorepos often adopt **Turborepo** (pipeline + remote cache) or **Nx** (project graph, generators, boundary rules). Both add concepts, config surface, and CI entrypoints that compete with the template’s goal: stay Bun-centric and easy to understand on day one.
@@ -21,14 +21,14 @@ Teams scaling monorepos often adopt **Turborepo** (pipeline + remote cache) or *
 
 **Do** invest in Bun-native orchestration and CI efficiency:
 
-| Area                   | Approach                                                                                                                                                                                               |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Local tasks            | Root scripts (`dev`, `generate`, `test`, `lint`, …) and `bun run --filter @repo/*`                                                                                                                     |
-| TypeScript build graph | `tsconfig.json` references, checked by `bun check` / `typecheck` without emitting (see [monorepo-structure.md](../monorepo-structure.md#typecheck-vs-build))                                           |
-| Affected work in CI    | None: every PR runs every job (a few minutes in all). Path-based selection was removed because it saved little and let gaps through                                                                    |
-| CI install time        | `.github/actions/setup-bun` caches `node_modules` + Bun install cache (key includes `bun-revision` + `bun.lock`); `--ignore-scripts` in CI; fewer jobs (checks, web, marketing share one install each) |
-| Boundaries             | Document in [ADR-002](./002-package-boundary-authoring.md); enforce with `bun lint` `no-restricted-imports` rules as the repo matures—not via Nx module boundaries                                     |
-| Per-surface tests      | Prefer explicit scripts (`test:web`, package-level `test`) over a single growing `bun run --filter '*' test` as workspaces multiply                                                                    |
+| Area                | Approach                                                                                                                                                                                                        |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Local tasks         | Root scripts (`dev`, `generate`, `test`, `lint`, …) and `bun run --filter @repo/*`                                                                                                                              |
+| TypeScript checking | No build graph: each workspace type-checks its own `noEmit` tsconfig, resolving other packages' source through `tsconfig.paths.json` (see [monorepo-structure.md](../monorepo-structure.md#typecheck-vs-build)) |
+| Affected work in CI | None: every PR runs every job (a few minutes in all). Path-based selection was removed because it saved little and let gaps through                                                                             |
+| CI install time     | `.github/actions/setup-bun` caches `node_modules` + Bun install cache (key includes `bun-revision` + `bun.lock`); `--ignore-scripts` in CI; fewer jobs (checks, web, marketing share one install each)          |
+| Boundaries          | Document in [ADR-002](./002-package-boundary-authoring.md); enforce with `bun lint` `no-restricted-imports` rules as the repo matures—not via Nx module boundaries                                              |
+| Per-surface tests   | Prefer explicit scripts (`test:web`, package-level `test`) over a single growing `bun run --filter '*' test` as workspaces multiply                                                                             |
 
 Adopters may add Turborepo or Nx in their fork; supersede this ADR if they do.
 

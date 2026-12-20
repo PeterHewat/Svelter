@@ -2,13 +2,12 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "types": ["node", "bun-types/vitest"],
-    "composite": true,
-    "declaration": true,
-    "emitDeclarationOnly": true,
-    "noEmit": false,
-    "outDir": "dist"
+    "noEmit": true
   },
   "include": ["src/**/*.ts", "src/**/*.svelte"],
-  "exclude": ["dist"],
-  "references": [{ "path": "../utils" }]
+  "contentMappers": [
+    {
+      "package": "@sveltejs/ts-content-mapper"
+    }
+  ]
 }
