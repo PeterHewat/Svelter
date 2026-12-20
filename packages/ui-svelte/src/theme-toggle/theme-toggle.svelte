@@ -2,11 +2,12 @@
   import { cn } from "@repo/utils";
   import { iconButtonClass } from "@repo/utils/chrome";
   import {
+    type ResolvedTheme,
     themeToggleAriaLabel,
     themeToggleTitle,
     useThemeStore,
-    type ResolvedTheme,
   } from "@repo/utils/theme";
+
   import { chromeIconSizeClasses } from "../icon-chrome";
   import MoonIcon from "../icons/moon-icon.svelte";
   import SunIcon from "../icons/sun-icon.svelte";

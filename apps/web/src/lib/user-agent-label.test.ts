@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+
 import { userAgentLabel } from "./user-agent-label";
 
 test.each([

@@ -8,7 +8,7 @@ This package is internal to the monorepo. Import via path alias or subpath:
 
 ```ts
 import { cn } from "@repo/utils";
-import { loadEnv, asString, asInt, asBoolean } from "@repo/utils/env";
+import { asBoolean, asInt, asString, loadEnv } from "@repo/utils/env";
 import { useThemeStore } from "@repo/utils/theme";
 ```
 
@@ -37,7 +37,7 @@ cn("base", { active: isActive, disabled: isDisabled });
 Type-safe environment variable loader.
 
 ```ts
-import { loadEnv, asString, asInt, asBoolean } from "@repo/utils/env";
+import { asBoolean, asInt, asString, loadEnv } from "@repo/utils/env";
 
 const env = loadEnv({
   DATABASE_URL: { key: "DATABASE_URL", parse: asString },

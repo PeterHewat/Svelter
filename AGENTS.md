@@ -31,11 +31,11 @@ Before finishing, run what applies:
 | Change                                   | Command                                                            |
 | ---------------------------------------- | ------------------------------------------------------------------ |
 | Docs / Markdown only                     | `bun scripts/assert-docs-links.ts`                                 |
-| Any `.ts` / `.js` / `.svelte`            | `bunx organize-imports-cli <paths>`, then `bun run check`          |
+| Any `.ts` / `.js` / `.svelte`            | `bun run check`                                                    |
 | `apps/marketing/src/content/**`          | also `bun run --filter @repo/marketing build`                      |
 | Feature complete or broad config changes | `bun run verify` (codegen, lint, types, tests, builds, JS budgets) |
 
-`bun run check` formats with `bun fmt` before linting, so don't hand-format (`bun lint --no-script --fix <paths>` applies safe lint fixes; formatting lives in `bunfig.toml` `[fmt]`, lint rules in `.oxlintrc.json`). Markdown links resolve relative to the containing file and broken links fail the check; use inline code for paths that don't exist yet or are gitignored. Browser E2E is a separate gate. Report which checks you ran.
+`bun run check` formats with `bun fmt` (which also sorts imports) before linting, so don't hand-format or reorder imports (`bun lint --no-script --fix <paths>` applies safe lint fixes; formatting lives in `bunfig.toml` `[fmt]`, lint rules in `.oxlintrc.json`). Markdown links resolve relative to the containing file and broken links fail the check; use inline code for paths that don't exist yet or are gitignored. Browser E2E is a separate gate. Report which checks you ran.
 
 ## Generated artifacts
 

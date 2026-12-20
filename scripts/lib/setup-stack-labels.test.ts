@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+
 import { setupStackBadge } from "./setup-stack-labels";
 
 describe("setupStackBadge", () => {

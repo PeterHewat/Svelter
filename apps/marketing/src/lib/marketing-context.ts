@@ -1,5 +1,6 @@
-import { createMarketingT, type Locale, type MarketingT } from "#lib/i18n.ts";
 import { getContext, setContext } from "svelte";
+
+import { createMarketingT, type Locale, type MarketingT } from "#lib/i18n.ts";
 
 const MARKETING_CONTEXT = Symbol("marketing-context");
 

@@ -1,9 +1,10 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+
 import {
+  type GitHubRepo,
   shouldRebrandFromTemplate,
   TEMPLATE_PRODUCT_NAME,
-  type GitHubRepo,
 } from "./repo-identity";
 
 /** `.gitignore` entry for setup metadata in the upstream Svelter template repo. */

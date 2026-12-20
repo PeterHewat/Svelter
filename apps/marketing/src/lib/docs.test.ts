@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { getAllDocs, getDoc } from "./docs";
 
 describe("docs", () => {

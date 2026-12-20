@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+
 import {
   defaultE2eEmail,
   E2E_EMAIL_WITHOUT_APEX,

@@ -8,6 +8,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+
 import { readProductTagline, writeProductTagline } from "./product-tagline";
 
 const MULTILINE_PRODUCT_TS = `export const PRODUCT_NAME = "Svelter";

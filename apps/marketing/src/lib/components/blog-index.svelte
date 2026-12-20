@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { useMarketingLang, useMarketingT } from "#lib/marketing-context.ts";
   import { localizedPath } from "#lib/locale-path.ts";
+  import { useMarketingLang, useMarketingT } from "#lib/marketing-context.ts";
   import type { BlogPost } from "#lib/posts.ts";
 
   interface Props {

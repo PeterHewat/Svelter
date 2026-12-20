@@ -2,11 +2,12 @@
 /* eslint-disable no-console -- CLI output */
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+
 import {
   assertJavaScriptBudget,
-  measureJavaScript,
   type BundleFile,
   type JsBudget,
+  measureJavaScript,
 } from "./lib/bundle-budget.ts";
 
 /**

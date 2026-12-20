@@ -4,6 +4,7 @@
  * Runs codegen: Convex (when linked).
  */
 import { resolve } from "node:path";
+
 import { hasConvexGenerated, isConvexLinked } from "./lib/convex-link";
 
 const root = resolve(import.meta.dir, "..");

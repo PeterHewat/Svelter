@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+
 import { hasGhActionsScopes, parseGhTokenScopes } from "./gh-secrets";
 
 describe("parseGhTokenScopes", () => {

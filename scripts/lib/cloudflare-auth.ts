@@ -1,6 +1,7 @@
 /* eslint-disable no-console -- CLI wizard */
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
+
 import { resolveCloudflareAccountId } from "./cloudflare-api";
 import { readEnvFile, upsertEnvKeys } from "./env-file";
 import { printManualAction } from "./manual-action";

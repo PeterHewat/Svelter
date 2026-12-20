@@ -1,4 +1,4 @@
-import { cn, type ClassValue } from "@repo/utils";
+import { type ClassValue, cn } from "@repo/utils";
 
 /** Size variants for icons inside {@link chromeIconClass} buttons (matches `iconButtonClass`). */
 export const chromeIconSizeClasses = {

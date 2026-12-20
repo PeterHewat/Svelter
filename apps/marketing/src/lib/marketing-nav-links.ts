@@ -1,9 +1,9 @@
 import type { Locale, MarketingTranslationKey } from "#lib/i18n.ts";
 import {
+  type LegalPage,
   localizedAnchor,
   localizedLegalPath,
   localizedPath,
-  type LegalPage,
 } from "#lib/locale-path.ts";
 import { isMarketingSectionVisible } from "#lib/marketing-content.ts";
 

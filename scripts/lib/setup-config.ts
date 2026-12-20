@@ -1,5 +1,6 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+
 import type { GitHubRepo } from "./repo-identity";
 
 /** GitHub secret sync steps performed by setup (`gh secret set`). */

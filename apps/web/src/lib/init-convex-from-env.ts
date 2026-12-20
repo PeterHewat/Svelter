@@ -1,6 +1,7 @@
+import { setupConvex } from "convex-svelte";
+
 import { isBackendEnabled } from "#lib/backend.ts";
 import { loadWebEnv } from "#lib/web-env.ts";
-import { setupConvex } from "convex-svelte";
 
 /**
  * Configure Convex during component initialization.

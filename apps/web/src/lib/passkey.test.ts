@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+
 import { isPasskeyCeremonyCancelled, passkeyRpIdCoversHost } from "./passkey";
 
 describe("passkeyRpIdCoversHost", () => {

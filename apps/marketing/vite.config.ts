@@ -1,3 +1,5 @@
+import { resolve } from "node:path";
+
 import {
   createRepoAliases,
   dedupeWebVite,
@@ -10,8 +12,8 @@ import {
 import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { buildSync } from "esbuild";
-import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
+
 import { marketingBuildConstants } from "./build-constants.ts";
 import { kitConfig } from "./kit.config.ts";
 

@@ -2,6 +2,7 @@
   import { cn } from "@repo/utils";
   import type { Snippet } from "svelte";
   import type { HTMLButtonAttributes } from "svelte/elements";
+
   import type { ButtonSize, ButtonVariant } from "./index";
 
   type Props = Omit<HTMLButtonAttributes, "class"> & {

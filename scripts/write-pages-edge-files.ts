@@ -13,6 +13,7 @@
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+
 import { inlineScriptCspHashesFromBuildDir } from "../packages/config/csp-hashes";
 import {
   marketingPagesHeadersFile,

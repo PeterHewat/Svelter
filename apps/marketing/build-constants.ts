@@ -1,9 +1,10 @@
+import { execSync } from "node:child_process";
+
 import { resolveGithubRepoUrl } from "@repo/config/github-repo";
 import {
   bakedApexMarketingOrigin,
   bakedApexProductOrigin,
 } from "@repo/config/validate-domain";
-import { execSync } from "node:child_process";
 
 /** Globals the marketing build bakes in (declared in `src/*.d.ts`). */
 export type MarketingBuildConstants = {

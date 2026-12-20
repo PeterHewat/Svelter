@@ -1,8 +1,9 @@
 <script lang="ts">
   import { cn } from "@repo/utils";
+
   import type { DocPage } from "#lib/docs.ts";
-  import { useMarketingLang, useMarketingT } from "#lib/marketing-context.ts";
   import { localizedPath } from "#lib/locale-path.ts";
+  import { useMarketingLang, useMarketingT } from "#lib/marketing-context.ts";
 
   interface Props {
     docs: DocPage[];

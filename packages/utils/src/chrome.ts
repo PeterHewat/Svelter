@@ -1,5 +1,5 @@
 import { focusRing, iconButtonFocusRing } from "./focus";
-import { cn, type ClassValue } from "./index";
+import { type ClassValue, cn } from "./index";
 
 /** Fixed site header shell (web + marketing). */
 export const siteHeaderClass =

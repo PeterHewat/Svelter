@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
+
 import { installWebAnalytics } from "./web-analytics";
 
 const token = "0123456789abcdef0123456789abcdef";

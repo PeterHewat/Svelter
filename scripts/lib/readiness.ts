@@ -1,6 +1,7 @@
 /* eslint-disable no-console -- CLI output via setup */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+
 import {
   E2E_MIN_PASSWORD_LENGTH,
   isPlaceholderE2eEmail,

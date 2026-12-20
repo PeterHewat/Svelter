@@ -1,7 +1,9 @@
-import { defineConfig, devices } from "@playwright/test";
-import { webDevOrigin } from "@repo/config/dev-ports";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+
+import { defineConfig, devices } from "@playwright/test";
+import { webDevOrigin } from "@repo/config/dev-ports";
+
 import {
   E2E_AUTH_STATE,
   isPlaywrightUiOnly,

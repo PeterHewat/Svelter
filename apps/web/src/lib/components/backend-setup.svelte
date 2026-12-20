@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { useTranslation } from "#lib/i18n.ts";
   import { isBackendEnabled } from "#lib/backend.ts";
+  import { useTranslation } from "#lib/i18n.ts";
 
   const { t } = useTranslation();
 </script>

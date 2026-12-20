@@ -6,6 +6,7 @@
  * API: their inferred types cannot be named in declaration output (TS2883).
  */
 import { createApi } from "@convex-dev/better-auth";
+
 import { createAuthOptions } from "../auth";
 import type { ComponentApi } from "./_generated/component.js";
 import schema from "./schema";

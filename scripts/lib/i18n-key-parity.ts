@@ -1,12 +1,13 @@
-import {
-  flattenTranslations,
-  SUPPORTED_LOCALES,
-  type Locale,
-  type TranslationDictionary,
-} from "@repo/utils/i18n";
 import { readdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+
+import {
+  flattenTranslations,
+  type Locale,
+  SUPPORTED_LOCALES,
+  type TranslationDictionary,
+} from "@repo/utils/i18n";
 
 export const CANONICAL_LOCALE: Locale = "en";
 export const WEB_LOCALES_DIR = "apps/web/src/lib/locales";

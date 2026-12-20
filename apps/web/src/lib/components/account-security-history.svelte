@@ -1,6 +1,7 @@
 <script lang="ts">
   import { api } from "@convex/api";
   import { useQuery } from "convex-svelte";
+
   import { convexAuthReady } from "#lib/convex-auth-ready.svelte.ts";
   import { useTranslation } from "#lib/i18n.ts";
   import { userAgentLabel } from "#lib/user-agent-label.ts";

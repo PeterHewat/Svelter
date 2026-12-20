@@ -6,7 +6,7 @@ Extended rules for Cursor, Claude Code, and Copilot (trimmed summary in [AGENTS.
 
 ### Formatting
 
-`bun fmt` is the formatter, configured in the `[fmt]` section of `bunfig.toml` (Prettier-compatible options; Svelte and Tailwind class sorting are built in; `.gitignore` is honoured). Nobody formats by hand: `bun run check` formats the tree first and the pre-commit hook formats staged files. CI runs `bun fmt --check` via `bun run format`.
+`bun fmt` is the formatter, configured in the `[fmt]` section of `bunfig.toml` (Prettier-compatible options; Svelte, Tailwind class sorting and import sorting are built in; `.gitignore` is honoured). Imports are grouped as `node:` builtins, packages, then local `#lib` / relative paths; side-effect imports such as CSS keep their place. Turn off your editor's organize-imports on save, or it will fight this order. Nobody formats by hand: `bun run check` formats the tree first and the pre-commit hook formats staged files. CI runs `bun fmt --check` via `bun run format`.
 
 ### Verify gate (full)
 
@@ -141,7 +141,7 @@ Marketing content: `apps/marketing/src/routes/`, shared theme in `src/app.css`. 
 Generic loader for non-Vite contexts (do not use raw `process.env` in app code). Web and Convex have dedicated wrappers — see [monorepo-structure.md#environment-variables-three-layers](./monorepo-structure.md#environment-variables-three-layers).
 
 ```ts
-import { loadEnv, asString, asBoolean, asInt } from "@repo/utils/env";
+import { asBoolean, asInt, asString, loadEnv } from "@repo/utils/env";
 
 const env = loadEnv({
   PUBLIC_CONVEX_URL: { key: "PUBLIC_CONVEX_URL", parse: asString },
@@ -166,9 +166,10 @@ Sample schema and handlers: `convex/schema.ts`, `convex/tasks.ts`, `convex/model
 ```ts
 import { convexTest } from "convex-test";
 import { expect, test } from "vitest";
+
 import { api } from "./_generated/api";
-import schema from "./schema";
 import { modules } from "./_test.setup";
+import schema from "./schema";
 
 test("create inserts a task for the signed-in user", async () => {
   const t = convexTest(schema, modules).withIdentity({ subject: "user_abc" });

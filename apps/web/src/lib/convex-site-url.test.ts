@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+
 import { convexSiteUrl } from "./convex-site-url";
 
 test("convexSiteUrl maps cloud deployment to site origin", () => {

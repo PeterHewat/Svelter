@@ -1,6 +1,6 @@
 import {
-  NAV_HOME_HIGHLIGHT,
   createNavHighlightPersistence,
+  NAV_HOME_HIGHLIGHT,
 } from "@repo/utils/nav-highlight";
 import {
   animateNavIndicatorBetween,
@@ -9,6 +9,7 @@ import {
   positionNavIndicator,
   subscribeNavIndicator,
 } from "@repo/utils/nav-indicator";
+
 import { HEADER_OFFSET } from "./constants";
 import { markHashIntent } from "./hash-intent";
 import { wireDetailsMenus } from "./locale-links";

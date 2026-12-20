@@ -1,4 +1,5 @@
 import { afterEach, expect, test } from "vitest";
+
 import { requireEnv } from "./env";
 
 const ENV_KEY = "TEST_REQUIRE_ENV_KEY";

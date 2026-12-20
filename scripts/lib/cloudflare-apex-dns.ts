@@ -3,11 +3,11 @@ import { deriveProductionHostnames } from "../../packages/config/hostnames";
 import { hasApexDomain } from "../../packages/config/validate-domain";
 import {
   CloudflareApiError,
+  type CloudflareZone,
   findPagesProjectByName,
   findZoneByName,
   formatCloudflareApiError,
   isCloudflareAuthError,
-  type CloudflareZone,
 } from "./cloudflare-api";
 import {
   getSessionCloudflareApiToken,

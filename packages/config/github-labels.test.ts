@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { GITHUB_LABELS, githubLabelCreateArgs } from "./github-labels";
 
 describe("github-labels", () => {

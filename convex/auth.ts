@@ -5,6 +5,7 @@ import { convex, crossDomain } from "@convex-dev/better-auth/plugins";
 import { betterAuth, type BetterAuthOptions } from "better-auth/minimal";
 import { emailOTP, oneTap } from "better-auth/plugins";
 import type { AuthConfig } from "convex/server";
+
 import { components, internal } from "./_generated/api";
 import type { DataModel } from "./_generated/dataModel";
 import type { ActionCtx, MutationCtx } from "./_generated/server";

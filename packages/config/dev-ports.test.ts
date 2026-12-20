@@ -1,10 +1,11 @@
 import { describe, expect, test } from "vitest";
+
 import {
   MARKETING_DEV_PORT,
   MARKETING_PREVIEW_PORT,
+  marketingDevOrigin,
   WEB_DEV_PORT,
   WEB_PREVIEW_PORT,
-  marketingDevOrigin,
   webDevOrigin,
 } from "./dev-ports";
 

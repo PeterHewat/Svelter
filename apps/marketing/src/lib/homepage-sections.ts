@@ -1,3 +1,5 @@
+import type { Component } from "svelte";
+
 import About from "#lib/components/about.svelte";
 import CtaBand from "#lib/components/cta-band.svelte";
 import Faq from "#lib/components/faq.svelte";
@@ -10,7 +12,6 @@ import {
   isMarketingSectionVisible,
   type MarketingSectionKey,
 } from "#lib/marketing-content.ts";
-import type { Component } from "svelte";
 
 type HomepageSection = {
   key: MarketingSectionKey;

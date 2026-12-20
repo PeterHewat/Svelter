@@ -1,10 +1,11 @@
 <script lang="ts">
-  import { useTranslation } from "#lib/i18n.ts";
-  import BackendSetup from "#lib/components/backend-setup.svelte";
-  import { isAuthEnabled } from "#lib/backend.ts";
-  import { marketingHomeHref } from "#lib/marketing-link.ts";
-  import { useThemeStore } from "@repo/utils/theme";
   import { focusRing } from "@repo/utils/focus";
+  import { useThemeStore } from "@repo/utils/theme";
+
+  import { isAuthEnabled } from "#lib/backend.ts";
+  import BackendSetup from "#lib/components/backend-setup.svelte";
+  import { useTranslation } from "#lib/i18n.ts";
+  import { marketingHomeHref } from "#lib/marketing-link.ts";
 
   const { t, locale } = useTranslation();
   const themeStore = useThemeStore;

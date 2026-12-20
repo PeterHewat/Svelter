@@ -1,4 +1,5 @@
 import type { UserIdentity } from "convex/server";
+
 import { anonAuthIssuer } from "./anon_issuer";
 import { ANON_USER_ID_PREFIX } from "./constants";
 import { requireEnv } from "./env";

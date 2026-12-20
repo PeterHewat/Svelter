@@ -1,11 +1,12 @@
 <script lang="ts">
   import { cn } from "@repo/utils";
   import { navLinkClass } from "@repo/utils/chrome";
+
   import {
+    type Locale,
     MARKETING_LOCALES,
     mt,
     SUPPORTED_LOCALES,
-    type Locale,
   } from "#lib/i18n.ts";
   import { localizedPath } from "#lib/locale-path.ts";
 
