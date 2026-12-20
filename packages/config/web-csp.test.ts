@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+
 import { buildWebContentSecurityPolicy } from "./web-csp";
 
 describe("buildWebContentSecurityPolicy", () => {

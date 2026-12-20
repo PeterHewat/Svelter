@@ -13,9 +13,7 @@
     }
   },
   "scripts": {
-    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
-    "test": "vitest run --passWithNoTests",
-    "test:coverage": "vitest run --coverage --passWithNoTests"
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
     "@repo/tokens": "workspace:*",
@@ -27,8 +25,7 @@
   "devDependencies": {
     "@repo/config": "workspace:*",
     "@repo/test-utils": "workspace:*",
-    "@sveltejs/vite-plugin-svelte": "catalog:",
-    "@testing-library/svelte": "^5.4.2",
+    "@sveltejs/ts-content-mapper": "catalog:",
     "svelte": "catalog:",
     "svelte-check": "catalog:"
   }

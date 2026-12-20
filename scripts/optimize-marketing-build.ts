@@ -6,6 +6,7 @@
  * bun scripts/optimize-marketing-build.ts
  */
 import { resolve } from "node:path";
+
 import { optimizeMarketingBuild } from "./lib/optimize-marketing-build";
 
 const buildDir = resolve(import.meta.dir, "../apps/marketing/build");

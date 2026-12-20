@@ -4,6 +4,7 @@
  * Exits 1 when web locale files diverge from English keys or `SUPPORTED_LOCALES`.
  */
 import { resolve } from "node:path";
+
 import { checkI18nKeyParity } from "./lib/i18n-key-parity";
 
 const root = resolve(import.meta.dir, "..");

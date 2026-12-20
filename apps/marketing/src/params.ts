@@ -1,4 +1,4 @@
-import { SUPPORTED_LOCALES, type Locale } from "@repo/utils/i18n";
+import { type Locale, SUPPORTED_LOCALES } from "@repo/utils/i18n";
 import { defineParams } from "@sveltejs/kit/params";
 
 /** Locale matcher for `[lang=locale]` routes, with inferred locale types. */

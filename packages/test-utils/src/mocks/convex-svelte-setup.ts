@@ -1,5 +1,6 @@
 /**
- * Vitest setup for convex-svelte — stub Convex client context when needed.
+ * `bun test` preload for convex-svelte — stubs the Convex client hooks so tests
+ * never reach a live deployment.
  */
 import { vi } from "vitest";
 

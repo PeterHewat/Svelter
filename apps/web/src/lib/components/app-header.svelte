@@ -8,10 +8,11 @@
     ThemeToggle,
   } from "@repo/ui-svelte";
   import { siteHeaderClass } from "@repo/utils/chrome";
-  import AuthAccountButton from "#lib/components/auth-account-button.svelte";
+
   import { getAppNavLinks } from "#lib/app-nav-links.ts";
   import { openAuthModal } from "#lib/auth-ui.svelte.ts";
   import { isAuthEnabled } from "#lib/backend.ts";
+  import AuthAccountButton from "#lib/components/auth-account-button.svelte";
   import { useTranslation } from "#lib/i18n.ts";
 
   type HeaderMode = "anonymous" | "loading" | "ready";

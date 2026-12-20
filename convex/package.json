@@ -9,19 +9,18 @@
     "deploy": "cd .. && bunx convex deploy",
     "build": "bun check --no-script",
     "typecheck": "bun check --no-script",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test": "bun test --isolate",
+    "test:coverage": "bun test --isolate --coverage"
   },
   "dependencies": {
     "@better-auth/passkey": "catalog:",
     "@convex-dev/better-auth": "catalog:",
-    "@convex-dev/rate-limiter": "^0.4.3",
+    "@convex-dev/rate-limiter": "^0.5.0",
     "better-auth": "catalog:",
     "convex": "catalog:",
     "jose": "catalog:"
   },
   "devDependencies": {
-    "@edge-runtime/vm": "^5.0.0",
-    "convex-test": "^0.0.75"
+    "convex-test": "^0.0.76"
   }
 }

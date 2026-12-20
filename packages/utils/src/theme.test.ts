@@ -1,14 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
 import { clearPersistedStorage, getLocalStorageOrMemory } from "./storage";
 import {
   applyThemeToDOM,
   getSystemTheme,
+  type ResolvedTheme,
   resolveTheme,
+  type ThemeMode,
   themeToggleAriaLabel,
   themeToggleTitle,
   useThemeStore,
-  type ResolvedTheme,
-  type ThemeMode,
 } from "./theme";
 
 // Mock matchMedia

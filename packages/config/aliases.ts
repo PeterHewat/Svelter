@@ -43,7 +43,7 @@ function resolveRepoPaths(
 }
 
 /**
- * Builds Vite/Vitest `resolve.alias` entries for selected workspace packages.
+ * Builds Vite `resolve.alias` entries for selected workspace packages.
  *
  * @param keys - Package alias keys to include
  * @returns Map of alias → absolute path under the repo root
@@ -65,7 +65,7 @@ export function createRepoAliases(
   return merged;
 }
 
-/** Aliases used by `apps/web` (Vite + Vitest). */
+/** Aliases used by `apps/web` (Vite). */
 export const webAliasKeys = [
   "@repo/utils",
   "@repo/ui-svelte",
@@ -78,17 +78,6 @@ export const webAliasKeys = [
 export const marketingAliasKeys = [
   "@repo/utils",
   "@repo/ui-svelte",
-] as const satisfies readonly RepoAliasKey[];
-
-/** Aliases used by `packages/ui-svelte` Vitest. */
-export const uiSvelteAliasKeys = [
-  "@repo/utils",
-  "@repo/test-utils",
-] as const satisfies readonly RepoAliasKey[];
-
-/** Aliases used by `packages/utils` Vitest. */
-export const utilsAliasKeys = [
-  "@repo/test-utils",
 ] as const satisfies readonly RepoAliasKey[];
 
 export const dedupeWebVite = ["zustand"] as const;

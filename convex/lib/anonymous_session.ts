@@ -1,5 +1,6 @@
 import { ConvexError } from "convex/values";
-import { SignJWT, importPKCS8 } from "jose";
+import { importPKCS8, SignJWT } from "jose";
+
 import { internal } from "../_generated/api";
 import type { ActionCtx } from "../_generated/server";
 import { createAnonymousUserId } from "../model/users";

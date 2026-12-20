@@ -1,10 +1,11 @@
 import type { FlattenKeys } from "@repo/utils";
 import {
+  type Locale,
   registerTranslations,
   SUPPORTED_LOCALES,
   t,
-  type Locale,
 } from "@repo/utils/i18n";
+
 import de from "./locales/de";
 import en from "./locales/en";
 import es from "./locales/es";

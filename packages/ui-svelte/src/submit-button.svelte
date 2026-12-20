@@ -1,7 +1,8 @@
 <script lang="ts">
-  import Button from "./button.svelte";
   import type { Snippet } from "svelte";
   import type { HTMLButtonAttributes } from "svelte/elements";
+
+  import Button from "./button.svelte";
   import type { ButtonSize, ButtonVariant } from "./index";
 
   type Props = Omit<HTMLButtonAttributes, "class"> & {

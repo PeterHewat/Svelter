@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+
 import { maskSecret } from "./prompt";
 
 describe("maskSecret", () => {

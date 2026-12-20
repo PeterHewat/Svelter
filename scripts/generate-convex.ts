@@ -5,6 +5,7 @@
  * Fails with remediation when not linked or codegen fails (no committed stubs).
  */
 import { resolve } from "node:path";
+
 import {
   CONVEX_CODEGEN_FAILED_HELP,
   CONVEX_LINK_HELP,

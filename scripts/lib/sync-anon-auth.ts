@@ -1,5 +1,6 @@
 /* eslint-disable no-console -- CLI */
 import { exportJWK, exportPKCS8, generateKeyPair } from "jose";
+
 import { isPlaceholderEnvValue } from "../../packages/config/env-placeholders";
 import { getConvexEnvVar, setConvexEnvVar } from "./convex-env";
 import { isConvexLinked } from "./convex-link";

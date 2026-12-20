@@ -3,7 +3,7 @@
   import { SiteFooter } from "@repo/ui-svelte";
   import { siteMainContainerClass } from "@repo/utils/chrome";
   import { onMount } from "svelte";
-  import AppHeader from "#lib/components/app-header.svelte";
+
   import {
     authLoad,
     getAuthShell,
@@ -11,6 +11,7 @@
     requestAuthLoad,
   } from "#lib/auth-load.svelte.ts";
   import { needsAuthForRoute } from "#lib/auth-routes.ts";
+  import AppHeader from "#lib/components/app-header.svelte";
   import { useTranslation } from "#lib/i18n.ts";
 
   interface Props {

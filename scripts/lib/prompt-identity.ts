@@ -19,15 +19,15 @@ import { writeProductName } from "./product-name";
 import { readProductTagline, writeProductTagline } from "./product-tagline";
 import { promptLine } from "./prompt";
 import {
+  type GitHubRepo,
   productNameFromRepo,
   productNameToSlug,
-  type GitHubRepo,
 } from "./repo-identity";
 import {
   buildSetupConfig,
   readSetupConfig,
-  writeSetupConfig,
   type SetupConfig,
+  writeSetupConfig,
 } from "./setup-config";
 
 /**

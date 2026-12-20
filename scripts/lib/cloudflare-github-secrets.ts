@@ -21,9 +21,9 @@ import { requireManualAction } from "./manual-action";
 import type { SetupBootstrapOptions } from "./setup-args";
 import { canAutomateGh, type SetupCliContext } from "./setup-cli";
 import {
+  type CloudflareSetupMeta,
   markCloudflareGithubSecretsSynced,
   readSetupConfig,
-  type CloudflareSetupMeta,
   type SetupConfig,
 } from "./setup-config";
 

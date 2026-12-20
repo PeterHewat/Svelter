@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+
 import { authErrorKey, isEmailNotVerified } from "./auth-errors";
 
 test("maps Better Auth codes to messages", () => {

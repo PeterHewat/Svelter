@@ -8,6 +8,7 @@
     languageSwitcherMenuLinkClass,
   } from "@repo/utils/chrome";
   import { onMount } from "svelte";
+
   import { useTranslation } from "#lib/i18n.ts";
 
   interface Props {

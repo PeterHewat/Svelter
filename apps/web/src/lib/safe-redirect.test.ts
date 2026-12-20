@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+
 import { safeRedirectPath } from "./safe-redirect";
 
 test("keeps in-app paths", () => {

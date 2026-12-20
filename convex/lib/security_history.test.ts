@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+
 import {
   SECURITY_HISTORY_MAX_EVENTS,
   SECURITY_HISTORY_RETENTION_MS,

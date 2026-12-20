@@ -1,12 +1,13 @@
 #!/usr/bin/env bun
 /* eslint-disable no-console -- CLI output */
+import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 /**
  * Render `packages/config/brand/logo.svg` into the favicon and logo files each
  * app serves from `static/`. Run after replacing the logo: `bun run generate:brand`.
  */
 import { Resvg } from "@resvg/resvg-js";
-import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
 import pngToIco from "png-to-ico";
 
 const root = resolve(import.meta.dir, "..");

@@ -1,7 +1,8 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
+
   import DocsSidebar from "#lib/components/docs-sidebar.svelte";
   import type { DocPage } from "#lib/docs.ts";
-  import type { Snippet } from "svelte";
 
   interface Props {
     docs: DocPage[];

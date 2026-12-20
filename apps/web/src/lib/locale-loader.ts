@@ -1,9 +1,10 @@
 import {
-  registerTranslations,
-  useI18nStore,
   type Locale,
+  registerTranslations,
   type TranslationDictionary,
+  useI18nStore,
 } from "@repo/utils/i18n";
+
 import en from "./locales/en";
 
 const localeLoaders: Record<

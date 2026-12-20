@@ -8,6 +8,7 @@
  * (installed agent skills, dependency READMEs) never fail the gate.
  */
 import { resolve } from "node:path";
+
 import { findBrokenMarkdownLinks } from "./lib/markdown-links";
 import { readSpawnPipe } from "./lib/spawn-io";
 

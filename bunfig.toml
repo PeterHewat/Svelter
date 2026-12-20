@@ -1,6 +1,8 @@
 # Formatting for `bun fmt` (Prettier-compatible options, Svelte built in). .gitignore is also honoured.
 [fmt]
 sortTailwindcss = true
+# Group and sort imports (side-effect imports stay where they are).
+sortImports = true
 ignorePatterns = [
   "bun.lock",
   "**/_generated/**",

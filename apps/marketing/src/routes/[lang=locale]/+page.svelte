@@ -1,8 +1,8 @@
 <script lang="ts">
   import Hero from "#lib/components/hero.svelte";
   import OgMeta from "#lib/components/og-meta.svelte";
-  import { useMarketingT } from "#lib/marketing-context.ts";
   import { homepageSections } from "#lib/homepage-sections.ts";
+  import { useMarketingT } from "#lib/marketing-context.ts";
   import { SITE_NAME } from "#lib/site.ts";
 
   let { data } = $props();
@@ -22,6 +22,6 @@
 <Hero />
 
 {#each homepageSections as section (section.key)}
-  {@const SectionComponent = section.component}
+  {const SectionComponent = $derived(section.component)}
   <SectionComponent {...section.props ?? {}} />
 {/each}

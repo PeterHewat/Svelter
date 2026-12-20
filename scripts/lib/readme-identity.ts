@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
+
 import { TEMPLATE_PRODUCT_NAME } from "./repo-identity";
 
 const TEMPLATE_README_CI_MARKER = "PeterHewat/Svelter/ci.yml";

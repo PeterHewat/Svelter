@@ -7,19 +7,19 @@ import {
 } from "./cloudflare-apex-dns";
 import {
   CloudflareApiError,
+  type CloudflareZone,
   ensurePagesProject,
   ensurePagesProjectDomain,
   ensureZone,
   findZoneByName,
   formatCloudflareApiError,
-  type CloudflareZone,
 } from "./cloudflare-api";
 import {
   CLOUDFLARE_LOCAL_ENV,
   registrarNameserverManualSteps,
   resolveCloudflareApiToken,
-  resolveWranglerAccountId,
   type ResolvedCloudflareToken,
+  resolveWranglerAccountId,
 } from "./cloudflare-auth";
 import { ensureCloudflareGithubSecretsSynced } from "./cloudflare-github-secrets";
 import {
@@ -35,13 +35,13 @@ import {
 import { openUrlInBrowser } from "./open-url";
 import { CLOUDFLARE_DASHBOARD, cloudflareZoneDnsUrl } from "./platform-urls";
 import { promptConfirm, promptLine } from "./prompt";
-import { productNameToSlug, type GitHubRepo } from "./repo-identity";
+import { type GitHubRepo, productNameToSlug } from "./repo-identity";
 import type { SetupBootstrapOptions } from "./setup-args";
 import type { SetupCliContext } from "./setup-cli";
 import {
+  type CloudflareSetupMeta,
   markCloudflareDnsConfigured,
   markCloudflareSynced,
-  type CloudflareSetupMeta,
   type SetupConfig,
 } from "./setup-config";
 import { logSetupStackSection } from "./setup-stack-labels";

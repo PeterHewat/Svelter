@@ -1,6 +1,7 @@
 /* eslint-disable no-console -- CLI output via setup */
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
+
 import {
   E2E_MIN_PASSWORD_LENGTH,
   isPlaceholderE2eEmail,
@@ -101,7 +102,7 @@ function buildChecks(root: string): Check[] {
     detail: !runningUnderBun
       ? "not running under Bun"
       : bunOk
-        ? `bun ${Bun.version} (want ${wantedBun ?? ">=1.4.4"})`
+        ? `bun ${Bun.version} (want ${wantedBun ?? ">=1.5.0"})`
         : `bun ${Bun.version} — want ${wantedBun} from .bun-version`,
     remediation: !runningUnderBun
       ? "Install Bun from https://bun.sh and re-run `bun run setup`"

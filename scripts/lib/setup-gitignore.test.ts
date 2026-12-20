@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+
 import type { GitHubRepo } from "./repo-identity";
 import {
   isAdoptedTemplateRepo,

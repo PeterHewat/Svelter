@@ -1,7 +1,8 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { onMount } from "svelte";
   import { page } from "$app/state";
+  import { onMount } from "svelte";
+
   import { openAuthModal } from "#lib/auth-ui.svelte.ts";
   import { isAuthEnabled } from "#lib/backend.ts";
 

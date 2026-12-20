@@ -1,6 +1,6 @@
 import { hasApexDomain } from "../../packages/config/validate-domain";
 import { githubRulesetsUrl } from "./platform-urls";
-import { shouldRebrandFromTemplate, type GitHubRepo } from "./repo-identity";
+import { type GitHubRepo, shouldRebrandFromTemplate } from "./repo-identity";
 import type { SetupConfig } from "./setup-config";
 
 export type SetupPipelineStatus = {

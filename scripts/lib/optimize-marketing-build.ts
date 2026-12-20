@@ -1,13 +1,15 @@
-import { transformSync } from "esbuild";
 import {
-  readFileSync,
   readdirSync,
+  readFileSync,
   rmSync,
   statSync,
   unlinkSync,
   writeFileSync,
 } from "node:fs";
 import { resolve } from "node:path";
+
+import { transformSync } from "esbuild";
+
 import { stripSvelteSsrMarkers } from "./optimize-marketing-html";
 
 const CLIENT_JS_PATHS = [

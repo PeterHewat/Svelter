@@ -1,6 +1,3 @@
-import { convexSiteUrl } from "#lib/convex-site-url.ts";
-import { passkeyRpIdCoversHost } from "#lib/passkey.ts";
-import { loadWebEnv } from "#lib/web-env.ts";
 import { passkeyClient } from "@better-auth/passkey/client";
 import {
   convexClient,
@@ -9,6 +6,10 @@ import {
 import type { BetterAuthClientPlugin } from "better-auth/client";
 import { emailOTPClient, oneTapClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/svelte";
+
+import { convexSiteUrl } from "#lib/convex-site-url.ts";
+import { passkeyRpIdCoversHost } from "#lib/passkey.ts";
+import { loadWebEnv } from "#lib/web-env.ts";
 
 const { convexUrl, googleClientId } = loadWebEnv();
 

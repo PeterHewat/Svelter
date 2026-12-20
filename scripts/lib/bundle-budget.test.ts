@@ -1,9 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import { gzipSync } from "node:zlib";
+
 import {
   assertJavaScriptBudget,
-  measureJavaScript,
   type BundleFile,
+  measureJavaScript,
 } from "./bundle-budget.ts";
 
 const file = (path: string, text: string): BundleFile => ({

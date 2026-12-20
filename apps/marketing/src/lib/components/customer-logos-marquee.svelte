@@ -1,7 +1,8 @@
 <script lang="ts">
   import { cn } from "@repo/utils";
-  import { useMarketingT } from "#lib/marketing-context.ts";
+
   import type { CustomerLogo } from "#lib/marketing-content.ts";
+  import { useMarketingT } from "#lib/marketing-context.ts";
 
   type Props = {
     class?: string;

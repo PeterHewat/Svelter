@@ -1,4 +1,6 @@
 #!/usr/bin/env bun
+import { resolve } from "node:path";
+
 /**
  * Bundles marketing init source modules into a single static/init.js for production.
  *
@@ -6,7 +8,6 @@
  * bun apps/marketing/scripts/bundle-init.ts
  */
 import { buildSync } from "esbuild";
-import { resolve } from "node:path";
 
 const marketingDir = resolve(import.meta.dir, "..");
 const entry = resolve(marketingDir, "src/init/main.ts");

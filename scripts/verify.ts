@@ -41,7 +41,7 @@ const VERIFY_STEPS: VerifyStep[] = [
     label: "lint",
     command: "bun",
     args: ["run", "lint"],
-    hint: "Fix with: bunx oxlint --fix path/to/file.ts",
+    hint: "Fix with: bun lint --no-script --fix path/to/file.ts",
   },
   {
     label: "typecheck",
@@ -136,7 +136,8 @@ type WorkspaceTestFailure = {
 };
 
 /**
- * Parses bun workspace test output for failed packages and vitest cases.
+ * Parses bun workspace test output for failed packages and their first
+ * failing `bun test` case (`@repo/x test: (fail) suite > case [1.2ms]`).
  *
  * @param output - Combined stdout/stderr from `bun run --filter '*' test`
  */
@@ -145,17 +146,18 @@ function parseWorkspaceTestFailures(output: string): WorkspaceTestFailure[] {
     ...output.matchAll(/^(@repo\/\S+) test: Exited with code [1-9]\d*$/gm),
   ].map((match) => match[1]!);
 
-  const failLines = [...output.matchAll(/FAIL\s+(\S+)\s+>\s+(.+)$/gm)].map(
-    (match) => `${match[1]} > ${match[2]}`,
-  );
-
-  if (failedPackages.length === 0) {
-    return [];
+  const firstFailByPackage = new Map<string, string>();
+  for (const match of output.matchAll(
+    /^(@repo\/\S+) test: \(fail\) (.+?)(?: \[[\d.]+m?s\])?$/gm,
+  )) {
+    if (!firstFailByPackage.has(match[1]!)) {
+      firstFailByPackage.set(match[1]!, match[2]!);
+    }
   }
 
-  return failedPackages.map((packageName, index) => ({
+  return failedPackages.map((packageName) => ({
     packageName,
-    testLine: failLines[index] ?? failLines[0],
+    testLine: firstFailByPackage.get(packageName),
   }));
 }
 

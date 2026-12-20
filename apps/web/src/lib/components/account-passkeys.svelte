@@ -1,10 +1,11 @@
 <script lang="ts">
   import { Button, FingerprintIcon } from "@repo/ui-svelte";
   import { onMount } from "svelte";
+
   import {
     isPasskeyAvailable,
-    passkeys,
     type PasskeyRecord,
+    passkeys,
   } from "#lib/auth-client.ts";
   import { useTranslation } from "#lib/i18n.ts";
   import { isPasskeyCeremonyCancelled } from "#lib/passkey.ts";

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { SUPPORTED_LOCALES } from "../init/constants";
 import { MARKETING_LOCALES } from "./i18n";
 

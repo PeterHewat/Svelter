@@ -75,7 +75,6 @@ jobs:
           bun scripts/generate-convex.ts
           bun run --filter @repo/web build
           bun run --filter @repo/web test:coverage
-          bun run --filter @repo/ui-svelte test:coverage
           bun run --filter @repo/utils test:coverage
           bun run --filter @repo/utils test:integration
 

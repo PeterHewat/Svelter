@@ -1,3 +1,5 @@
+import { resolve } from "node:path";
+
 import {
   createRepoAliases,
   dedupeWebVite,
@@ -7,17 +9,12 @@ import {
   MARKETING_DEV_PORT,
   MARKETING_PREVIEW_PORT,
 } from "@repo/config/dev-ports";
-import { resolveGithubRepoUrl } from "@repo/config/github-repo";
-import {
-  bakedApexMarketingOrigin,
-  bakedApexProductOrigin,
-} from "@repo/config/validate-domain";
 import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { buildSync } from "esbuild";
-import { execSync } from "node:child_process";
-import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
+
+import { marketingBuildConstants } from "./build-constants.ts";
 import { kitConfig } from "./kit.config.ts";
 
 function bundleMarketingInit(): void {
@@ -52,36 +49,16 @@ function marketingInitPlugin(): Plugin {
   };
 }
 
-function readGitRemoteUrl(): string | undefined {
-  try {
-    return execSync("git remote get-url origin", {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
-    }).trim();
-  } catch {
-    return undefined;
-  }
-}
-
-const githubRepoUrl = resolveGithubRepoUrl({
-  publicGithubRepoUrl: process.env.PUBLIC_GITHUB_REPO_URL,
-  githubRepository: process.env.GITHUB_REPOSITORY,
-  gitRemoteUrl: readGitRemoteUrl(),
-});
-
-const apexDomain = process.env.APEX_DOMAIN?.trim() || null;
+const buildConstants = marketingBuildConstants(process.env);
 
 export default defineConfig({
   envPrefix: ["PUBLIC_"],
-  define: {
-    __GITHUB_REPO_URL__: JSON.stringify(githubRepoUrl),
-    __BAKED_PRODUCT_APP_ORIGIN__: JSON.stringify(
-      bakedApexProductOrigin(apexDomain),
-    ),
-    __BAKED_MARKETING_SITE_ORIGIN__: JSON.stringify(
-      bakedApexMarketingOrigin(apexDomain),
-    ),
-  },
+  define: Object.fromEntries(
+    Object.entries(buildConstants).map(([name, value]) => [
+      name,
+      JSON.stringify(value),
+    ]),
+  ),
   plugins: [marketingInitPlugin(), tailwindcss(), sveltekit(kitConfig)],
   resolve: {
     alias: createRepoAliases([...marketingAliasKeys]),

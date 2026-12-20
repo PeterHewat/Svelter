@@ -1,5 +1,6 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
+
 import {
   SECURITY_HISTORY_AUTH_METHODS,
   SECURITY_HISTORY_EVENT_TYPES,

@@ -1,7 +1,9 @@
-import { test as setup } from "@playwright/test";
-import { webDevOrigin } from "@repo/config/dev-ports";
 import { mkdir } from "node:fs/promises";
 import { dirname } from "node:path";
+
+import { test as setup } from "@playwright/test";
+import { webDevOrigin } from "@repo/config/dev-ports";
+
 import {
   getTasksE2EConfigIssues,
   isTasksE2EConfigured,

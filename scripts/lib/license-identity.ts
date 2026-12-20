@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { shouldRebrandFromTemplate, type GitHubRepo } from "./repo-identity";
+
+import { type GitHubRepo, shouldRebrandFromTemplate } from "./repo-identity";
 import type { SetupConfig } from "./setup-config";
 
 const MIT_LICENSE_MARKER = "MIT License";

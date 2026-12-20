@@ -6,20 +6,20 @@ Extended rules for Cursor, Claude Code, and Copilot (trimmed summary in [AGENTS.
 
 ### Formatting
 
-`bun fmt` is the formatter, configured in the `[fmt]` section of `bunfig.toml` (Prettier-compatible options; Svelte and Tailwind class sorting are built in; `.gitignore` is honoured). Nobody formats by hand: `bun run check` formats the tree first and the pre-commit hook formats staged files. CI runs `bun fmt --check` via `bun run format`.
+`bun fmt` is the formatter, configured in the `[fmt]` section of `bunfig.toml` (Prettier-compatible options; Svelte, Tailwind class sorting and import sorting are built in; `.gitignore` is honoured). Imports are grouped as `node:` builtins, packages, then local `#lib` / relative paths; side-effect imports such as CSS keep their place. Turn off your editor's organize-imports on save, or it will fight this order. Nobody formats by hand: `bun run check` formats the tree first and the pre-commit hook formats staged files. CI runs `bun fmt --check` via `bun run format`.
 
 ### Verify gate (full)
 
 Path-scoped tests after `bun run check` (summary in [AGENTS.md](../AGENTS.md#verify-gate)):
 
-| Touched paths                                        | Command                                                                           |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `convex/**`                                          | `bun run --filter @repo/convex test`                                              |
-| `apps/web/**`                                        | `bun run --filter @repo/web test` (+ `@repo/ui-svelte` / `@repo/utils` if edited) |
-| `apps/marketing/**`                                  | `bun run --filter @repo/marketing test`                                           |
-| `packages/utils/**`, `packages/ui-svelte/**`         | matching `--filter`                                                               |
-| `packages/config/**`, `packages/env-core/**`         | `bun run test:packages`                                                           |
-| Multiple packages, root tooling, or finishing a task | `bun run verify`                                                                  |
+| Touched paths                                        | Command                                                       |
+| ---------------------------------------------------- | ------------------------------------------------------------- |
+| `convex/**`                                          | `bun run --filter @repo/convex test`                          |
+| `apps/web/**`                                        | `bun run --filter @repo/web test` (+ `@repo/utils` if edited) |
+| `apps/marketing/**`                                  | `bun run --filter @repo/marketing test`                       |
+| `packages/utils/**`                                  | `bun run --filter @repo/utils test`                           |
+| `packages/config/**`, `packages/env-core/**`         | `bun run test:packages`                                       |
+| Multiple packages, root tooling, or finishing a task | `bun run verify`                                              |
 
 ### Code review tooling
 
@@ -48,7 +48,7 @@ bun run dev:web               # Web dev :3000, preview :4000
 bun run dev:marketing         # Marketing dev :3001, preview :4001
 
 # Lint / format
-bun run lint                  # oxlint (repo root, .oxlintrc.json)
+bun run lint                  # bun lint (repo root, .oxlintrc.json)
 bun run format                # bun fmt --check
 bun run format:fix            # bun fmt
 
@@ -58,7 +58,7 @@ bun run typecheck             # scripts/ + every workspace's typecheck (artifact
 
 # Test
 bun run test                  # all workspaces with a test script
-bun run test:web              # @repo/web + ui-svelte + utils
+bun run test:web              # @repo/web + utils
 bun run test:packages         # @repo/config + env-core
 bun run test:integration      # @repo/utils integration tests only
 bun run --filter @repo/web test     # scoped (mirror CI path detection)
@@ -74,10 +74,8 @@ bun run update                # bump within semver ranges in package.json
 bun run audit                 # security audit (CI uses --audit-level=high)
 
 # Build / clean
-bun run build                 # tsc -b (composite .d.ts — not app bundles)
-bun run build:all             # build + each workspace build script
+bun run build:all             # each workspace build script (app bundles, Convex type check)
 bun run clean                 # rm node_modules — then bun install
-bun run clean:ts              # tsc -b --clean
 
 # Per workspace
 bun run --filter @repo/web build        # Vite production build
@@ -95,7 +93,7 @@ bun run setup          # interactive wizard + readiness (re-run anytime; Enter k
 | Tool                                                                | How to run      | Install                                                                                                                                                      |
 | ------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [Git](https://git-scm.com/download/)                                | `git`           | System package                                                                                                                                               |
-| [Bun](https://bun.sh/)                                              | `bun`           | Match `.bun-version` (>= 1.4.4)                                                                                                                              |
+| [Bun](https://bun.sh/)                                              | `bun`           | Match `.bun-version` (>= 1.5.0)                                                                                                                              |
 | [Node.js](https://nodejs.org/)                                      | `node`          | **24** (`.node-version`)                                                                                                                                     |
 | [GitHub CLI](https://cli.github.com/)                               | `gh`            | **Global** — not on npm; `brew install gh` (macOS) or [install guide](https://cli.github.com/manual/gh_installation). Used for `gh secret set` and repo API. |
 | [Convex CLI](https://docs.convex.dev/cli)                           | `bunx convex`   | Root `devDependency` — `bun install`                                                                                                                         |
@@ -143,7 +141,7 @@ Marketing content: `apps/marketing/src/routes/`, shared theme in `src/app.css`. 
 Generic loader for non-Vite contexts (do not use raw `process.env` in app code). Web and Convex have dedicated wrappers — see [monorepo-structure.md#environment-variables-three-layers](./monorepo-structure.md#environment-variables-three-layers).
 
 ```ts
-import { loadEnv, asString, asBoolean, asInt } from "@repo/utils/env";
+import { asBoolean, asInt, asString, loadEnv } from "@repo/utils/env";
 
 const env = loadEnv({
   PUBLIC_CONVEX_URL: { key: "PUBLIC_CONVEX_URL", parse: asString },
@@ -168,9 +166,10 @@ Sample schema and handlers: `convex/schema.ts`, `convex/tasks.ts`, `convex/model
 ```ts
 import { convexTest } from "convex-test";
 import { expect, test } from "vitest";
+
 import { api } from "./_generated/api";
-import schema from "./schema";
 import { modules } from "./_test.setup";
+import schema from "./schema";
 
 test("create inserts a task for the signed-in user", async () => {
   const t = convexTest(schema, modules).withIdentity({ subject: "user_abc" });
@@ -199,7 +198,7 @@ The `auth setup` project creates the test account through the dev-only `/auth/e2
 
 Playwright does **not** run on pull requests. In CI: Actions → **E2E** → **Run workflow** ([ci-cd.md](./ci-cd.md#e2e-tests-playwright)); UI-only runs without secrets; full suite needs [repository secrets](./ci-cd.md#repository-secrets) including `CONVEX_DEPLOY_KEY`.
 
-PR CI runs `test:coverage` for every workspace on every pull request (`@repo/web` + `@repo/ui-svelte` enforce thresholds).
+PR CI runs `test:coverage` for every workspace on every pull request; no coverage thresholds are enforced.
 
 Re-run `bun run setup` when local setup is complete ([getting-started.md](./getting-started.md)).
 
@@ -215,7 +214,9 @@ Not included in this template. Playwright visual snapshots are not wired in CI. 
 - Integration: `bun run test:integration` (also in CI when web/shared paths change — [ci-cd.md](./ci-cd.md#ci-behavior))
 - Web stack: `bun run test:web`
 
-`apps/web` Vitest sets `PUBLIC_CONVEX_URL` to a placeholder and imports `@repo/test-utils/convex-svelte-setup` in `setupTests.ts` so `convex-svelte` hooks do not call a live deployment. Override mocks per test when you need specific query data.
+Unit tests run on `bun test`. Test files import from `"vitest"`, a module Bun provides (`vi.mock`, `vi.fn`, `vi.stubEnv`, fake timers), so there is no Vitest package; editors get its types from `bun-types/vitest`. Each workspace's `bunfig.toml` `[test]` section holds what a `vitest.config.ts` would (DOM environment, preload files, ignored paths, coverage), and the scripts pass `--isolate` so every test file starts with fresh globals and module mocks. Marketing preloads `test-preload.ts`, which defines the globals Vite bakes in at build time.
+
+To stop `convex-svelte` hooks reaching a live deployment, preload `@repo/test-utils/convex-svelte-setup` ([packages/test-utils/README.md](../packages/test-utils/README.md)) and override its mocks per test. `bun test` does not compile `.svelte` files, so Svelte component tests need a Bun Svelte plugin added to that workspace's preload.
 
 ### Optional: Chrome DevTools MCP
 

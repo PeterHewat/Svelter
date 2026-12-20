@@ -57,7 +57,7 @@ Setup: [getting-started.md](./getting-started.md).
 
 ## Path aliases
 
-TypeScript paths live in [tsconfig.paths.json](../tsconfig.paths.json) (extended by `tsconfig.base.json`). Vite and Vitest consume the same targets via [packages/config/aliases.ts](../packages/config/aliases.ts). When adding a workspace package, update both files.
+TypeScript paths live in [tsconfig.paths.json](../tsconfig.paths.json) (extended by `tsconfig.base.json`). Vite consumes the same targets via [packages/config/aliases.ts](../packages/config/aliases.ts). When adding a workspace package, update both files.
 
 Inside each SvelteKit app, `#lib` / `#lib/*` are Node subpath imports declared in the app's `package.json` `imports` (SvelteKit 3 no longer generates `$lib`). Import with the file extension: `#lib/i18n.ts`, `#lib/components/auth-modal.svelte`. Convex types come from `@convex/api` and `@convex/dataModel`.
 
@@ -81,10 +81,9 @@ This template does **not** use Turborepo, Nx, or similar orchestrators. Tasks ru
 | `check`     | `codegen` → `lint` → `typecheck` → i18n parity → docs links  | Default quality gate (CI checks job, agents after workspace edits)                                                                                                      |
 | `verify`    | [scripts/verify.ts](../scripts/verify.ts)                    | Full local gate: labelled steps (codegen, lint, types, docs links, tests, app builds with JS budgets) and a failure summary                                             |
 | `typecheck` | `bun check` on `scripts/`, then each workspace's `typecheck` | `bun check` for TypeScript packages and Convex, `svelte-check` for the apps and `ui-svelte`. Every workspace with code is listed in the root script; add new ones there |
-| `build`     | `tsc -b tsconfig.build.json`                                 | Emit `.d.ts` for composite packages (`emitDeclarationOnly`) — **not** SvelteKit app bundles                                                                             |
-| `build:all` | `build` + `bun run --filter '*' build`                       | Solution `tsc -b`, then each workspace `build` (skips packages without a script)                                                                                        |
+| `build:all` | `bun run --filter '*' build`                                 | Each workspace `build` (skips packages without a script): the two app bundles, plus `bun check` for Convex                                                              |
 
-Convex has no local bundle artifact — `@repo/convex` `build` is `tsc --noEmit`; production upload is `convex deploy` / CI, not root `build`.
+Shared packages are not built: their `exports` point at `src/*.ts`, and every `tsconfig.json` is a standalone `noEmit` project with no project references. Cross-package imports resolve to source through [tsconfig.paths.json](../tsconfig.paths.json). (svelte-check on TypeScript 7 rejects references to projects whose `.d.ts` output isn't built.) The tsconfigs that include `.svelte` files (`apps/web`, `apps/marketing`, `packages/ui-svelte`) list `@sveltejs/ts-content-mapper` under `contentMappers`; TypeScript 7 skips Svelte files without it. Convex has no local bundle artifact — `@repo/convex` `build` is `bun check`; production upload is `convex deploy` / CI.
 
 App production builds: `bun run --filter @repo/web build`, `bun run --filter @repo/marketing build`.
 
@@ -109,7 +108,7 @@ Run **`bun run dev:convex`** or **`bun run codegen`** before the first `typechec
 
 - `bun scripts/generate.ts` — routes always; Convex only when linked (root `.env.local` or `CONVEX_DEPLOY_KEY`)
 - Gitignored in `.gitignore`
-- oxlint (`.oxlintrc.json`) and `bun fmt` (`bunfig.toml`) both ignore generated paths
+- `bun lint` (`.oxlintrc.json`) and `bun fmt` (`bunfig.toml`) both ignore generated paths
 - **CI:** jobs that need Convex require repository `CONVEX_DEPLOY_KEY` and run `bun scripts/generate-convex.ts` (see [ci-cd.md](./ci-cd.md#ci-behavior)). Production deploy key lives in GitHub **`production`** environment only ([environments.md](./environments.md)).
 
 ## Starter growth thresholds

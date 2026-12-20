@@ -1,14 +1,9 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "composite": true,
-    "declaration": true,
-    "emitDeclarationOnly": true,
-    "noEmit": false,
-    "outDir": "dist",
-    "rootDir": ".",
-    "types": ["node"]
+    "noEmit": true,
+    "types": ["node", "bun-types/vitest"]
   },
   "include": ["**/*.ts"],
-  "exclude": ["dist", "coverage", "node_modules"]
+  "exclude": ["coverage", "node_modules"]
 }

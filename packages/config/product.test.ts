@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { PRODUCT_NAME, PRODUCT_SIGNUP_PATH, PRODUCT_TAGLINE } from "./product";
 
 describe("product", () => {

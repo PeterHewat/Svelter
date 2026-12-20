@@ -1,8 +1,9 @@
+import type { Component } from "svelte";
+
 import {
   markAuthLoadRequested,
   shouldEagerLoadAuth,
 } from "#lib/auth-session-hint.ts";
-import type { Component } from "svelte";
 
 export type AuthLoadStatus = "idle" | "loading" | "ready";
 

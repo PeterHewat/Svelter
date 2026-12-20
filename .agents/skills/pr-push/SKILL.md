@@ -21,10 +21,10 @@ Examples: [examples.md](examples.md).
 - **Staged index for commits** — commit only what is already staged. Do not run `git add` unless the user explicitly asks.
 - **Stage before you run** — everything that belongs in the PR must be staged before invoking this skill. Unstaged work on the branch is not committed and not described.
 - Do not push to `main`. Work lands on a feature branch and enters `main` via squash merge.
-- **Verify before ship** — run the [Verify gate](#verify-gate) after preflight confirms work to ship. No `oxlint --fix`, no E2E. Playwright E2E runs on staging after merge to `main`, not in this skill.
+- **Verify before ship** — run the [Verify gate](#verify-gate) after preflight confirms work to ship. No `bun lint --fix`, no E2E. Playwright E2E runs on staging after merge to `main`, not in this skill.
 - **Verify / check failures — stop, do not repair.** If the verify gate fails, report the command output and **stop**. Do not edit files, run formatters or linters, restage, retry checks, or continue to commit/push/PR. The user fixes and re-invokes the skill.
 - **Errors — report and stop.** If any step fails (git, `gh`, tests, checks, or other commands run during this skill), explain what went wrong and stop. Do not edit files, run formatters, retry with fixes, or continue to commit/push/PR.
-- **Pre-commit / hook failures — stop, do not repair.** If `git commit` fails because of a pre-commit hook (e.g. `bun fmt --staged`, oxlint, tests), report the hook output and **stop**. Do not edit files, run formatters or linters, run `git add`, retry the commit, use `--no-verify`, or continue to push/PR. Do not propose a fix plan — repairing hook failures is outside this skill unless the user explicitly asks.
+- **Pre-commit / hook failures — stop, do not repair.** If `git commit` fails because of a pre-commit hook (e.g. `bun fmt --staged`, `bun lint --staged`, tests), report the hook output and **stop**. Do not edit files, run formatters or linters, run `git add`, retry the commit, use `--no-verify`, or continue to push/PR. Do not propose a fix plan — repairing hook failures is outside this skill unless the user explicitly asks.
 - Never include "Made with Cursor" (or similar Cursor attribution) in the PR body. Cursor may inject it on `gh pr create`; re-apply the drafted description with `gh pr edit` after create (see [Push and publish PR](#push-and-publish-pr)).
 - No test-plan section in the PR body — squash-merge release notes use title and body; keep copy release-note-ready.
 
@@ -136,14 +136,14 @@ Stop on failure.
 
 Otherwise run **`bun run check`** first, then the matching test commands from [development.md](../../../docs/development.md#verify-gate-full) (run all that apply):
 
-| Changed paths                                | Test command(s)                                                                                         |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `convex/**`                                  | `bun run --filter @repo/convex test`                                                                    |
-| `apps/web/**`                                | `bun run --filter @repo/web test`; add `@repo/ui-svelte` / `@repo/utils` tests when those paths changed |
-| `apps/marketing/**`                          | `bun run --filter @repo/marketing test`                                                                 |
-| `packages/utils/**`                          | `bun run --filter @repo/utils test`                                                                     |
-| `packages/ui-svelte/**`                      | `bun run --filter @repo/ui-svelte test`                                                                 |
-| `packages/config/**`, `packages/env-core/**` | `bun run test:packages`                                                                                 |
+| Changed paths                                | Test command(s)                                                                     |
+| -------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `convex/**`                                  | `bun run --filter @repo/convex test`                                                |
+| `apps/web/**`                                | `bun run --filter @repo/web test`; add `@repo/utils` tests when those paths changed |
+| `apps/marketing/**`                          | `bun run --filter @repo/marketing test`                                             |
+| `packages/utils/**`                          | `bun run --filter @repo/utils test`                                                 |
+| `packages/ui-svelte/**`                      | None: no unit tests (`bun run check` runs svelte-check on it)                       |
+| `packages/config/**`, `packages/env-core/**` | `bun run test:packages`                                                             |
 
 Stop on failure.
 
@@ -151,11 +151,11 @@ Stop on failure.
 
 After the verify commands above succeed, run the same build/coverage steps as [ci.yml](../../../.github/workflows/ci.yml) for paths that job would run (stop on first failure):
 
-| Changed paths                                                                            | CI parity commands                                                                                                                                                                                                                                                                                                           |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/web/**` or shared packages that fan out to web                                     | `bun scripts/generate-convex.ts` (when Convex is linked or `CONVEX_DEPLOY_KEY` is set), then `bun run --filter @repo/web build`, `bun run --filter @repo/web test:coverage`, `bun run --filter @repo/ui-svelte test:coverage`, `bun run --filter @repo/utils test:coverage`, `bun run --filter @repo/utils test:integration` |
-| `apps/marketing/**`                                                                      | `bun run --filter @repo/marketing build`, `bun run --filter @repo/marketing test:coverage`                                                                                                                                                                                                                                   |
-| `packages/config/**`, `packages/env-core/**` (without full verify already covering them) | `bun run --filter @repo/config test:coverage`, `bun run --filter @repo/env-core test:coverage`                                                                                                                                                                                                                               |
+| Changed paths                                                                            | CI parity commands                                                                                                                                                                                                                                                         |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/web/**` or shared packages that fan out to web                                     | `bun scripts/generate-convex.ts` (when Convex is linked or `CONVEX_DEPLOY_KEY` is set), then `bun run --filter @repo/web build`, `bun run --filter @repo/web test:coverage`, `bun run --filter @repo/utils test:coverage`, `bun run --filter @repo/utils test:integration` |
+| `apps/marketing/**`                                                                      | `bun run --filter @repo/marketing build`, `bun run --filter @repo/marketing test:coverage`                                                                                                                                                                                 |
+| `packages/config/**`, `packages/env-core/**` (without full verify already covering them) | `bun run --filter @repo/config test:coverage`, `bun run --filter @repo/env-core test:coverage`                                                                                                                                                                             |
 
 Skip web Convex codegen/build when `CONVEX_DEPLOY_KEY` is unset and `convex/_generated/` is missing — note the gap and continue; CI will still gate the PR.
 

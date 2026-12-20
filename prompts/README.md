@@ -13,7 +13,7 @@ This directory contains standardized prompt templates for AI-assisted developmen
 ### Quality Assurance
 
 - **[code-review.md](code-review.md)** - Thorough code review criteria and checklist
-- **[testing.md](testing.md)** - Testing strategy for Vitest + Playwright
+- **[testing.md](testing.md)** - Testing strategy for `bun test` + Playwright
 - **[performance.md](performance.md)** - Performance optimization guidelines
 - **[security-review.md](security-review.md)** - Security vulnerability assessment
 - **[accessibility.md](accessibility.md)** - WCAG 2.1 accessibility compliance

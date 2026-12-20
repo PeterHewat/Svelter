@@ -1,12 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+
 import {
   claimOttFromLocation,
   exchangeOttForSession,
   exchangeOttForSessionWithRetry,
   isOttSpentFailure,
+  type OttAuthClient,
   resetOttExchangeStateForTests,
   stripOttParam,
-  type OttAuthClient,
 } from "./oauth-ott-exchange";
 
 function clientWith(

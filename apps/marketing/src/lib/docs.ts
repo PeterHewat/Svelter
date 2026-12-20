@@ -1,4 +1,4 @@
-import { docPageSchema, type DocPageMeta } from "#lib/docs-schema.ts";
+import { type DocPageMeta, docPageSchema } from "#lib/docs-schema.ts";
 import { createMarkdownCollection } from "#lib/markdown-collection.ts";
 
 const collection = createMarkdownCollection({

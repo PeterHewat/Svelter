@@ -4,12 +4,13 @@
   import { cn } from "@repo/utils";
   import { focusRing } from "@repo/utils/focus";
   import { onMount } from "svelte";
+
   import { authClient } from "#lib/auth-client.ts";
+  import { authErrorKey } from "#lib/auth-errors.ts";
   import AccountPasskeys from "#lib/components/account-passkeys.svelte";
   import AccountSecurityHistory from "#lib/components/account-security-history.svelte";
-  import { authErrorKey } from "#lib/auth-errors.ts";
-  import { useAppAuth } from "#lib/use-app-auth.svelte.ts";
   import { useTranslation } from "#lib/i18n.ts";
+  import { useAppAuth } from "#lib/use-app-auth.svelte.ts";
 
   /**
    * Account management for signed-in users: display name, password, passkeys,

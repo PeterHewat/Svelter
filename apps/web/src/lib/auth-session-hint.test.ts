@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import {
   BETTER_AUTH_COOKIE_STORAGE_KEY,
   hasOAuthReturnToken,

@@ -3,6 +3,7 @@
   import { api } from "@convex/api";
   import { useConvexClient } from "convex-svelte";
   import { onMount } from "svelte";
+
   import {
     clearAnonymousTokenCache,
     clearStoredAnonUserId,

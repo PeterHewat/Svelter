@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
+
 import {
-  GITHUB_MAIN_BRANCH_RULESET_NAME,
-  GITHUB_REQUIRED_CI_STATUS_CHECK,
   buildGithubMainBranchRulesetPayload,
   buildGithubMergeSettings,
   findRepositoryRulesetByName,
+  GITHUB_MAIN_BRANCH_RULESET_NAME,
+  GITHUB_REQUIRED_CI_STATUS_CHECK,
   isGithubRulesetPlanBlocked,
   parseGithubRulesetSummaries,
 } from "./github-repo-policy";

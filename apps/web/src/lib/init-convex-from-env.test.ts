@@ -18,6 +18,7 @@ vi.mock("convex-svelte", () => ({
 
 import { isBackendEnabled } from "#lib/backend.ts";
 import { loadWebEnv } from "#lib/web-env.ts";
+
 import { initConvexFromEnv } from "./init-convex-from-env";
 
 describe("initConvexFromEnv", () => {

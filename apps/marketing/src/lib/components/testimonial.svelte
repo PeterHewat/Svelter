@@ -1,13 +1,14 @@
 <script lang="ts">
+  import { iconButtonClass } from "@repo/utils/chrome";
+
   import CustomerLogosMarquee from "#lib/components/customer-logos-marquee.svelte";
   import Reveal from "#lib/components/reveal.svelte";
   import Section from "#lib/components/section.svelte";
-  import { useMarketingT } from "#lib/marketing-context.ts";
   import {
     marketingContent,
     type TestimonialItem,
   } from "#lib/marketing-content.ts";
-  import { iconButtonClass } from "@repo/utils/chrome";
+  import { useMarketingT } from "#lib/marketing-context.ts";
 
   interface Props {
     /** Carousel items — defaults to homepage testimonials. */

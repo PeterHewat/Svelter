@@ -1,6 +1,7 @@
 <script lang="ts">
   import { api } from "@convex/api";
   import { useQuery } from "convex-svelte";
+
   import AccountExportButton from "#lib/components/account-export-button.svelte";
   import AccountSettings from "#lib/components/account-settings.svelte";
   import { convexAuthReady } from "#lib/convex-auth-ready.svelte.ts";

@@ -4,6 +4,7 @@
  * Exits 1 when `convex/_generated/` is missing and Convex is linked.
  */
 import { resolve } from "node:path";
+
 import {
   CONVEX_LINK_HELP,
   hasConvexGenerated,

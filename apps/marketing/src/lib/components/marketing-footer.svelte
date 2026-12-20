@@ -1,6 +1,8 @@
 <script lang="ts">
   import { cn } from "@repo/utils";
   import { siteNavLinkClass } from "@repo/utils/chrome";
+
+  import { localizedPath } from "#lib/locale-path.ts";
   import { useMarketingLang, useMarketingT } from "#lib/marketing-context.ts";
   import {
     footerCompanyLinks,
@@ -8,7 +10,6 @@
     footerResourceLinks,
     productNavLinks,
   } from "#lib/marketing-nav-links.ts";
-  import { localizedPath } from "#lib/locale-path.ts";
   import { SITE_NAME } from "#lib/site.ts";
 
   const t = useMarketingT();

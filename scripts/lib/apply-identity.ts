@@ -1,15 +1,16 @@
 import { execSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { applyLicenseFromConfig } from "./license-identity";
+
 import { formatProductTs } from "./format-file";
+import { applyLicenseFromConfig } from "./license-identity";
 import { applyReadmeIdentity } from "./readme-identity";
 import {
+  type GitHubRepo,
   parseGitHubRemote,
   productNameFromRepo,
   shouldRebrandFromTemplate,
   TEMPLATE_PRODUCT_NAME,
-  type GitHubRepo,
 } from "./repo-identity";
 import { readSetupConfig } from "./setup-config";
 

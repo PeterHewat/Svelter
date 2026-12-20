@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+
 import {
   AUTH_SITE_URL_UNCONFIGURED,
   corsHeadersForTrustedOrigin,

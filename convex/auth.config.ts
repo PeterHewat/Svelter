@@ -1,5 +1,6 @@
 import { getAuthConfigProvider } from "@convex-dev/better-auth/auth-config";
 import type { AuthConfig } from "convex/server";
+
 import { anonAuthIssuer } from "./lib/anon_issuer";
 
 /**

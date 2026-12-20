@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Section from "#lib/components/section.svelte";
   import FeatureRow from "#lib/components/feature-row.svelte";
-  import { useMarketingT } from "#lib/marketing-context.ts";
+  import Section from "#lib/components/section.svelte";
   import { marketingContent } from "#lib/marketing-content.ts";
+  import { useMarketingT } from "#lib/marketing-context.ts";
 
   const t = useMarketingT();
 </script>
