@@ -1,0 +1,7 @@
+# `bun test` settings for this workspace. Scripts pass `--isolate` (each file gets a fresh global, as in Vitest).
+[test]
+environment = "happy-dom"
+coverageReporter = ["text", "lcov"]
+coverageSkipTestFiles = true
+# Report only this workspace's files.
+coveragePathIgnorePatterns = ["../../**"]

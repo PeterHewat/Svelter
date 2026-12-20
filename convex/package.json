@@ -9,8 +9,8 @@
     "deploy": "cd .. && bunx convex deploy",
     "build": "bun check --no-script",
     "typecheck": "bun check --no-script",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test": "bun test --isolate",
+    "test:coverage": "bun test --isolate --coverage"
   },
   "dependencies": {
     "@better-auth/passkey": "catalog:",
@@ -21,7 +21,6 @@
     "jose": "catalog:"
   },
   "devDependencies": {
-    "@edge-runtime/vm": "^5.0.0",
     "convex-test": "^0.0.76"
   }
 }

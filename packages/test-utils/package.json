@@ -19,9 +19,6 @@
   "scripts": {
     "typecheck": "bun check --no-script"
   },
-  "peerDependencies": {
-    "vitest": ">=5.1.2"
-  },
   "devDependencies": {
     "convex-svelte": "catalog:"
   }

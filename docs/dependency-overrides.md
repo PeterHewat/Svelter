@@ -2,7 +2,7 @@
 
 ## Shared ranges (catalog)
 
-External dependencies used by more than one workspace (Svelte, SvelteKit, Vite, Vitest, Tailwind, Convex, Playwright, …) are declared once in the root [package.json](../package.json) `catalog` and referenced with `catalog:` in each workspace. To move one, edit its catalog entry, run `bun install`, then `bun run verify`. Keep `workspace:*` for internal packages. See [Bun catalogs](https://bun.sh/docs/pm/catalogs).
+External dependencies used by more than one workspace (Svelte, SvelteKit, Vite, Tailwind, Convex, Playwright, …) are declared once in the root [package.json](../package.json) `catalog` and referenced with `catalog:` in each workspace. To move one, edit its catalog entry, run `bun install`, then `bun run verify`. Keep `workspace:*` for internal packages. See [Bun catalogs](https://bun.sh/docs/pm/catalogs).
 
 ## Overrides
 

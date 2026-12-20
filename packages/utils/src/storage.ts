@@ -65,8 +65,8 @@ function getNativeLocalStorage(): StorageLike | null {
  * Replaces missing or broken `localStorage` with in-memory storage.
  *
  * Node 24+ can expose a non-functional `localStorage` when
- * `--localstorage-file` is set without a valid path (common in Vitest worker
- * processes). Test setup should call this before stores that use persistence.
+ * `--localstorage-file` is set without a valid path (for example in test or
+ * build worker processes). Test setup should call this before stores that use persistence.
  */
 export function ensureLocalStoragePolyfill(): void {
   if (getNativeLocalStorage()) {

@@ -61,11 +61,10 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
     "typecheck": "bun check --no-script",
-    "test": "vitest run",
-    "test:integration": "vitest run --config vitest.integration.config.ts",
-    "test:coverage": "vitest run --coverage"
+    "test": "bun test --isolate",
+    "test:integration": "bun test --isolate --path-ignore-patterns='**/node_modules/**' .integration.test.ts",
+    "test:coverage": "bun test --isolate --coverage"
   },
   "dependencies": {
     "@repo/env-core": "workspace:*",
@@ -74,7 +73,6 @@
   },
   "devDependencies": {
     "@repo/test-utils": "workspace:*",
-    "@testing-library/jest-dom": "^8.0.0",
     "happy-dom": "^21.0.4"
   }
 }

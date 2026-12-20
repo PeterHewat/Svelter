@@ -18,7 +18,7 @@ Consider our tech stack constraints:
 - Convex backend limitations and capabilities
 - Better Auth on Convex (`@convex-dev/better-auth`) + Convex JWT integration
 - Tailwind design system
-- Monorepo structure with Vitest/Playwright testing
+- Monorepo structure with `bun test` and Playwright testing
 
 Decision framework:
 

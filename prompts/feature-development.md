@@ -11,7 +11,7 @@ Implement this feature following these guidelines:
 - **Type Safety**: Strict TypeScript, use Convex schema validation with `v.object({})`
 - **Error Handling**: Proper error states, loading states, and user feedback
 - **Accessibility**: Semantic HTML, ARIA attributes, keyboard navigation
-- **Testing**: Write unit tests (Vitest) and E2E tests (Playwright) alongside implementation
+- **Testing**: Write unit tests (`bun test`) and E2E tests (Playwright) alongside implementation
 - **Documentation**: Update relevant docs in `docs/` for architectural changes
 
 Ensure the implementation:

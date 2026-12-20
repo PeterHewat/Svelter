@@ -3,7 +3,7 @@
   "compilerOptions": {
     /* Override base config: Convex backend doesn't need DOM types */
     "lib": ["ESNext"],
-    "types": ["node"],
+    "types": ["node", "bun-types/vitest"],
     /* Composite so apps/web can reference it for `@convex/api` types. */
     "composite": true,
     "declaration": true,

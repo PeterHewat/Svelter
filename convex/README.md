@@ -33,7 +33,7 @@ convex/
     users.ts          # user lookup/create, profile mapping from Better Auth, guest detection
     user_deletion.ts  # deletes a user's rows when the account is deleted
   _test.setup.ts      # convex-test module glob (excludes tests + _generated)
-  *.test.ts           # convex-test suites (vitest)
+  *.test.ts           # convex-test suites (bun test)
 ```
 
 Env (Convex dashboard, per deployment — dev and production each need their own values; `bun run setup` syncs both):

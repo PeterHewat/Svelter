@@ -1,0 +1,11 @@
+# `bun test` settings for this workspace. Scripts pass `--isolate` (each file gets a fresh global, as in Vitest).
+[test]
+root = "src"
+preload = ["./test-preload.ts"]
+coverageReporter = ["text", "lcov"]
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = [
+  "test-preload.ts",
+  "build-constants.ts",
+  "../../**",
+]

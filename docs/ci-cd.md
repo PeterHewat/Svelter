@@ -49,7 +49,7 @@ Job definitions live in [ci.yml](../.github/workflows/ci.yml). Use **CI required
 
 **`CONVEX_DEPLOY_KEY` (repository):** `convex/_generated/` is not committed. The **checks** job runs `bun run check` (codegen + lint + typecheck). Other jobs that build or test the web app or Convex backend run `bun scripts/generate-convex.ts` and **fail** if the repository deploy key is missing. Use a **dev or preview** deploy key at repository level; keep the **production** key in the GitHub **`production`** environment only ([repository secrets](#repository-secrets) · [setup wizard](./getting-started.md#2-setup-wizard-bun-run-setup)).
 
-**Web job:** builds `@repo/web` and runs `test:coverage` for `@repo/web`, `@repo/ui-svelte`, and `@repo/utils` (plus utils integration tests). Coverage is reported in CI; no minimum thresholds are enforced — add `coverage.thresholds` in your fork when you want hard gates.
+**Web job:** builds `@repo/web` and runs `test:coverage` for `@repo/web`, `@repo/ui-svelte`, and `@repo/utils` (plus utils integration tests). Coverage (`bun test --coverage`, text + lcov) is reported in CI; no minimum thresholds are enforced — add `coverageThreshold` to a workspace's `bunfig.toml` in your fork when you want hard gates.
 
 **Package / marketing / Convex jobs:** `test:coverage` for `@repo/config`, `@repo/env-core`, `@repo/marketing`, and `@repo/convex`; the package job also runs the `scripts/` tests.
 

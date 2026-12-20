@@ -7,7 +7,7 @@
     "noEmit": false,
     "outDir": "dist",
     "rootDir": ".",
-    "types": ["node"]
+    "types": ["node", "bun-types/vitest"]
   },
   "include": ["**/*.ts"],
   "exclude": ["dist", "coverage", "node_modules"]

@@ -1,0 +1,6 @@
+# `bun test` settings for this workspace. Scripts pass `--isolate` (each file gets a fresh global, as in Vitest).
+[test]
+pathIgnorePatterns = ["_generated/**"]
+coverageReporter = ["text", "lcov"]
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = ["_generated/**", "../**"]

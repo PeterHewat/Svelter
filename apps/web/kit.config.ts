@@ -2,7 +2,7 @@ import adapter from "@sveltejs/adapter-static";
 import type { Config } from "@sveltejs/kit/vite";
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 
-/** SvelteKit configuration shared by Vite builds, type generation, and Vitest. */
+/** SvelteKit configuration shared by Vite builds and type generation. */
 export const kitConfig: Config = {
   preprocess: vitePreprocess(),
   adapter: adapter({

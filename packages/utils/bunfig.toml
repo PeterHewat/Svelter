@@ -1,0 +1,10 @@
+# `bun test` settings for this workspace. Scripts pass `--isolate` (each file gets a fresh global, as in Vitest).
+[test]
+root = "src"
+environment = "happy-dom"
+preload = ["./setupTests.ts"]
+# Integration tests run separately: `bun run test:integration`.
+pathIgnorePatterns = ["src/**/*.integration.test.ts"]
+coverageReporter = ["text", "lcov"]
+coverageSkipTestFiles = true
+coveragePathIgnorePatterns = ["src/index.ts", "setupTests.ts", "../**"]

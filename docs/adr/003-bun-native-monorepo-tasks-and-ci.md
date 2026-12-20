@@ -10,7 +10,7 @@ This repository is a **small Bun workspace monorepo** (two apps, several package
 
 - Root and workspace `package.json` scripts
 - `bun run --filter <workspace> <script>`
-- TypeScript project references (`tsc -b`, solution `typecheck`)
+- TypeScript project references, followed by `bun check` (solution `typecheck`)
 - GitHub Actions running **every job on every PR**, each with a cached `bun install --frozen-lockfile`
 
 Teams scaling monorepos often adopt **Turborepo** (pipeline + remote cache) or **Nx** (project graph, generators, boundary rules). Both add concepts, config surface, and CI entrypoints that compete with the template’s goal: stay Bun-centric and easy to understand on day one.
@@ -24,7 +24,7 @@ Teams scaling monorepos often adopt **Turborepo** (pipeline + remote cache) or *
 | Area                   | Approach                                                                                                                                                                                               |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Local tasks            | Root scripts (`dev`, `generate`, `test`, `lint`, …) and `bun run --filter @repo/*`                                                                                                                     |
-| TypeScript build graph | `tsconfig.json` references + `tsc -b` / `typecheck` (see [monorepo-structure.md](../monorepo-structure.md#typecheck-vs-build))                                                                         |
+| TypeScript build graph | `tsconfig.json` references, checked by `bun check` / `typecheck` without emitting (see [monorepo-structure.md](../monorepo-structure.md#typecheck-vs-build))                                           |
 | Affected work in CI    | None: every PR runs every job (a few minutes in all). Path-based selection was removed because it saved little and let gaps through                                                                    |
 | CI install time        | `.github/actions/setup-bun` caches `node_modules` + Bun install cache (key includes `bun-revision` + `bun.lock`); `--ignore-scripts` in CI; fewer jobs (checks, web, marketing share one install each) |
 | Boundaries             | Document in [ADR-002](./002-package-boundary-authoring.md); enforce with `bun lint` `no-restricted-imports` rules as the repo matures—not via Nx module boundaries                                     |
@@ -67,4 +67,4 @@ Then evaluate Turborepo (caching + pipelines) or Nx (graph + boundaries)—or ke
 ## Related
 
 - [ci-cd.md](../ci-cd.md) — workflows, secrets, PR labels
-- [monorepo-structure.md](../monorepo-structure.md) — layout, `tsc -b`, root `test`
+- [monorepo-structure.md](../monorepo-structure.md) — layout, typecheck vs build, root `test`

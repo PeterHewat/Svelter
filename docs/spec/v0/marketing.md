@@ -271,7 +271,7 @@ One pipeline: `src/content/blog/`. No separate changelog route.
 - [x] Playwright: pricing section on homepage + `/pricing` redirect
 - [x] Playwright: docs nav and sample page
 - [x] Playwright: blog list and post detail
-- [x] Vitest: Markdown and docs loaders
+- [x] Unit tests: Markdown and docs loaders
 
 ## Out of scope (v0 template)
 

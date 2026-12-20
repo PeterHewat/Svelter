@@ -74,10 +74,8 @@ bun run update                # bump within semver ranges in package.json
 bun run audit                 # security audit (CI uses --audit-level=high)
 
 # Build / clean
-bun run build                 # tsc -b (composite .d.ts — not app bundles)
-bun run build:all             # build + each workspace build script
+bun run build:all             # each workspace build script (app bundles, Convex type check)
 bun run clean                 # rm node_modules — then bun install
-bun run clean:ts              # tsc -b --clean
 
 # Per workspace
 bun run --filter @repo/web build        # Vite production build
@@ -199,7 +197,7 @@ The `auth setup` project creates the test account through the dev-only `/auth/e2
 
 Playwright does **not** run on pull requests. In CI: Actions → **E2E** → **Run workflow** ([ci-cd.md](./ci-cd.md#e2e-tests-playwright)); UI-only runs without secrets; full suite needs [repository secrets](./ci-cd.md#repository-secrets) including `CONVEX_DEPLOY_KEY`.
 
-PR CI runs `test:coverage` for every workspace on every pull request (`@repo/web` + `@repo/ui-svelte` enforce thresholds).
+PR CI runs `test:coverage` for every workspace on every pull request; no coverage thresholds are enforced.
 
 Re-run `bun run setup` when local setup is complete ([getting-started.md](./getting-started.md)).
 
@@ -215,7 +213,9 @@ Not included in this template. Playwright visual snapshots are not wired in CI. 
 - Integration: `bun run test:integration` (also in CI when web/shared paths change — [ci-cd.md](./ci-cd.md#ci-behavior))
 - Web stack: `bun run test:web`
 
-`apps/web` Vitest sets `PUBLIC_CONVEX_URL` to a placeholder and imports `@repo/test-utils/convex-svelte-setup` in `setupTests.ts` so `convex-svelte` hooks do not call a live deployment. Override mocks per test when you need specific query data.
+Unit tests run on `bun test`. Test files import from `"vitest"`, a module Bun provides (`vi.mock`, `vi.fn`, `vi.stubEnv`, fake timers), so there is no Vitest package; editors get its types from `bun-types/vitest`. Each workspace's `bunfig.toml` `[test]` section holds what a `vitest.config.ts` would (DOM environment, preload files, ignored paths, coverage), and the scripts pass `--isolate` so every test file starts with fresh globals and module mocks. Marketing preloads `test-preload.ts`, which defines the globals Vite bakes in at build time.
+
+To stop `convex-svelte` hooks reaching a live deployment, preload `@repo/test-utils/convex-svelte-setup` ([packages/test-utils/README.md](../packages/test-utils/README.md)) and override its mocks per test. `bun test` does not compile `.svelte` files, so Svelte component tests need a Bun Svelte plugin added to that workspace's preload.
 
 ### Optional: Chrome DevTools MCP
 

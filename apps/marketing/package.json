@@ -12,8 +12,8 @@
     "preview": "vite preview",
     "prepare": "svelte-kit sync",
     "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && bun check --no-script -p src/init/tsconfig.json",
-    "test": "vitest run --passWithNoTests",
-    "test:coverage": "vitest run --coverage --passWithNoTests",
+    "test": "bun test --isolate",
+    "test:coverage": "bun test --isolate --coverage",
     "e2e:install": "playwright install",
     "e2e:debug": "playwright test --headed --debug",
     "e2e": "playwright test"

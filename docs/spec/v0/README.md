@@ -17,7 +17,7 @@ Read [cross-cutting.md](./cross-cutting.md) first for auth, env, and data model.
 - [x] `/tasks` CRUD with auth and ownership checks
 - [x] `/login` with Better Auth (sign-in dialog)
 - [x] Degraded mode without env (home + setup instructions)
-- [x] Vitest + Playwright coverage for shell UI
+- [x] Unit (`bun test`) + Playwright coverage for shell UI
 - [x] Theme + EN i18n shell at demo level — [shell.md](./shell.md)
 
 ### Marketing (template)

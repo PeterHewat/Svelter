@@ -14,7 +14,7 @@ Accepted — 2026-05-26
 | ------------------ | --------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | `@repo/utils`      | `cn`, env loaders/parsers, theme/i18n stores, storage helpers                                       | Svelte components, route-specific copy, Convex/server-only env      |
 | `@repo/ui-svelte`  | Reusable Svelte UI primitives consumed by `apps/web`                                                | App-specific routes, marketing pages, business logic                |
-| `@repo/test-utils` | Shared Vitest mocks/fixtures (`/convex-svelte-setup` for web)                                       | Production runtime code                                             |
+| `@repo/test-utils` | Shared test mocks/fixtures (`/convex-svelte-setup` for web)                                         | Production runtime code                                             |
 | `@repo/env-core`   | Framework-agnostic `loadEnv` (no UI framework deps)                                                 | Convex runtime; prefer `@repo/utils/env` only when already on utils |
 | `convex/lib/`      | Server auth, validation, `requireEnv`                                                               | Anything importing `@repo/utils` (Zustand / browser stores)         |
 | New package        | Extract when a concern is reused across **two+** apps/packages **and** does not fit the table above | Premature splits before reuse is clear                              |
