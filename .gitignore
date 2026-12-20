@@ -93,6 +93,7 @@ coverage/
 playwright-report/
 **/playwright/.auth/
 .vitest-reports/
+.vitest/
 
 # SSL certificates
 cert.pem

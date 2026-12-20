@@ -48,7 +48,7 @@ bun run dev:web               # Web dev :3000, preview :4000
 bun run dev:marketing         # Marketing dev :3001, preview :4001
 
 # Lint / format
-bun run lint                  # oxlint (repo root, .oxlintrc.json)
+bun run lint                  # bun lint (repo root, .oxlintrc.json)
 bun run format                # bun fmt --check
 bun run format:fix            # bun fmt
 
@@ -95,7 +95,7 @@ bun run setup          # interactive wizard + readiness (re-run anytime; Enter k
 | Tool                                                                | How to run      | Install                                                                                                                                                      |
 | ------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [Git](https://git-scm.com/download/)                                | `git`           | System package                                                                                                                                               |
-| [Bun](https://bun.sh/)                                              | `bun`           | Match `.bun-version` (>= 1.4.4)                                                                                                                              |
+| [Bun](https://bun.sh/)                                              | `bun`           | Match `.bun-version` (>= 1.5.0)                                                                                                                              |
 | [Node.js](https://nodejs.org/)                                      | `node`          | **24** (`.node-version`)                                                                                                                                     |
 | [GitHub CLI](https://cli.github.com/)                               | `gh`            | **Global** — not on npm; `brew install gh` (macOS) or [install guide](https://cli.github.com/manual/gh_installation). Used for `gh secret set` and repo API. |
 | [Convex CLI](https://docs.convex.dev/cli)                           | `bunx convex`   | Root `devDependency` — `bun install`                                                                                                                         |

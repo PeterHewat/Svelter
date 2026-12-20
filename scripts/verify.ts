@@ -41,7 +41,7 @@ const VERIFY_STEPS: VerifyStep[] = [
     label: "lint",
     command: "bun",
     args: ["run", "lint"],
-    hint: "Fix with: bunx oxlint --fix path/to/file.ts",
+    hint: "Fix with: bun lint --no-script --fix path/to/file.ts",
   },
   {
     label: "typecheck",

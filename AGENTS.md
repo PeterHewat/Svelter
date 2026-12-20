@@ -35,7 +35,7 @@ Before finishing, run what applies:
 | `apps/marketing/src/content/**`          | also `bun run --filter @repo/marketing build`                      |
 | Feature complete or broad config changes | `bun run verify` (codegen, lint, types, tests, builds, JS budgets) |
 
-`bun run check` formats with `bun fmt` before linting, so don't hand-format (`bunx oxlint --fix <paths>` applies safe lint fixes; formatting lives in `bunfig.toml` `[fmt]`, lint rules in `.oxlintrc.json`). Markdown links resolve relative to the containing file and broken links fail the check; use inline code for paths that don't exist yet or are gitignored. Browser E2E is a separate gate. Report which checks you ran.
+`bun run check` formats with `bun fmt` before linting, so don't hand-format (`bun lint --no-script --fix <paths>` applies safe lint fixes; formatting lives in `bunfig.toml` `[fmt]`, lint rules in `.oxlintrc.json`). Markdown links resolve relative to the containing file and broken links fail the check; use inline code for paths that don't exist yet or are gitignored. Browser E2E is a separate gate. Report which checks you ran.
 
 ## Generated artifacts
 
@@ -51,7 +51,10 @@ recommended components may all have changed. Before writing any Convex code,
 read `node_modules/convex/docs/what-to-use-when.md` first, then the relevant
 guide in `node_modules/convex/docs/`. They match the installed version.
 
-`node_modules/convex/docs/index.md` lists every page.
+<!-- prettier-ignore -->
+If your user has no Convex account, `npx convex dev` runs a backend on this
+machine only. To put the app online without an account, follow
+`node_modules/convex/docs/auth.md`.
 
 `npx convex dev` adds this block back if it's removed, so commit it with your
 work.

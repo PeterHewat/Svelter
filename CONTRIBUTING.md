@@ -4,7 +4,7 @@ Conventions for humans and agents working in this repo. For onboarding, see [doc
 
 ## Git hooks
 
-`bun install` points Git at `.githooks/`. On commit, `bun fmt --staged` formats and re-stages the staged files, then oxlint checks the staged scripts. Bypass with `git commit --no-verify` if needed; CI still enforces full-repo checks.
+`bun install` points Git at `.githooks/`. On commit, `bun fmt --staged` formats and re-stages the staged files, then `bun lint --no-script --staged` checks the staged files. Bypass with `git commit --no-verify` if needed; CI still enforces full-repo checks.
 
 ## Branching and pull requests
 

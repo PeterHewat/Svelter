@@ -20,7 +20,7 @@
     "typecheck": "bun check --no-script"
   },
   "peerDependencies": {
-    "vitest": ">=4.1.10"
+    "vitest": ">=5.1.2"
   },
   "devDependencies": {
     "convex-svelte": "catalog:"
